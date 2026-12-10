@@ -1,14 +1,29 @@
 # KI Unit 100 - Insula App Catalog
 
-Public repository for the KI Unit 100 Insula catalog.
+> **TEST / NOCH NICHT PRODUKTIV GETESTET**
+>
+> Dieses Repository ist ein technischer Teststand fuer den KI-Unit-100-Insula-Katalog.
+> Die Anwendungen, Container-Images, One-Click-Installationen und die Integration in Insula sind noch nicht vollstaendig produktiv validiert.
+> Das Repository darf derzeit nicht als freigegebener Produktivkatalog verstanden werden.
+
+## Aktueller Status
+
+- Zielumfang: 100 Anwendungen
+- Status: Test / Release Candidate
+- Produktivfreigabe: Nein
+- Insula-One-Click-Livetest: noch nicht abgeschlossen
+- Sieben Custom-Images: Build-/Publish-Prozess vorbereitet, aber noch nicht als vollstaendig produktiv getestet freigegeben
+- Die bisherige 304er-ChatGPT-Site bleibt bis zur erfolgreichen Endpruefung unveraendert
 
 ## Release process
 
-The production workflow reconstructs the prepared release archive, builds and pushes the seven custom OCI images, replaces all BUILD_REQUIRED / REPLACE_OWNER placeholders with immutable sha256 image references, validates exactly 100 manifests, and only then deploys the static catalog to GitHub Pages.
+Der Release-Workflow soll die vorbereiteten Inhalte pruefen, die sieben Custom-OCI-Images bauen und veroeffentlichen, alle BUILD_REQUIRED- / REPLACE_OWNER-Platzhalter durch immutable sha256-Referenzen ersetzen und exakt 100 Manifeste validieren.
 
-The legacy 304-app ChatGPT Site is intentionally not modified by this repository.
+Erst nach erfolgreicher Pruefung von 100/100 Manifesten und 0 offenen Platzhaltern darf eine produktive Freigabe erfolgen.
 
-Release candidate archive SHA-256:
+Release-Candidate-Archiv SHA-256:
 `941639438fb1e1f1f7b338e3c6f32338dd96da3671f53ad2c84e056425112a6f`
 
-The GitHub Pages deployment is considered successful only after the workflow reports 100/100 manifests and zero unresolved image placeholders.
+## Hinweis
+
+Dieses GitHub-Repository ist derzeit ausdruecklich als **TEST** gekennzeichnet. Ein vorhandener GitHub-Link oder ein spaeterer GitHub-Pages-Link ist kein Nachweis fuer eine erfolgreich getestete Insula-Installation.
