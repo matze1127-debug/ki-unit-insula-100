@@ -1,0 +1,63 @@
+name: Restore complete KI Unit 100 test catalog
+on:
+  push:
+    branches: [main]
+    paths:
+      - "release-archive/ready-to-hydrate"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - name: Reassemble and verify source archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          cat release-archive/part-*.b64 | base64 --decode > /tmp/ki-unit-release.zip
+          echo "941639438fb1e1f1f7b338e3c6f32338dd96da3671f53ad2c84e056425112a6f  /tmp/ki-unit-release.zip" | sha256sum --check
+      - name: Restore catalog and documentation files
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import zipfile,pathlib
+          root=pathlib.Path('.').resolve()
+          with zipfile.ZipFile('/tmp/ki-unit-release.zip') as archive:
+              names=[x for x in archive.namelist() if not x.endswith('/')]
+              assert len([n for n in names if n.startswith('kiunit-') and n.endswith('/manifest.json')]) == 100
+              for name in names:
+                  if name == 'README.md' or name.startswith('.github/'):
+                      continue
+                  if name.startswith('/') or '..' in pathlib.PurePosixPath(name).parts:
+                      raise ValueError('Unsafe archive path: '+name)
+                  dest=(root/name).resolve()
+                  if not dest.is_relative_to(root):
+                      raise ValueError('Unsafe archive path: '+name)
+                  dest.parent.mkdir(parents=True,exist_ok=True)
+                  dest.write_bytes(archive.read(name))
+          PY
+      - name: Check static test catalog
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json,glob,pathlib
+          c=json.loads(pathlib.Path('catalog.json').read_text())
+          manifests=glob.glob('kiunit-*/manifest.json')
+          assert len(manifests)==100,(len(manifests),'Expected 100 manifests')
+          for path in manifests: json.loads(pathlib.Path(path).read_text())
+          print('PASS: 100 valid manifest JSON files')
+          PY
+      - name: Commit restored catalog without marking it production-ready
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit -m "Restore complete 100-app TEST catalog assets and documentation"
+            git push
+          fi
