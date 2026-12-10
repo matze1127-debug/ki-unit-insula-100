@@ -1,0 +1,94 @@
+{
+  "name": "Grafana MCP",
+  "code": "kiunit-grafana-mcp",
+  "type": "service",
+  "version": "2026.12.4",
+  "versionLockMode": "strict",
+  "description": "Offizieller MCP-Dienst für den Zugriff von Hermes auf ein konfiguriertes Grafana.",
+  "url": "https://github.com/grafana/mcp-grafana",
+  "documentation": "https://github.com/grafana/mcp-grafana",
+  "category": "monitoring",
+  "tenancy": [
+    "single-tenant"
+  ],
+  "components": [
+    {
+      "name": "app",
+      "type": "deployment",
+      "image": "grafana/mcp-grafana:latest@sha256:fcdba8b0cbab05b26699f4d22747d44616da3e5258fb4d8a47342d73fdd95ebd",
+      "ports": [
+        {
+          "port": 8000,
+          "protocol": "TCP",
+          "ingress": false
+        }
+      ],
+      "volumes": [],
+      "command": [
+        "/bin/sh",
+        "-ec",
+        "exec /app/mcp-grafana -t streamable-http --address :8000 --allowed-hosts \"$KIUNIT_MCP_ALLOWED_HOSTS\""
+      ]
+    }
+  ],
+  "networking": {
+    "ingress_ports": [],
+    "host_ports": [],
+    "websocket": true,
+    "notes": "TLS und Website-Zuordnung erfolgen durch Insula. Eine Installation je Kunde."
+  },
+  "volumes": [],
+  "resources": {
+    "minimum": {
+      "cpu": "0.5",
+      "memory": "512Mi",
+      "storage": "5Gi"
+    },
+    "recommended": {
+      "cpu": "1",
+      "memory": "1Gi",
+      "storage": "5Gi"
+    }
+  },
+  "health_check": {
+    "initial_delay_seconds": 60,
+    "period_seconds": 30,
+    "port": 8000
+  },
+  "parameters": [
+    {
+      "key": "GRAFANA_URL",
+      "label": "Grafana-URL",
+      "type": "string",
+      "required": true
+    },
+    {
+      "key": "GRAFANA_SERVICE_ACCOUNT_TOKEN",
+      "label": "Grafana Service-Account-Token",
+      "type": "secret",
+      "required": true
+    }
+  ],
+  "tags": [
+    "kiunit",
+    "open-source",
+    "monitoring"
+  ],
+  "env_vars": {
+    "fixed": {
+      "KIUNIT_MCP_ALLOWED_HOSTS": "{{SERVICE:app}}:8000,{{SERVICE:app}},localhost:8000,127.0.0.1:8000"
+    },
+    "generated": [
+      "MCP_GRAFANA_SERVER_TOKEN"
+    ],
+    "configurable": [
+      "GRAFANA_URL",
+      "GRAFANA_SERVICE_ACCOUNT_TOKEN"
+    ]
+  },
+  "runtime": "go",
+  "has_dockerfile": false,
+  "min_plan": "starter",
+  "deployment_strategy": "deployment",
+  "provides": {}
+}

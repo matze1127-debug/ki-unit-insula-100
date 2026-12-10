@@ -1,0 +1,91 @@
+{
+  "name": "Label Studio",
+  "code": "kiunit-labelstudio",
+  "type": "application",
+  "version": "2026.12.4",
+  "versionLockMode": "strict",
+  "description": "Label Studio is an open-source data labeling and annotation platform for text, images, audio, video and time-series data, with ML-assisted pre-labeling — the standard tool for building training datasets.",
+  "url": "https://github.com/humansignal/label-studio",
+  "documentation": "https://labelstud.io/guide",
+  "category": "productivity",
+  "tenancy": [
+    "single-tenant"
+  ],
+  "components": [
+    {
+      "name": "labelstudio",
+      "type": "deployment",
+      "image": "heartexlabs/label-studio:1.23.2@sha256:afcc516a22775a39d0d66f4c2ddc95d01be3e3d3862b21fcf4f9de34b4ad4e12",
+      "ports": [
+        {
+          "port": 8080,
+          "protocol": "TCP",
+          "ingress": true
+        }
+      ],
+      "volumes": [
+        "labelstudio_data"
+      ]
+    }
+  ],
+  "networking": {
+    "ingress_ports": [
+      {
+        "port": 443,
+        "protocol": "TCP",
+        "tls": true
+      }
+    ],
+    "host_ports": [],
+    "websocket": true,
+    "notes": "Website und TLS-Zuordnung erfolgen in Insula; interne Komponenten bleiben im Tenant-Netz."
+  },
+  "volumes": [
+    {
+      "local_path": "labelstudio_data",
+      "container_path": "/label-studio/data",
+      "description": "Persistente Anwendungsdaten; Volume-Initialisierung anhand der Quellkonfiguration geprüft."
+    }
+  ],
+  "resources": {
+    "minimum": {
+      "cpu": "0.5",
+      "memory": "512Mi",
+      "storage": "2Gi"
+    },
+    "recommended": {
+      "cpu": "1",
+      "memory": "1Gi",
+      "storage": "5Gi"
+    }
+  },
+  "health_check": {
+    "initial_delay_seconds": 60,
+    "period_seconds": 30,
+    "port": 8080
+  },
+  "parameters": [
+    {
+      "key": "KIUNIT_PUBLIC_HOSTNAME",
+      "label": "Public Hostname",
+      "type": "string",
+      "required": true,
+      "description": "Vollständiger DNS-Name ohne https:// und ohne Pfad. Dieselbe Domain anschließend in Insula dieser Anwendung zuordnen."
+    }
+  ],
+  "tags": [
+    "kiunit",
+    "open-source",
+    "productivity"
+  ],
+  "env_vars": {
+    "fixed": {
+      "LABEL_STUDIO_HOST": "http://{{ENV:KIUNIT_PUBLIC_HOSTNAME}}",
+      "CSRF_TRUSTED_ORIGINS": "http://{{ENV:KIUNIT_PUBLIC_HOSTNAME}}"
+    },
+    "generated": [],
+    "configurable": [
+      "KIUNIT_PUBLIC_HOSTNAME"
+    ]
+  }
+}

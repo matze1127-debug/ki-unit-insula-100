@@ -1,0 +1,136 @@
+{
+  "name": "Open WebUI",
+  "code": "kiunit-open-webui",
+  "type": "application",
+  "version": "0.13.5",
+  "versionLockMode": "advisory",
+  "description": "Mehrbenutzer-Webchat für lokale Ollama-Modelle mit Dokumentenwissen, Werkzeuganschlüssen und administrativer Benutzerverwaltung.",
+  "url": "https://openwebui.com",
+  "documentation": "https://docs.openwebui.com",
+  "category": "productivity",
+  "tenancy": [
+    "single-tenant"
+  ],
+  "components": [
+    {
+      "name": "open-webui",
+      "type": "deployment",
+      "image": "ghcr.io/open-webui/open-webui:v0.13.5@sha256:e0dc5a8bf5c71cadf339d1e7b9408b357da75fb2854f82cad57a1609fadf2a22",
+      "ports": [
+        {
+          "port": 8080,
+          "protocol": "TCP",
+          "ingress": true
+        }
+      ],
+      "volumes": [
+        "data"
+      ]
+    }
+  ],
+  "networking": {
+    "ingress_ports": [
+      {
+        "port": 443,
+        "protocol": "TCP",
+        "tls": true,
+        "description": "Weboberfläche über HTTPS"
+      }
+    ],
+    "host_ports": [],
+    "websocket": true
+  },
+  "volumes": [
+    {
+      "local_path": "data",
+      "container_path": "/app/backend/data",
+      "description": "Benutzer, Chats, Dateien, Konfiguration und lokaler Datenbestand"
+    }
+  ],
+  "resources": {
+    "minimum": {
+      "cpu": "0.5",
+      "memory": "1Gi",
+      "storage": "5Gi"
+    },
+    "recommended": {
+      "cpu": "2",
+      "memory": "4Gi",
+      "storage": "20Gi"
+    }
+  },
+  "health_check": {
+    "port": 8080,
+    "initial_delay_seconds": 60,
+    "period_seconds": 30,
+    "path": "/health"
+  },
+  "parameters": [
+    {
+      "key": "WEBUI_URL",
+      "label": "Vollständige WebUI-URL",
+      "type": "string",
+      "required": true
+    },
+    {
+      "key": "WEBUI_ADMIN_EMAIL",
+      "label": "E-Mail des ersten Administrators",
+      "type": "string",
+      "required": true
+    },
+    {
+      "key": "WEBUI_ADMIN_NAME",
+      "label": "Name des ersten Administrators",
+      "type": "string",
+      "required": false,
+      "default": "KI-Unit Administrator"
+    },
+    {
+      "key": "OLLAMA_BASE_URL",
+      "label": "Interne Ollama-URL",
+      "type": "string",
+      "required": true,
+      "description": "Erreichbare Service-URL, normalerweise Port 11434 ohne /v1."
+    },
+    {
+      "key": "OFFLINE_MODE",
+      "label": "Offline-Modus nach Vorbereitung",
+      "type": "string",
+      "required": false,
+      "default": "false",
+      "description": "Erst nach lokaler Bereitstellung aller benötigten Embedding-/Reranker-Dateien auf true setzen.",
+      "advanced": true
+    }
+  ],
+  "tags": [
+    "ki-unit",
+    "ai",
+    "chat",
+    "open-webui"
+  ],
+  "env_vars": {
+    "fixed": {
+      "WEBUI_ADMIN_NAME": "KI-Unit Administrator",
+      "OFFLINE_MODE": "false",
+      "WEBUI_AUTH": "true",
+      "ENABLE_SIGNUP": "false",
+      "DEFAULT_USER_ROLE": "pending",
+      "ENABLE_OPENAI_API": "false",
+      "ENABLE_OLLAMA_API": "true",
+      "DO_NOT_TRACK": "true",
+      "SCARF_NO_ANALYTICS": "true",
+      "ANONYMIZED_TELEMETRY": "false"
+    },
+    "generated": [
+      "WEBUI_SECRET_KEY",
+      "WEBUI_ADMIN_PASSWORD"
+    ],
+    "configurable": [
+      "WEBUI_URL",
+      "WEBUI_ADMIN_EMAIL",
+      "WEBUI_ADMIN_NAME",
+      "OLLAMA_BASE_URL",
+      "OFFLINE_MODE"
+    ]
+  }
+}

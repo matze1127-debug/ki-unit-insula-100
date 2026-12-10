@@ -1,0 +1,118 @@
+{
+  "name": "OpenGewerk Handwerk Elektro PV",
+  "code": "kiunit-opengewerk",
+  "type": "application",
+  "version": "2026.12.10",
+  "description": "Deutsche Handwerkersoftware fuer Elektro/PV, Angebote, E-Rechnung und Baustellen. Pilot-Reife; eigene freigegebene Image-Builds erforderlich.",
+  "url": "https://github.com/opengewerk/opengewerk",
+  "documentation": "https://github.com/opengewerk/opengewerk",
+  "category": "productivity",
+  "tenancy": [
+    "single-tenant"
+  ],
+  "components": [
+    {
+      "name": "app",
+      "type": "deployment",
+      "image": "ghcr.io/REPLACE_OWNER/kiunit-opengewerk:BUILD_REQUIRED",
+      "ports": [
+        {
+          "port": 23700,
+          "protocol": "TCP",
+          "ingress": true
+        }
+      ],
+      "volumes": [
+        "data"
+      ],
+      "resourceShare": {
+        "weight": 1,
+        "minCpu": "100m",
+        "minMemory": "128Mi"
+      }
+    },
+    {
+      "name": "database",
+      "type": "deployment",
+      "image": "postgres:17-alpine",
+      "ports": [
+        {
+          "port": 5432,
+          "protocol": "TCP",
+          "ingress": false
+        }
+      ],
+      "volumes": [
+        "database"
+      ],
+      "resourceShare": {
+        "weight": 1,
+        "minCpu": "100m",
+        "minMemory": "128Mi"
+      },
+      "database": "postgresql"
+    }
+  ],
+  "networking": {
+    "ingress_ports": [
+      {
+        "port": 443,
+        "protocol": "TCP",
+        "tls": true
+      }
+    ],
+    "host_ports": [],
+    "websocket": false,
+    "notes": "Releases/Compose und die tatsaechliche Datenbankarchitektur zuerst pruefen. Keine Produktionsfreigabe."
+  },
+  "volumes": [
+    {
+      "local_path": "data",
+      "container_path": "/data",
+      "description": "Auftraege und Dokumente"
+    },
+    {
+      "local_path": "database",
+      "container_path": "/var/lib/postgresql/data",
+      "description": "Datenbankpersistenz"
+    }
+  ],
+  "resources": {
+    "minimum": {
+      "cpu": "1",
+      "memory": "1Gi",
+      "storage": "5Gi"
+    },
+    "recommended": {
+      "cpu": "4",
+      "memory": "8Gi",
+      "storage": "30Gi"
+    }
+  },
+  "health_check": {
+    "port": 23700,
+    "initial_delay_seconds": 90,
+    "period_seconds": 30
+  },
+  "parameters": [],
+  "tags": [
+    "kiunit",
+    "source-verified",
+    "new-manifest",
+    "not-live-tested",
+    "pilot",
+    "image-build-pipeline-prepared"
+  ],
+  "env_vars": {
+    "fixed": {
+      "DATABASE_URL": "postgresql://opengewerk:{{ENV_URLSAFE:POSTGRES_PASSWORD}}@{{SERVICE:database}}:5432/opengewerk",
+      "POSTGRES_DB": "opengewerk",
+      "POSTGRES_USER": "opengewerk"
+    },
+    "generated": [
+      "POSTGRES_PASSWORD",
+      "SESSION_SECRET"
+    ],
+    "configurable": []
+  }
+}

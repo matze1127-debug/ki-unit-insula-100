@@ -1,0 +1,78 @@
+{
+  "name": "Change Detection",
+  "code": "kiunit-changedetection",
+  "type": "application",
+  "version": "2026.12.4",
+  "versionLockMode": "strict",
+  "description": "Stay up-to-date with web-site content changes.",
+  "url": "https://github.com/dgtlmoon/changedetection.io",
+  "documentation": "https://github.com/dgtlmoon/changedetection.io/wiki",
+  "category": "monitoring",
+  "tenancy": [
+    "single-tenant"
+  ],
+  "components": [
+    {
+      "name": "changedetection",
+      "type": "deployment",
+      "image": "ghcr.io/dgtlmoon/changedetection.io:0.49@sha256:f8e58266319093ef28623f599ed9f796a4aa1fd9a3aa89f6a17cfceb32aa6530",
+      "ports": [
+        {
+          "port": 5000,
+          "protocol": "TCP",
+          "ingress": true
+        }
+      ],
+      "volumes": [
+        "datastore"
+      ]
+    }
+  ],
+  "networking": {
+    "ingress_ports": [
+      {
+        "port": 443,
+        "protocol": "TCP",
+        "tls": true
+      }
+    ],
+    "host_ports": [],
+    "websocket": true,
+    "notes": "Website und TLS-Zuordnung erfolgen in Insula; interne Komponenten bleiben im Tenant-Netz."
+  },
+  "volumes": [
+    {
+      "local_path": "datastore",
+      "container_path": "/datastore",
+      "description": "Persistente Anwendungsdaten; Volume-Initialisierung anhand der Quellkonfiguration geprüft."
+    }
+  ],
+  "resources": {
+    "minimum": {
+      "cpu": "0.5",
+      "memory": "512Mi",
+      "storage": "2Gi"
+    },
+    "recommended": {
+      "cpu": "1",
+      "memory": "1Gi",
+      "storage": "5Gi"
+    }
+  },
+  "health_check": {
+    "initial_delay_seconds": 60,
+    "period_seconds": 30,
+    "port": 5000
+  },
+  "parameters": [],
+  "tags": [
+    "kiunit",
+    "open-source",
+    "monitoring"
+  ],
+  "env_vars": {
+    "fixed": {},
+    "generated": [],
+    "configurable": []
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "name": "Syncthing",
+  "code": "kiunit-syncthing",
+  "type": "application",
+  "version": "v2.1.7-ls238",
+  "versionLockMode": "strict",
+  "description": "Dateien zwischen ausdrücklich freigegebenen Geräten synchronisieren.",
+  "url": "https://github.com/syncthing/syncthing",
+  "documentation": "https://docs.linuxserver.io/images/docker-syncthing/",
+  "category": "storage",
+  "tenancy": [
+    "single-tenant"
+  ],
+  "components": [
+    {
+      "name": "app",
+      "type": "deployment",
+      "image": "lscr.io/linuxserver/syncthing:latest@sha256:91e5a75d719b4f9919fc5332c7350d1477cf07bd62143506cec88694e94fbbc9",
+      "ports": [
+        {
+          "port": 8384,
+          "protocol": "TCP",
+          "ingress": false
+        }
+      ],
+      "volumes": [
+        "config",
+        "data1",
+        "data2"
+      ],
+      "resourceShare": {
+        "weight": 4,
+        "minCpu": "0.05",
+        "minMemory": "64Mi"
+      }
+    },
+    {
+      "name": "access",
+      "type": "deployment",
+      "image": "caddy:2-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0",
+      "ports": [
+        {
+          "port": 8080,
+          "protocol": "TCP",
+          "ingress": true
+        }
+      ],
+      "volumes": [],
+      "command": [
+        "/bin/sh",
+        "-c",
+        "set -eu\ntest -n \"$KI_WEB_PASSWORD\"\nHASH=\"$(caddy hash-password --plaintext \"$KI_WEB_PASSWORD\")\"\ncat > /tmp/Caddyfile <<EOF\n:8080 {\n  basic_auth {\n    admin $HASH\n  }\n  reverse_proxy $KI_PROXY_UPSTREAM\n}\nEOF\nexec caddy run --config /tmp/Caddyfile --adapter caddyfile\n"
+      ],
+      "resourceShare": {
+        "weight": 1,
+        "minCpu": "0.05",
+        "minMemory": "64Mi"
+      }
+    }
+  ],
+  "networking": {
+    "ingress_ports": [
+      {
+        "port": 443,
+        "protocol": "TCP",
+        "tls": true
+      }
+    ],
+    "host_ports": [],
+    "websocket": true,
+    "notes": "TLS und Website-Zuordnung erfolgen durch Insula. Eine Installation je Kunde."
+  },
+  "volumes": [
+    {
+      "local_path": "config",
+      "container_path": "/config"
+    },
+    {
+      "local_path": "data1",
+      "container_path": "/data1"
+    },
+    {
+      "local_path": "data2",
+      "container_path": "/data2"
+    }
+  ],
+  "resources": {
+    "minimum": {
+      "cpu": "0.5",
+      "memory": "512Mi",
+      "storage": "30Gi"
+    },
+    "recommended": {
+      "cpu": "1",
+      "memory": "2Gi",
+      "storage": "30Gi"
+    }
+  },
+  "health_check": {
+    "initial_delay_seconds": 30,
+    "period_seconds": 30,
+    "port": 8080
+  },
+  "parameters": [],
+  "tags": [
+    "kiunit",
+    "open-source",
+    "storage"
+  ],
+  "env_vars": {
+    "fixed": {
+      "PUID": "1000",
+      "PGID": "1000",
+      "TZ": "Europe/Berlin",
+      "KI_PROXY_UPSTREAM": "{{SERVICE:app}}:8384"
+    },
+    "generated": [
+      "KI_WEB_PASSWORD"
+    ],
+    "configurable": []
+  }
+}

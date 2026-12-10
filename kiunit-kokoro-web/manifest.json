@@ -1,0 +1,83 @@
+{
+  "name": "Kokoro Web",
+  "code": "kiunit-kokoro-web",
+  "type": "application",
+  "version": "2026.12.4",
+  "versionLockMode": "strict",
+  "description": "Kokoro Web provides an interface for text-to-speech using advanced AI voice synthesis. It allows model caching and API integration with authentication.",
+  "url": "https://github.com/eduardolat/kokoro-web",
+  "documentation": "https://github.com/eduardolat/kokoro-web#readme",
+  "category": "productivity",
+  "tenancy": [
+    "single-tenant"
+  ],
+  "components": [
+    {
+      "name": "kokoro-web",
+      "type": "deployment",
+      "image": "ghcr.io/eduardolat/kokoro-web:latest@sha256:58202493d16e2b116a9593fc02adf8ceaca6e8a95ad72369733059707a7d3d17",
+      "ports": [
+        {
+          "port": 3000,
+          "protocol": "TCP",
+          "ingress": true
+        }
+      ],
+      "volumes": [
+        "kokoro_cache"
+      ]
+    }
+  ],
+  "networking": {
+    "ingress_ports": [
+      {
+        "port": 443,
+        "protocol": "TCP",
+        "tls": true
+      }
+    ],
+    "host_ports": [],
+    "websocket": true,
+    "notes": "Website und TLS-Zuordnung erfolgen in Insula; interne Komponenten bleiben im Tenant-Netz."
+  },
+  "volumes": [
+    {
+      "local_path": "kokoro_cache",
+      "container_path": "/kokoro/cache",
+      "description": "Persistente Anwendungsdaten; Volume-Initialisierung anhand der Quellkonfiguration geprüft."
+    }
+  ],
+  "resources": {
+    "minimum": {
+      "cpu": "1",
+      "memory": "2Gi",
+      "storage": "5Gi"
+    },
+    "recommended": {
+      "cpu": "2",
+      "memory": "4Gi",
+      "storage": "10Gi"
+    }
+  },
+  "health_check": {
+    "initial_delay_seconds": 60,
+    "period_seconds": 30,
+    "port": 3000
+  },
+  "parameters": [],
+  "tags": [
+    "kiunit",
+    "open-source",
+    "productivity"
+  ],
+  "env_vars": {
+    "fixed": {
+      "KW_SECRET_API_KEY": "{{ENV:KIUNIT_API_KEY}}",
+      "KW_PUBLIC_NO_TRACK": "false"
+    },
+    "generated": [
+      "KIUNIT_API_KEY"
+    ],
+    "configurable": []
+  }
+}

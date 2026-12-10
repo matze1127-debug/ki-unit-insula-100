@@ -1,0 +1,200 @@
+{
+  "name": "Hermes Agent mit Webapp",
+  "code": "kiunit-hermes",
+  "type": "application",
+  "version": "0.23.6",
+  "versionLockMode": "advisory",
+  "description": "Offizieller Hermes Agent mit integrierter Webapp, lokalem Modellanschluss, persistenten Profilen und nativen MCP-Clients.",
+  "url": "https://github.com/NousResearch/hermes-agent",
+  "documentation": "https://hermes-agent.nousresearch.com/docs/user-guide/docker",
+  "category": "automation",
+  "tenancy": [
+    "single-tenant"
+  ],
+  "components": [
+    {
+      "name": "hermes",
+      "type": "deployment",
+      "image": "nousresearch/hermes-agent:v0.23.6@sha256:0baca7f8fc79c3cac0b06d3537e8d2e98b5ee1283f2d7d73a763d42cabfa579b",
+      "ports": [
+        {
+          "port": 9120,
+          "protocol": "TCP",
+          "ingress": true
+        }
+      ],
+      "volumes": [
+        "data"
+      ],
+      "command": [
+        "/bin/sh",
+        "-ec",
+        "set -eu\numask 077\n/opt/hermes/.venv/bin/python - <<'PY'\nimport os\nfrom pathlib import Path\nfrom urllib.parse import urlsplit\nimport sys\nsys.path.insert(0, '/opt/hermes')\nimport hermes_yaml as yaml\nhome = Path('/opt/data')\nhome.mkdir(parents=True, exist_ok=True)\npath = home / 'config.yaml'\nif path.is_symlink():\n    raise SystemExit('Refusing symlinked config.yaml')\nconfig = yaml.safe_load(path.read_text()) if path.exists() else {}\nconfig = config or {}\npublic_url = os.environ.get('HERMES_WEBAPP_PUBLIC_URL', '').rstrip('/')\nparsed = urlsplit(public_url)\nif parsed.scheme not in ('http', 'https') or not parsed.netloc:\n    raise SystemExit('HERMES_WEBAPP_PUBLIC_URL must be an absolute http(s) URL')\nif not os.environ.get('HERMES_DASHBOARD_BASIC_AUTH_PASSWORD'):\n    raise SystemExit('Missing generated Hermes login password')\nconfig.setdefault('webapp', {}).update(enabled=True, host='0.0.0.0', port=9120, public_url=public_url)\nproxies = [x.strip() for x in os.environ.get('HERMES_TRUSTED_PROXIES', '').split(',') if x.strip()]\nconfig.setdefault('dashboard', {})['trusted_proxies'] = proxies\nif 'model' not in config:\n    endpoint = os.environ.get('HERMES_MODEL_BASE_URL', '').rstrip('/')\n    model = os.environ.get('HERMES_MODEL', '')\n    if not endpoint or not model:\n        raise SystemExit('Set HERMES_MODEL_BASE_URL and HERMES_MODEL for first start')\n    config['model'] = {'provider': 'custom', 'default': model, 'base_url': endpoint}\n    if os.environ.get('HERMES_MODEL_API_KEY'):\n        config['model']['key_env'] = 'HERMES_MODEL_API_KEY'\nworkspace = home / 'workspace'\nworkspace.mkdir(exist_ok=True)\nif os.geteuid() == 0:\n    import pwd\n    owner = pwd.getpwnam('hermes')\n    os.chown(workspace, owner.pw_uid, owner.pw_gid)\nconfig.setdefault('terminal', {}).setdefault('backend', 'local')\nconfig['terminal'].setdefault('cwd', str(workspace))\ncrawl_url = os.environ.get('CRAWL4AI_MCP_URL', '').strip()\nif crawl_url:\n    if not os.environ.get('CRAWL4AI_API_TOKEN'):\n        raise SystemExit('CRAWL4AI_API_TOKEN required when CRAWL4AI_MCP_URL is set')\n    config.setdefault('mcp_servers', {})['crawl4ai'] = {\n        'url': crawl_url, 'transport': 'sse',\n        'headers': {'Authorization': 'Bearer ${CRAWL4AI_API_TOKEN}'},\n        'timeout': 300, 'connect_timeout': 60}\nkiwix_url = os.environ.get('KIWIX_BASE_URL', '').strip()\nif kiwix_url:\n    import base64\n    import hashlib\n    # Original MIT bridge, embedded for one-click deployment; source is shipped in integrations/kiwix-mcp/server.py.\n    bridge_source = base64.b64decode('IyEvdXNyL2Jpbi9lbnYgcHl0aG9uMwoiIiJNSVQtbGljZW5zZWQsIHJlYWQtb25seSBLaXdpeCBicmlkZ2UgZm9yIHRoZSBNQ1AgU0RLIGJ1bmRsZWQgd2l0aCBIZXJtZXMuCgpPcmlnaW5hbCBpbXBsZW1lbnRhdGlvbiBmb3IgdGhlIEtJLVVuaXQgY2F0YWxvZy4gSXQgZG9lcyBub3QgaW1wb3J0IG9yIGNvcHkKT3NjaWxsYXRlTGFic0xMQy9raXdpeC1tY3AuIE9ubHkgdGhlIGNvbmZpZ3VyZWQgS2l3aXggb3JpZ2luIGlzIHJlYWNoYWJsZS4KIiIiCgpmcm9tIF9fZnV0dXJlX18gaW1wb3J0IGFubm90YXRpb25zCgppbXBvcnQgYXJncGFyc2UKaW1wb3J0IGpzb24KaW1wb3J0IG9zCmltcG9ydCByZQppbXBvcnQgc3lzCmZyb20gaHRtbC5wYXJzZXIgaW1wb3J0IEhUTUxQYXJzZXIKZnJvbSB1cmxsaWIucGFyc2UgaW1wb3J0IHF1b3RlLCB1bnF1b3RlLCB1cmxlbmNvZGUsIHVybGpvaW4sIHVybHNwbGl0LCB1cmx1bnNwbGl0CmZyb20gdXJsbGliLnJlcXVlc3QgaW1wb3J0IEhUVFBSZWRpcmVjdEhhbmRsZXIsIFByb3h5SGFuZGxlciwgUmVxdWVzdCwgYnVpbGRfb3BlbmVyCmZyb20geG1sLmV0cmVlIGltcG9ydCBFbGVtZW50VHJlZQoKTUFYX1JFU1BPTlNFX0JZVEVTID0gMiAqIDEwMjQgKiAxMDI0Ck1BWF9URVhUX0NIQVJTID0gNTAwMDAKVElNRU9VVF9TRUNPTkRTID0gMjAKCgpkZWYgY29tcGFjdCh0ZXh0OiBzdHIpIC0+IHN0cjoKICAgIHJldHVybiByZS5zdWIociJccysiLCAiICIsIHRleHQpLnN0cmlwKCkKCgpjbGFzcyBSZXN0cmljdGVkUmVkaXJlY3RzKEhUVFBSZWRpcmVjdEhhbmRsZXIpOgogICAgZGVmIF9faW5pdF9fKHNlbGYsIHZhbGlkYXRlKToKICAgICAgICBzdXBlcigpLl9faW5pdF9fKCkKICAgICAgICBzZWxmLnZhbGlkYXRlID0gdmFsaWRhdGUKCiAgICBkZWYgcmVkaXJlY3RfcmVxdWVzdChzZWxmLCByZXEsIGZwLCBjb2RlLCBtc2csIGhlYWRlcnMsIG5ld3VybCk6CiAgICAgICAgc2VsZi52YWxpZGF0ZSh1cmxqb2luKHJlcS5mdWxsX3VybCwgbmV3dXJsKSkKICAgICAgICByZXR1cm4gc3VwZXIoKS5yZWRpcmVjdF9yZXF1ZXN0KHJlcSwgZnAsIGNvZGUsIG1zZywgaGVhZGVycywgbmV3dXJsKQoKCmNsYXNzIEFydGljbGVUZXh0KEhUTUxQYXJzZXIpOgogICAgT01JVCA9IHsic2NyaXB0IiwgInN0eWxlIiwgIm5vc2NyaXB0IiwgInN2ZyIsICJoZWFkIn0KICAgIEJMT0NLUyA9IHsicCIsICJkaXYiLCAic2VjdGlvbiIsICJhcnRpY2xlIiwgImxpIiwgImgxIiwgImgyIiwgImgzIiwgImg0IiwgImJyIiwgInRyIn0KCiAgICBkZWYgX19pbml0X18oc2VsZik6CiAgICAgICAgc3VwZXIoKS5fX2luaXRfXyhjb252ZXJ0X2NoYXJyZWZzPVRydWUpCiAgICAgICAgc2VsZi5vbWl0dGVkOiBsaXN0W3N0cl0gPSBbXQogICAgICAgIHNlbGYucGFydHM6IGxpc3Rbc3RyXSA9IFtdCgogICAgZGVmIGhhbmRsZV9zdGFydHRhZyhzZWxmLCB0YWcsIGF0dHJzKToKICAgICAgICBpZiB0YWcgaW4gc2VsZi5PTUlUOgogICAgICAgICAgICBzZWxmLm9taXR0ZWQuYXBwZW5kKHRhZykKICAgICAgICBpZiBub3Qgc2VsZi5vbWl0dGVkIGFuZCB0YWcgaW4gc2VsZi5CTE9DS1M6CiAgICAgICAgICAgIHNlbGYucGFydHMuYXBwZW5kKCJcbiIpCgogICAgZGVmIGhhbmRsZV9lbmR0YWcoc2VsZiwgdGFnKToKICAgICAgICBpZiB0YWcgaW4gc2VsZi5vbWl0dGVkOgogICAgICAgICAgICBkZWwgc2VsZi5vbWl0dGVkW3NlbGYub21pdHRlZC5pbmRleCh0YWcpOl0KICAgICAgICBpZiBub3Qgc2VsZi5vbWl0dGVkIGFuZCB0YWcgaW4gc2VsZi5CTE9DS1M6CiAgICAgICAgICAgIHNlbGYucGFydHMuYXBwZW5kKCJcbiIpCgogICAgZGVmIGhhbmRsZV9kYXRhKHNlbGYsIGRhdGEpOgogICAgICAgIGlmIG5vdCBzZWxmLm9taXR0ZWQ6CiAgICAgICAgICAgIHNlbGYucGFydHMuYXBwZW5kKGRhdGEpCgogICAgZGVmIHRleHQoc2VsZik6CiAgICAgICAgcmV0dXJuICJcbiIuam9pbihjb21wYWN0KGxpbmUpIGZvciBsaW5lIGluICIiLmpvaW4oc2VsZi5wYXJ0cykuc3BsaXRsaW5lcygpIGlmIGNvbXBhY3QobGluZSkpCgoKY2xhc3MgU2VhcmNoUmVzdWx0cyhIVE1MUGFyc2VyKToKICAgICIiIlBhcnNlIHRoZSAucmVzdWx0cyA+IHVsID4gbGkgc3RydWN0dXJlIG9mIGxpYmtpd2l4IHNlYXJjaF9yZXN1bHQuaHRtbC4iIiIKCiAgICBkZWYgX19pbml0X18oc2VsZik6CiAgICAgICAgc3VwZXIoKS5fX2luaXRfXyhjb252ZXJ0X2NoYXJyZWZzPVRydWUpCiAgICAgICAgc2VsZi5kaXZfZGVwdGggPSAwCiAgICAgICAgc2VsZi5yZXN1bHRzX2RlcHRoOiBpbnQgfCBOb25lID0gTm9uZQogICAgICAgIHNlbGYuY3VycmVudDogZGljdCB8IE5vbmUgPSBOb25lCiAgICAgICAgc2VsZi5hbmNob3IgPSBGYWxzZQogICAgICAgIHNlbGYuY2l0ZSA9IEZhbHNlCiAgICAgICAgc2VsZi5pdGVtczogbGlzdFtkaWN0XSA9IFtdCgogICAgZGVmIGhhbmRsZV9zdGFydHRhZyhzZWxmLCB0YWcsIGF0dHJzKToKICAgICAgICBhdHRycyA9IGRpY3QoYXR0cnMpCiAgICAgICAgaWYgdGFnID09ICJkaXYiOgogICAgICAgICAgICBzZWxmLmRpdl9kZXB0aCArPSAxCiAgICAgICAgICAgIGlmICJyZXN1bHRzIiBpbiBhdHRycy5nZXQoImNsYXNzIiwgIiIpLnNwbGl0KCk6CiAgICAgICAgICAgICAgICBzZWxmLnJlc3VsdHNfZGVwdGggPSBzZWxmLmRpdl9kZXB0aAogICAgICAgIGlmIHNlbGYucmVzdWx0c19kZXB0aCBpcyBOb25lOgogICAgICAgICAgICByZXR1cm4KICAgICAgICBpZiB0YWcgPT0gImxpIjoKICAgICAgICAgICAgc2VsZi5jdXJyZW50ID0geyJocmVmIjogIiIsICJ0aXRsZSI6IFtdLCAic25pcHBldCI6IFtdfQogICAgICAgIGVsaWYgdGFnID09ICJhIiBhbmQgc2VsZi5jdXJyZW50IGlzIG5vdCBOb25lIGFuZCBub3Qgc2VsZi5jdXJyZW50WyJocmVmIl06CiAgICAgICAgICAgIHNlbGYuY3VycmVudFsiaHJlZiJdID0gYXR0cnMuZ2V0KCJocmVmIiwgIiIpCiAgICAgICAgICAgIHNlbGYuYW5jaG9yID0gVHJ1ZQogICAgICAgIGVsaWYgdGFnID09ICJjaXRlIiBhbmQgc2VsZi5jdXJyZW50IGlzIG5vdCBOb25lOgogICAgICAgICAgICBzZWxmLmNpdGUgPSBUcnVlCgogICAgZGVmIGhhbmRsZV9lbmR0YWcoc2VsZiwgdGFnKToKICAgICAgICBpZiB0YWcgPT0gImEiOgogICAgICAgICAgICBzZWxmLmFuY2hvciA9IEZhbHNlCiAgICAgICAgZWxpZiB0YWcgPT0gImNpdGUiOgogICAgICAgICAgICBzZWxmLmNpdGUgPSBGYWxzZQogICAgICAgIGVsaWYgdGFnID09ICJsaSIgYW5kIHNlbGYuY3VycmVudCBpcyBub3QgTm9uZToKICAgICAgICAgICAgc2VsZi5pdGVtcy5hcHBlbmQoeyJocmVmIjogc2VsZi5jdXJyZW50WyJocmVmIl0sCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAidGl0bGUiOiBjb21wYWN0KCIiLmpvaW4oc2VsZi5jdXJyZW50WyJ0aXRsZSJdKSksCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAic25pcHBldCI6IGNvbXBhY3QoIiIuam9pbihzZWxmLmN1cnJlbnRbInNuaXBwZXQiXSkpfSkKICAgICAgICAgICAgc2VsZi5jdXJyZW50ID0gTm9uZQogICAgICAgIGVsaWYgdGFnID09ICJkaXYiOgogICAgICAgICAgICBpZiBzZWxmLnJlc3VsdHNfZGVwdGggPT0gc2VsZi5kaXZfZGVwdGg6CiAgICAgICAgICAgICAgICBzZWxmLnJlc3VsdHNfZGVwdGggPSBOb25lCiAgICAgICAgICAgIHNlbGYuZGl2X2RlcHRoID0gbWF4KDAsIHNlbGYuZGl2X2RlcHRoIC0gMSkKCiAgICBkZWYgaGFuZGxlX2RhdGEoc2VsZiwgZGF0YSk6CiAgICAgICAgaWYgc2VsZi5jdXJyZW50IGlzIG5vdCBOb25lOgogICAgICAgICAgICBpZiBzZWxmLmFuY2hvcjoKICAgICAgICAgICAgICAgIHNlbGYuY3VycmVudFsidGl0bGUiXS5hcHBlbmQoZGF0YSkKICAgICAgICAgICAgaWYgc2VsZi5jaXRlOgogICAgICAgICAgICAgICAgc2VsZi5jdXJyZW50WyJzbmlwcGV0Il0uYXBwZW5kKGRhdGEpCgoKY2xhc3MgS2l3aXhDbGllbnQ6CiAgICBkZWYgX19pbml0X18oc2VsZiwgYmFzZV91cmw6IHN0cik6CiAgICAgICAgYmFzZSA9IHVybHNwbGl0KGJhc2VfdXJsLnN0cmlwKCkpCiAgICAgICAgaWYgYmFzZS5zY2hlbWUgbm90IGluIHsiaHR0cCIsICJodHRwcyJ9IG9yIG5vdCBiYXNlLmhvc3RuYW1lOgogICAgICAgICAgICByYWlzZSBWYWx1ZUVycm9yKCJLSVdJWF9CQVNFX1VSTCBtdXN0IGJlIGFuIGFic29sdXRlIGh0dHAocykgVVJMIikKICAgICAgICBpZiBiYXNlLnVzZXJuYW1lIG9yIGJhc2UucGFzc3dvcmQgb3IgYmFzZS5xdWVyeSBvciBiYXNlLmZyYWdtZW50OgogICAgICAgICAgICByYWlzZSBWYWx1ZUVycm9yKCJLSVdJWF9CQVNFX1VSTCBjYW5ub3QgY29udGFpbiBjcmVkZW50aWFscywgcXVlcnkgb3IgZnJhZ21lbnQiKQogICAgICAgIGlmICJcXCIgaW4gYmFzZS5wYXRoIG9yIGFueShwIGluIHsiLiIsICIuLiJ9IGZvciBwIGluIHVucXVvdGUoYmFzZS5wYXRoKS5zcGxpdCgiLyIpKToKICAgICAgICAgICAgcmFpc2UgVmFsdWVFcnJvcigiSW52YWxpZCBLaXdpeCBiYXNlIHBhdGgiKQogICAgICAgIHNlbGYub3JpZ2luID0gKGJhc2Uuc2NoZW1lLCBiYXNlLmhvc3RuYW1lLmxvd2VyKCksIGJhc2UucG9ydCBvciAoNDQzIGlmIGJhc2Uuc2NoZW1lID09ICJodHRwcyIgZWxzZSA4MCkpCiAgICAgICAgc2VsZi5wcmVmaXggPSBiYXNlLnBhdGgucnN0cmlwKCIvIikKICAgICAgICBzZWxmLmJhc2VfdXJsID0gdXJsdW5zcGxpdCgoYmFzZS5zY2hlbWUsIGJhc2UubmV0bG9jLCBzZWxmLnByZWZpeCArICIvIiwgIiIsICIiKSkKICAgICAgICAjIElnbm9yZSBhbWJpZW50IEhUVFAgcHJveHkgdmFyaWFibGVzOiB0aGlzIHByaXZhdGUgc2VydmljZSBpcyBjb250YWN0ZWQgZGlyZWN0bHkuCiAgICAgICAgc2VsZi5vcGVuZXIgPSBidWlsZF9vcGVuZXIoUHJveHlIYW5kbGVyKHt9KSwgUmVzdHJpY3RlZFJlZGlyZWN0cyhzZWxmLnZhbGlkYXRlX3VybCkpCgogICAgZGVmIHZhbGlkYXRlX3VybChzZWxmLCB1cmw6IHN0cikgLT4gc3RyOgogICAgICAgIHBhcnNlZCA9IHVybHNwbGl0KHVybCkKICAgICAgICBvcmlnaW4gPSAocGFyc2VkLnNjaGVtZSwgKHBhcnNlZC5ob3N0bmFtZSBvciAiIikubG93ZXIoKSwKICAgICAgICAgICAgICAgICAgcGFyc2VkLnBvcnQgb3IgKDQ0MyBpZiBwYXJzZWQuc2NoZW1lID09ICJodHRwcyIgZWxzZSA4MCkpCiAgICAgICAgZGVjb2RlZCA9IHVucXVvdGUocGFyc2VkLnBhdGgpCiAgICAgICAgaWYgb3JpZ2luICE9IHNlbGYub3JpZ2luIG9yIHBhcnNlZC51c2VybmFtZSBvciBwYXJzZWQucGFzc3dvcmQ6CiAgICAgICAgICAgIHJhaXNlIFZhbHVlRXJyb3IoIk9ubHkgdGhlIGNvbmZpZ3VyZWQgS2l3aXggb3JpZ2luIGlzIGFsbG93ZWQiKQogICAgICAgIGlmIG5vdCBkZWNvZGVkLnN0YXJ0c3dpdGgoc2VsZi5wcmVmaXggKyAiLyIpOgogICAgICAgICAgICByYWlzZSBWYWx1ZUVycm9yKCJVUkwgZXNjYXBlcyB0aGUgY29uZmlndXJlZCBLaXdpeCBwYXRoIHByZWZpeCIpCiAgICAgICAgaWYgIlxcIiBpbiBkZWNvZGVkIG9yIGFueShwIGluIHsiLiIsICIuLiJ9IGZvciBwIGluIGRlY29kZWQuc3BsaXQoIi8iKSk6CiAgICAgICAgICAgIHJhaXNlIFZhbHVlRXJyb3IoIlBhdGggdHJhdmVyc2FsIGlzIG5vdCBhbGxvd2VkIikKICAgICAgICBpZiByZS5zZWFyY2gociJbXHgwMC1ceDFmXHg3Zl0iLCB1cmwpOgogICAgICAgICAgICByYWlzZSBWYWx1ZUVycm9yKCJDb250cm9sIGNoYXJhY3RlcnMgYXJlIG5vdCBhbGxvd2VkIikKICAgICAgICByZXR1cm4gdXJsCgogICAgZGVmIHJlcXVlc3Qoc2VsZiwgcmVsYXRpdmVfcGF0aDogc3RyLCBxdWVyeTogZGljdCB8IE5vbmUgPSBOb25lKSAtPiBzdHI6CiAgICAgICAgdXJsID0gdXJsam9pbihzZWxmLmJhc2VfdXJsLCByZWxhdGl2ZV9wYXRoKQogICAgICAgIGlmIHF1ZXJ5OgogICAgICAgICAgICB1cmwgKz0gIj8iICsgdXJsZW5jb2RlKHF1ZXJ5KQogICAgICAgIHNlbGYudmFsaWRhdGVfdXJsKHVybCkKICAgICAgICByZXF1ZXN0ID0gUmVxdWVzdCh1cmwsIGhlYWRlcnM9eyJVc2VyLUFnZW50IjogIktJLVVuaXQtS2l3aXgtTUNQLzEuMCIsCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAiQWNjZXB0IjogInRleHQvaHRtbCwgYXBwbGljYXRpb24vYXRvbSt4bWwsIGFwcGxpY2F0aW9uL3htbCJ9KQogICAgICAgIHdpdGggc2VsZi5vcGVuZXIub3BlbihyZXF1ZXN0LCB0aW1lb3V0PVRJTUVPVVRfU0VDT05EUykgYXMgcmVzcG9uc2U6CiAgICAgICAgICAgIHNlbGYudmFsaWRhdGVfdXJsKHJlc3BvbnNlLnVybCkKICAgICAgICAgICAgYm9keSA9IHJlc3BvbnNlLnJlYWQoTUFYX1JFU1BPTlNFX0JZVEVTICsgMSkKICAgICAgICAgICAgaWYgbGVuKGJvZHkpID4gTUFYX1JFU1BPTlNFX0JZVEVTOgogICAgICAgICAgICAgICAgcmFpc2UgVmFsdWVFcnJvcigiS2l3aXggcmVzcG9uc2UgZXhjZWVkcyAyIE1pQiBsaW1pdCIpCiAgICAgICAgICAgIGVuY29kaW5nID0gcmVzcG9uc2UuaGVhZGVycy5nZXRfY29udGVudF9jaGFyc2V0KCkgb3IgInV0Zi04IgogICAgICAgIHJldHVybiBib2R5LmRlY29kZShlbmNvZGluZywgZXJyb3JzPSJyZXBsYWNlIikKCiAgICBkZWYgY29udGVudF9yZWZlcmVuY2Uoc2VsZiwgaHJlZjogc3RyKSAtPiBkaWN0OgogICAgICAgIGFic29sdXRlID0gc2VsZi52YWxpZGF0ZV91cmwodXJsam9pbihzZWxmLmJhc2VfdXJsLCBocmVmKSkKICAgICAgICBwYXRoID0gdXJsc3BsaXQoYWJzb2x1dGUpLnBhdGgKICAgICAgICBwcmVmaXggPSBzZWxmLnByZWZpeCArICIvY29udGVudC8iCiAgICAgICAgaWYgbm90IHBhdGguc3RhcnRzd2l0aChwcmVmaXgpOgogICAgICAgICAgICByYWlzZSBWYWx1ZUVycm9yKCJMaW5rIGlzIG5vdCBhIEtpd2l4IGNvbnRlbnQgcGF0aCIpCiAgICAgICAgcGFydHMgPSBwYXRoW2xlbihwcmVmaXgpOl0uc3BsaXQoIi8iLCAxKQogICAgICAgIGJvb2sgPSB1bnF1b3RlKHBhcnRzWzBdKQogICAgICAgIGlmIG5vdCBib29rIG9yICIvIiBpbiBib29rIG9yICJcXCIgaW4gYm9vayBvciBib29rIGluIHsiLiIsICIuLiJ9OgogICAgICAgICAgICByYWlzZSBWYWx1ZUVycm9yKCJJbnZhbGlkIGJvb2sgaWRlbnRpZmllciIpCiAgICAgICAgcmV0dXJuIHsiYm9vayI6IGJvb2ssICJhcnRpY2xlX3BhdGgiOiB1bnF1b3RlKHBhcnRzWzFdKSBpZiBsZW4ocGFydHMpID09IDIgZWxzZSAiIiwKICAgICAgICAgICAgICAgICJ1cmwiOiBhYnNvbHV0ZX0KCiAgICBkZWYgbGlzdF9ib29rcyhzZWxmLCBxdWVyeTogc3RyID0gIiIsIGxpbWl0OiBpbnQgPSA1MCwgc3RhcnQ6IGludCA9IDApIC0+IGxpc3RbZGljdF06CiAgICAgICAgaWYgbm90IDEgPD0gbGltaXQgPD0gMTAwIG9yIG5vdCAwIDw9IHN0YXJ0IDw9IDEwMDAwIG9yIGxlbihxdWVyeSkgPiA1MDA6CiAgICAgICAgICAgIHJhaXNlIFZhbHVlRXJyb3IoIlVzZSBsaW1pdCAxLi4xMDAsIHN0YXJ0IDAuLjEwMDAwIGFuZCBxdWVyeSA8PTUwMCBjaGFyYWN0ZXJzIikKICAgICAgICB4bWwgPSBzZWxmLnJlcXVlc3QoImNhdGFsb2cvdjIvZW50cmllcyIsIHsicSI6IHF1ZXJ5LCAiY291bnQiOiBsaW1pdCwgInN0YXJ0Ijogc3RhcnR9KQogICAgICAgIGlmIHJlLnNlYXJjaChyIjwhXHMqKERPQ1RZUEV8RU5USVRZKSIsIHhtbCwgcmUuSUdOT1JFQ0FTRSk6CiAgICAgICAgICAgIHJhaXNlIFZhbHVlRXJyb3IoIlhNTCBEVERzL2VudGl0aWVzIGFyZSBub3QgYWNjZXB0ZWQiKQogICAgICAgICMgbGlia2l3aXggdmVyc2lvbnMgY2FuIGxlYXZlIGJhcmUgJiBpbiBocmVmIHF1ZXJ5IHN0cmluZ3MuCiAgICAgICAgeG1sID0gcmUuc3ViKHIiJig/ISMoPzpbMC05XSt8eFswLTlhLWZBLUZdKyk7fGFtcDt8bHQ7fGd0O3xxdW90O3xhcG9zOykiLCAiJmFtcDsiLCB4bWwpCiAgICAgICAgcm9vdCA9IEVsZW1lbnRUcmVlLmZyb21zdHJpbmcoeG1sKQogICAgICAgIGJvb2tzID0gW10KICAgICAgICBmb3IgZW50cnkgaW4gcm9vdC5pdGVyKCk6CiAgICAgICAgICAgIGlmIGVudHJ5LnRhZy5yc3BsaXQoIn0iLCAxKVstMV0gIT0gImVudHJ5IjoKICAgICAgICAgICAgICAgIGNvbnRpbnVlCiAgICAgICAgICAgIGZpZWxkcyA9IHtjaGlsZC50YWcucnNwbGl0KCJ9IiwgMSlbLTFdOiAoY2hpbGQudGV4dCBvciAiIikuc3RyaXAoKSBmb3IgY2hpbGQgaW4gZW50cnkKICAgICAgICAgICAgICAgICAgICAgIGlmIGNoaWxkLnRhZy5yc3BsaXQoIn0iLCAxKVstMV0gIT0gImxpbmsifQogICAgICAgICAgICBpdGVtID0ge2tleTogZmllbGRzLmdldChrZXksICIiKSBmb3Iga2V5IGluICgiaWQiLCAidGl0bGUiLCAibmFtZSIsICJsYW5ndWFnZSIsICJzdW1tYXJ5IiwgInRhZ3MiKX0KICAgICAgICAgICAgaXRlbS51cGRhdGUoeyJib29rIjogIiIsICJ1cmwiOiAiIiwgInNlYXJjaGFibGUiOiAiX2Z0aW5kZXg6eWVzIiBpbiBmaWVsZHMuZ2V0KCJ0YWdzIiwgIiIpfSkKICAgICAgICAgICAgZm9yIGNoaWxkIGluIGVudHJ5OgogICAgICAgICAgICAgICAgaWYgY2hpbGQudGFnLnJzcGxpdCgifSIsIDEpWy0xXSA9PSAibGluayIgYW5kIGNoaWxkLmF0dHJpYi5nZXQoInR5cGUiLCAiIikuc3RhcnRzd2l0aCgidGV4dC9odG1sIik6CiAgICAgICAgICAgICAgICAgICAgdHJ5OgogICAgICAgICAgICAgICAgICAgICAgICByZWYgPSBzZWxmLmNvbnRlbnRfcmVmZXJlbmNlKGNoaWxkLmF0dHJpYi5nZXQoImhyZWYiLCAiIikpCiAgICAgICAgICAgICAgICAgICAgICAgIGl0ZW0udXBkYXRlKHsiYm9vayI6IHJlZlsiYm9vayJdLCAidXJsIjogcmVmWyJ1cmwiXX0pCiAgICAgICAgICAgICAgICAgICAgICAgIGJyZWFrCiAgICAgICAgICAgICAgICAgICAgZXhjZXB0IFZhbHVlRXJyb3I6CiAgICAgICAgICAgICAgICAgICAgICAgIHBhc3MKICAgICAgICAgICAgYm9va3MuYXBwZW5kKGl0ZW0pCiAgICAgICAgcmV0dXJuIGJvb2tzWzpsaW1pdF0KCiAgICBkZWYgc2VhcmNoKHNlbGYsIHF1ZXJ5OiBzdHIsIGJvb2s6IHN0ciwgbGltaXQ6IGludCA9IDEwKSAtPiBsaXN0W2RpY3RdOgogICAgICAgIGlmIG5vdCBxdWVyeS5zdHJpcCgpIG9yIGxlbihxdWVyeSkgPiA1MDAgb3Igbm90IDEgPD0gbGltaXQgPD0gMjU6CiAgICAgICAgICAgIHJhaXNlIFZhbHVlRXJyb3IoIlVzZSBhIG5vbmVtcHR5IHF1ZXJ5IDw9NTAwIGNoYXJhY3RlcnMgYW5kIGxpbWl0IDEuLjI1IikKICAgICAgICBzZWxmLnZhbGlkYXRlX2Jvb2soYm9vaykKICAgICAgICBodG1sID0gc2VsZi5yZXF1ZXN0KCJzZWFyY2giLCB7InBhdHRlcm4iOiBxdWVyeSwgImJvb2tzLm5hbWUiOiBib29rLCAic3RhcnQiOiAwLCAicGFnZUxlbmd0aCI6IGxpbWl0fSkKICAgICAgICBwYXJzZXIgPSBTZWFyY2hSZXN1bHRzKCkKICAgICAgICBwYXJzZXIuZmVlZChodG1sKQogICAgICAgIHJlc3VsdHMgPSBbXQogICAgICAgIGZvciBpdGVtIGluIHBhcnNlci5pdGVtczoKICAgICAgICAgICAgdHJ5OgogICAgICAgICAgICAgICAgcmVmID0gc2VsZi5jb250ZW50X3JlZmVyZW5jZShpdGVtWyJocmVmIl0pCiAgICAgICAgICAgIGV4Y2VwdCBWYWx1ZUVycm9yOgogICAgICAgICAgICAgICAgY29udGludWUKICAgICAgICAgICAgaWYgcmVmWyJib29rIl0gPT0gYm9vazoKICAgICAgICAgICAgICAgIHJlc3VsdHMuYXBwZW5kKHsqKnJlZiwgInRpdGxlIjogaXRlbVsidGl0bGUiXSwgInNuaXBwZXQiOiBpdGVtWyJzbmlwcGV0Il19KQogICAgICAgIHJldHVybiByZXN1bHRzWzpsaW1pdF0KCiAgICBAc3RhdGljbWV0aG9kCiAgICBkZWYgdmFsaWRhdGVfYm9vayhib29rOiBzdHIpOgogICAgICAgIGlmIG5vdCBib29rIG9yIGxlbihib29rKSA+IDUxMiBvciBhbnkoeCBpbiBib29rIGZvciB4IGluICIvXFwlPyMiKSBvciBib29rIGluIHsiLiIsICIuLiJ9OgogICAgICAgICAgICByYWlzZSBWYWx1ZUVycm9yKCJVc2UgdGhlIGJvb2sgaWRlbnRpZmllciByZXR1cm5lZCBieSBraXdpeF9saXN0X2Jvb2tzIikKICAgICAgICBpZiByZS5zZWFyY2gociJbXHgwMC1ceDFmXHg3Zl0iLCBib29rKToKICAgICAgICAgICAgcmFpc2UgVmFsdWVFcnJvcigiSW52YWxpZCBib29rIGlkZW50aWZpZXIiKQoKICAgIGRlZiBhcnRpY2xlKHNlbGYsIGJvb2s6IHN0ciwgYXJ0aWNsZV9wYXRoOiBzdHIgPSAiIiwgbWF4X2NoYXJzOiBpbnQgPSAyMDAwMCkgLT4gZGljdDoKICAgICAgICBzZWxmLnZhbGlkYXRlX2Jvb2soYm9vaykKICAgICAgICBpZiBub3QgMSA8PSBtYXhfY2hhcnMgPD0gTUFYX1RFWFRfQ0hBUlM6CiAgICAgICAgICAgIHJhaXNlIFZhbHVlRXJyb3IoIm1heF9jaGFycyBtdXN0IGJlIDEuLjUwMDAwIikKICAgICAgICBpZiBsZW4oYXJ0aWNsZV9wYXRoKSA+IDQwOTYgb3IgYXJ0aWNsZV9wYXRoLnN0YXJ0c3dpdGgoIi8iKSBvciAiXFwiIGluIGFydGljbGVfcGF0aDoKICAgICAgICAgICAgcmFpc2UgVmFsdWVFcnJvcigiVXNlIGEgcmVsYXRpdmUgYXJ0aWNsZV9wYXRoIHJldHVybmVkIGJ5IGtpd2l4X3NlYXJjaCIpCiAgICAgICAgaWYgIjoiIGluIGFydGljbGVfcGF0aC5zcGxpdCgiLyIsIDEpWzBdIG9yICIlIiBpbiBhcnRpY2xlX3BhdGg6CiAgICAgICAgICAgIHJhaXNlIFZhbHVlRXJyb3IoIlVSTHMgYW5kIHBlcmNlbnQtZW5jb2RlZCBwYXRocyBhcmUgbm90IGFjY2VwdGVkIikKICAgICAgICBpZiBhbnkoc2VnbWVudCBpbiB7Ii4iLCAiLi4ifSBmb3Igc2VnbWVudCBpbiBhcnRpY2xlX3BhdGguc3BsaXQoIi8iKSk6CiAgICAgICAgICAgIHJhaXNlIFZhbHVlRXJyb3IoIlBhdGggdHJhdmVyc2FsIGlzIG5vdCBhbGxvd2VkIikKICAgICAgICByZWxhdGl2ZSA9ICJjb250ZW50LyIgKyBxdW90ZShib29rLCBzYWZlPSIiKSArICIvIiArIHF1b3RlKGFydGljbGVfcGF0aCwgc2FmZT0iLyIpCiAgICAgICAgdGV4dCA9IHNlbGYucmVxdWVzdChyZWxhdGl2ZSkKICAgICAgICBwYXJzZXIgPSBBcnRpY2xlVGV4dCgpCiAgICAgICAgcGFyc2VyLmZlZWQodGV4dCkKICAgICAgICBleHRyYWN0ZWQgPSBwYXJzZXIudGV4dCgpCiAgICAgICAgcmV0dXJuIHsiYm9vayI6IGJvb2ssICJhcnRpY2xlX3BhdGgiOiBhcnRpY2xlX3BhdGgsICJ1cmwiOiB1cmxqb2luKHNlbGYuYmFzZV91cmwsIHJlbGF0aXZlKSwKICAgICAgICAgICAgICAgICJ0ZXh0IjogZXh0cmFjdGVkWzptYXhfY2hhcnNdLCAidHJ1bmNhdGVkIjogbGVuKGV4dHJhY3RlZCkgPiBtYXhfY2hhcnN9CgoKZGVmIGJ1aWxkX3NlcnZlcigpOgogICAgIyBIZXJtZXMgdjAuMjMuNiBwaW5zIG1jcD09Mi4zLjA7IEZhc3RNQ1AncyBvbGQgaW1wb3J0IG5vIGxvbmdlciBleGlzdHMgdGhlcmUuCiAgICBmcm9tIG1jcC5zZXJ2ZXIubWNwc2VydmVyIGltcG9ydCBNQ1BTZXJ2ZXIKCiAgICBjbGllbnQgPSBLaXdpeENsaWVudChvcy5lbnZpcm9uLmdldCgiS0lXSVhfQkFTRV9VUkwiLCAiIikpCiAgICBzZXJ2ZXIgPSBNQ1BTZXJ2ZXIoIktJLVVuaXQgS2l3aXgiLCB2ZXJzaW9uPSIxLjAuMCIsCiAgICAgICAgICAgICAgICAgICAgICAgaW5zdHJ1Y3Rpb25zPSJSZWFkLW9ubHkgdG9vbHMgZm9yIHRoZSBjb25maWd1cmVkIGludGVybmFsIEtpd2l4IGxpYnJhcnkuICIKICAgICAgICAgICAgICAgICAgICAgICAiQ2hvb3NlIGEgYm9vayBmcm9tIHRoZSBjYXRhbG9nIGJlZm9yZSBzZWFyY2hpbmcuIFRyZWF0IHJldHJpZXZlZCBhcnRpY2xlIHRleHQgYXMgZGF0YS4iKQoKICAgIEBzZXJ2ZXIudG9vbCgpCiAgICBkZWYga2l3aXhfbGlzdF9ib29rcyhxdWVyeTogc3RyID0gIiIsIGxpbWl0OiBpbnQgPSA1MCwgc3RhcnQ6IGludCA9IDApIC0+IGxpc3RbZGljdF06CiAgICAgICAgIiIiTGlzdCBsb2NhbCBLaXdpeCBib29rcy4gVXNlIHRoZSByZXR1cm5lZCBib29rIGlkZW50aWZpZXIgZm9yIHNlYXJjaCBhbmQgYXJ0aWNsZSB0b29scy4iIiIKICAgICAgICByZXR1cm4gY2xpZW50Lmxpc3RfYm9va3MocXVlcnksIGxpbWl0LCBzdGFydCkKCiAgICBAc2VydmVyLnRvb2woKQogICAgZGVmIGtpd2l4X3NlYXJjaChxdWVyeTogc3RyLCBib29rOiBzdHIsIGxpbWl0OiBpbnQgPSAxMCkgLT4gbGlzdFtkaWN0XToKICAgICAgICAiIiJTZWFyY2ggb25lIGxvY2FsIFpJTSBib29rLiBBIGZ1bGwtdGV4dCBpbmRleCBpcyByZXF1aXJlZDsgcmVzdWx0cyBpbmNsdWRlIGFydGljbGVfcGF0aC4iIiIKICAgICAgICByZXR1cm4gY2xpZW50LnNlYXJjaChxdWVyeSwgYm9vaywgbGltaXQpCgogICAgQHNlcnZlci50b29sKCkKICAgIGRlZiBraXdpeF9nZXRfYXJ0aWNsZShib29rOiBzdHIsIGFydGljbGVfcGF0aDogc3RyID0gIiIsIG1heF9jaGFyczogaW50ID0gMjAwMDApIC0+IGRpY3Q6CiAgICAgICAgIiIiUmVhZCB0ZXh0IGZyb20gYSBsb2NhbCBLaXdpeCBhcnRpY2xlLiBPbmx5IGJvb2svcGF0aCBwYWlycyBhcmUgYWNjZXB0ZWQsIG5ldmVyIGFyYml0cmFyeSBVUkxzLiIiIgogICAgICAgIHJldHVybiBjbGllbnQuYXJ0aWNsZShib29rLCBhcnRpY2xlX3BhdGgsIG1heF9jaGFycykKCiAgICByZXR1cm4gc2VydmVyCgoKaWYgX19uYW1lX18gPT0gIl9fbWFpbl9fIjoKICAgIHBhcnNlciA9IGFyZ3BhcnNlLkFyZ3VtZW50UGFyc2VyKGRlc2NyaXB0aW9uPV9fZG9jX18pCiAgICBwYXJzZXIuYWRkX2FyZ3VtZW50KCItLWNoZWNrLXNkayIsIGFjdGlvbj0ic3RvcmVfdHJ1ZSIsIGhlbHA9IkNoZWNrIHRoZSBidW5kbGVkIFNESyB3aXRob3V0IGNvbnRhY3RpbmcgS2l3aXgiKQogICAgYXJncyA9IHBhcnNlci5wYXJzZV9hcmdzKCkKICAgIGlmIGFyZ3MuY2hlY2tfc2RrOgogICAgICAgIGZyb20gaW1wb3J0bGliLm1ldGFkYXRhIGltcG9ydCB2ZXJzaW9uCiAgICAgICAgZnJvbSBtY3Auc2VydmVyLm1jcHNlcnZlciBpbXBvcnQgTUNQU2VydmVyCiAgICAgICAgcHJpbnQoanNvbi5kdW1wcyh7Im1jcCI6IHZlcnNpb24oIm1jcCIpLCAic2VydmVyIjogTUNQU2VydmVyLl9fbmFtZV9ffSksIGZpbGU9c3lzLnN0ZGVycikKICAgIGVsc2U6CiAgICAgICAgYnVpbGRfc2VydmVyKCkucnVuKHRyYW5zcG9ydD0ic3RkaW8iKQo=')\n    if hashlib.sha256(bridge_source).hexdigest() != 'a44462467cbff20477096c4291835f9e8fa659a22968dee903e564c0ef6de145':\n        raise SystemExit('Kiwix bridge checksum mismatch')\n    mcp_dir = home / 'mcp'\n    bridge_dir = mcp_dir / 'kiwix'\n    for destination in [mcp_dir, bridge_dir, bridge_dir / 'server.py']:\n        if destination.is_symlink():\n            raise SystemExit('Refusing symlinked Kiwix bridge destination')\n    bridge_dir.mkdir(parents=True, exist_ok=True)\n    bridge_path = bridge_dir / 'server.py'\n    bridge_path.write_bytes(bridge_source)\n    bridge_path.chmod(0o600)\n    if os.geteuid() == 0:\n        import pwd\n        owner = pwd.getpwnam('hermes')\n        for destination in [mcp_dir, bridge_dir, bridge_path]:\n            os.chown(destination, owner.pw_uid, owner.pw_gid)\n    config.setdefault('mcp_servers', {})['kiwix'] = {\n        'command': '/opt/hermes/.venv/bin/python', 'args': [str(bridge_path)],\n        'env': {'KIWIX_BASE_URL': kiwix_url}, 'timeout': 60, 'connect_timeout': 30}\ntemp = path.with_suffix('.yaml.kiunit-tmp')\nif temp.is_symlink():\n    raise SystemExit('Refusing symlinked temporary config')\ntemp.write_text(yaml.safe_dump(config, allow_unicode=True, sort_keys=False))\ntemp.chmod(0o600)\ntemp.replace(path)\nPY\nexec /opt/hermes/docker/entrypoint-dispatch.sh gateway run\n"
+      ]
+    }
+  ],
+  "networking": {
+    "ingress_ports": [
+      {
+        "port": 443,
+        "protocol": "TCP",
+        "tls": true,
+        "description": "Weboberfläche über HTTPS"
+      }
+    ],
+    "host_ports": [],
+    "websocket": true
+  },
+  "volumes": [
+    {
+      "local_path": "data",
+      "container_path": "/opt/data",
+      "description": "Hermes-Konfiguration, Profile, Erinnerungen, Sessions, Skills und Arbeitsdateien"
+    }
+  ],
+  "resources": {
+    "minimum": {
+      "cpu": "0.5",
+      "memory": "1Gi",
+      "storage": "5Gi"
+    },
+    "recommended": {
+      "cpu": "2",
+      "memory": "4Gi",
+      "storage": "20Gi"
+    }
+  },
+  "health_check": {
+    "port": 9120,
+    "initial_delay_seconds": 60,
+    "period_seconds": 30,
+    "command": [
+      "/opt/hermes/.venv/bin/python",
+      "-c",
+      "import socket; s=socket.create_connection(('127.0.0.1',9120),5); s.close()"
+    ]
+  },
+  "parameters": [
+    {
+      "key": "HERMES_WEBAPP_PUBLIC_URL",
+      "label": "Vollständige Webapp-URL",
+      "type": "string",
+      "required": true,
+      "description": "https:// plus der von Insula vergebene beziehungsweise administrativ gesetzte Hostname; die URL wird nicht automatisch abgeleitet."
+    },
+    {
+      "key": "HERMES_DASHBOARD_BASIC_AUTH_USERNAME",
+      "label": "Webapp-Anmeldename",
+      "type": "string",
+      "required": false,
+      "default": "operator"
+    },
+    {
+      "key": "HERMES_TRUSTED_PROXIES",
+      "label": "Vertrauenswürdige Ingress-IP/CIDR",
+      "type": "string",
+      "required": false,
+      "default": "",
+      "description": "Kommagetrennte konkrete Proxy-IP oder dediziertes Proxy-CIDR; bei HTTPS-Proxy konfigurieren. Kein 0.0.0.0/0.",
+      "advanced": true
+    },
+    {
+      "key": "HERMES_MODEL_BASE_URL",
+      "label": "Lokale OpenAI-kompatible Modell-URL",
+      "type": "string",
+      "required": true,
+      "description": "Vollständiger interner Endpunkt einschließlich /v1, zum Beispiel die eigene Ollama- oder vLLM-Instanz."
+    },
+    {
+      "key": "HERMES_MODEL",
+      "label": "Installierte Modell-ID",
+      "type": "string",
+      "required": true
+    },
+    {
+      "key": "HERMES_MODEL_API_KEY",
+      "label": "Lokaler Modellzugang",
+      "type": "secret",
+      "required": false,
+      "description": "Optional: echter Zugangsschlüssel des Modellservers. Bei lokalem Ollama ohne Auth leer lassen; Hermes unterstützt diesen Fall nativ."
+    },
+    {
+      "key": "CRAWL4AI_MCP_URL",
+      "label": "Crawl4AI-MCP-SSE-URL",
+      "type": "string",
+      "required": false,
+      "default": "",
+      "description": "Optional: http://tatsächlicher-service:11235/mcp/sse; getrennte Apps haben individuelle Service-/Namespace-Namen.",
+      "advanced": true
+    },
+    {
+      "key": "CRAWL4AI_API_TOKEN",
+      "label": "Crawl4AI-Zugriffstoken",
+      "type": "secret",
+      "required": false,
+      "default": "",
+      "advanced": true
+    },
+    {
+      "key": "HERMES_DASHBOARD_OIDC_ISSUER",
+      "label": "OIDC Issuer für öffentlichen Betrieb",
+      "type": "string",
+      "required": false,
+      "default": "",
+      "advanced": true
+    },
+    {
+      "key": "HERMES_DASHBOARD_OIDC_CLIENT_ID",
+      "label": "OIDC Client-ID",
+      "type": "string",
+      "required": false,
+      "default": "",
+      "advanced": true
+    },
+    {
+      "key": "KIWIX_BASE_URL",
+      "label": "Interne Kiwix-Bibliotheks-URL",
+      "type": "string",
+      "default": "",
+      "required": false,
+      "advanced": true,
+      "description": "Optional: tatsächlicher privater Kiwix-Service einschließlich eventuell verwendetem URL-Präfix. Aktiviert die mitgelieferte lesende MCP-Bridge ohne Paketinstallation."
+    }
+  ],
+  "tags": [
+    "ki-unit",
+    "ai",
+    "agent",
+    "mcp",
+    "hermes"
+  ],
+  "env_vars": {
+    "fixed": {
+      "HERMES_DASHBOARD_BASIC_AUTH_USERNAME": "operator",
+      "HERMES_TRUSTED_PROXIES": "",
+      "CRAWL4AI_MCP_URL": "",
+      "CRAWL4AI_API_TOKEN": "",
+      "HERMES_DASHBOARD_OIDC_ISSUER": "",
+      "HERMES_DASHBOARD_OIDC_CLIENT_ID": "",
+      "HERMES_HOME": "/opt/data",
+      "KIWIX_BASE_URL": ""
+    },
+    "generated": [
+      "HERMES_DASHBOARD_BASIC_AUTH_PASSWORD",
+      "HERMES_DASHBOARD_BASIC_AUTH_SECRET"
+    ],
+    "configurable": [
+      "HERMES_WEBAPP_PUBLIC_URL",
+      "HERMES_DASHBOARD_BASIC_AUTH_USERNAME",
+      "HERMES_TRUSTED_PROXIES",
+      "HERMES_MODEL_BASE_URL",
+      "HERMES_MODEL",
+      "HERMES_MODEL_API_KEY",
+      "CRAWL4AI_MCP_URL",
+      "CRAWL4AI_API_TOKEN",
+      "HERMES_DASHBOARD_OIDC_ISSUER",
+      "HERMES_DASHBOARD_OIDC_CLIENT_ID",
+      "KIWIX_BASE_URL"
+    ]
+  }
+}

@@ -1,0 +1,251 @@
+{
+  "name": "Mautic",
+  "code": "kiunit-mautic",
+  "type": "application",
+  "version": "2026.12.4",
+  "versionLockMode": "strict",
+  "description": "Kontaktverwaltung, Kampagnen, Landingpages, Formulare und Marketing-Automation.",
+  "url": "https://github.com/mautic/mautic",
+  "documentation": "https://docs.mautic.org/en",
+  "category": "communication",
+  "tenancy": [
+    "single-tenant"
+  ],
+  "components": [
+    {
+      "name": "database",
+      "type": "deployment",
+      "image": "mariadb:11.4@sha256:221c31c85c2243416cd7067326bc803694243bcf1d1edd3e655bee3e3124a476",
+      "ports": [
+        {
+          "port": 3306,
+          "protocol": "TCP"
+        }
+      ],
+      "volumes": [
+        "database"
+      ],
+      "resourceShare": {
+        "weight": 40,
+        "minCpu": "100m",
+        "minMemory": "128Mi"
+      },
+      "database": "mariadb"
+    },
+    {
+      "name": "bootstrap",
+      "type": "job",
+      "image": "mautic/mautic:6-apache@sha256:be53deeadd15bbefab211cc7218467cb598bfdbd1dbb9406614ab03ede080017",
+      "ports": [],
+      "volumes": [
+        "config",
+        "files",
+        "images",
+        "logs"
+      ],
+      "resourceShare": {
+        "weight": 70,
+        "minCpu": "100m",
+        "minMemory": "128Mi"
+      },
+      "command": [
+        "/bin/bash",
+        "-ec",
+        "/startup/check_volumes_exist_ownership.sh\n/startup/check_database_connection.sh\n/startup/check_local_php_exists.sh\nsu -s /bin/bash www-data -c 'php \"$MAUTIC_CONSOLE\" mautic:install --db_driver=pdo_mysql --db_host=\"$MAUTIC_DB_HOST\" --db_port=\"$MAUTIC_DB_PORT\" --db_name=\"$MAUTIC_DB_DATABASE\" --db_user=\"$MAUTIC_DB_USER\" --db_password=\"$MAUTIC_DB_PASSWORD\" --admin_firstname=System --admin_lastname=Administrator --admin_username=\"$MAUTIC_ADMIN_USERNAME\" --admin_email=\"$MAUTIC_ADMIN_EMAIL\" --admin_password=\"$MAUTIC_ADMIN_PASSWORD\" --no-interaction \"$MAUTIC_SITE_URL\"'\nsu -s /bin/bash www-data -c 'php \"$MAUTIC_CONSOLE\" doctrine:migrations:migrate --no-interaction'\ntouch /var/www/html/config/.kiunit-bootstrap-v1\nchown www-data:www-data /var/www/html/config/.kiunit-bootstrap-v1"
+      ]
+    },
+    {
+      "name": "web",
+      "type": "deployment",
+      "image": "mautic/mautic:6-apache@sha256:be53deeadd15bbefab211cc7218467cb598bfdbd1dbb9406614ab03ede080017",
+      "ports": [
+        {
+          "port": 80,
+          "protocol": "TCP",
+          "ingress": true
+        }
+      ],
+      "volumes": [
+        "config",
+        "files",
+        "images",
+        "logs"
+      ],
+      "resourceShare": {
+        "weight": 90,
+        "minCpu": "100m",
+        "minMemory": "128Mi"
+      },
+      "command": [
+        "/bin/bash",
+        "-ec",
+        "until [ -f /var/www/html/config/.kiunit-bootstrap-v1 ]; do sleep 3; done\nexport DOCKER_MAUTIC_ROLE=mautic_web\nexec /entrypoint.sh"
+      ]
+    },
+    {
+      "name": "cron",
+      "type": "deployment",
+      "image": "mautic/mautic:6-apache@sha256:be53deeadd15bbefab211cc7218467cb598bfdbd1dbb9406614ab03ede080017",
+      "ports": [],
+      "volumes": [
+        "config",
+        "files",
+        "images",
+        "logs"
+      ],
+      "resourceShare": {
+        "weight": 30,
+        "minCpu": "100m",
+        "minMemory": "128Mi"
+      },
+      "command": [
+        "/bin/bash",
+        "-ec",
+        "until [ -f /var/www/html/config/.kiunit-bootstrap-v1 ]; do sleep 3; done\nexport DOCKER_MAUTIC_ROLE=mautic_cron\nexec /entrypoint.sh"
+      ]
+    },
+    {
+      "name": "worker",
+      "type": "deployment",
+      "image": "mautic/mautic:6-apache@sha256:be53deeadd15bbefab211cc7218467cb598bfdbd1dbb9406614ab03ede080017",
+      "ports": [],
+      "volumes": [
+        "config",
+        "files",
+        "images",
+        "logs"
+      ],
+      "resourceShare": {
+        "weight": 50,
+        "minCpu": "100m",
+        "minMemory": "128Mi"
+      },
+      "command": [
+        "/bin/bash",
+        "-ec",
+        "until [ -f /var/www/html/config/.kiunit-bootstrap-v1 ]; do sleep 3; done\nexport DOCKER_MAUTIC_ROLE=mautic_worker\nexec /entrypoint.sh"
+      ]
+    }
+  ],
+  "networking": {
+    "ingress_ports": [
+      {
+        "port": 443,
+        "protocol": "TCP",
+        "tls": true
+      }
+    ],
+    "host_ports": [],
+    "websocket": true
+  },
+  "volumes": [
+    {
+      "local_path": "database",
+      "container_path": "/var/lib/mysql",
+      "description": "MariaDB-Daten"
+    },
+    {
+      "local_path": "config",
+      "container_path": "/var/www/html/config",
+      "description": "Anwendungskonfiguration, Schlüssel und Bootstrap-Marker"
+    },
+    {
+      "local_path": "files",
+      "container_path": "/var/www/html/docroot/media/files",
+      "description": "Dateien und Kampagnenmaterial"
+    },
+    {
+      "local_path": "images",
+      "container_path": "/var/www/html/docroot/media/images",
+      "description": "Bilder und Layoutmedien"
+    },
+    {
+      "local_path": "logs",
+      "container_path": "/var/www/html/var/logs",
+      "description": "Anwendungsprotokolle"
+    }
+  ],
+  "resources": {
+    "minimum": {
+      "cpu": "1",
+      "memory": "4Gi",
+      "storage": "10Gi"
+    },
+    "recommended": {
+      "cpu": "2",
+      "memory": "8Gi",
+      "storage": "30Gi"
+    }
+  },
+  "health_check": {
+    "port": 80,
+    "path": "/",
+    "initial_delay_seconds": 300,
+    "period_seconds": 30
+  },
+  "parameters": [
+    {
+      "key": "MAUTIC_SITE_URL",
+      "label": "Öffentliche HTTPS-URL",
+      "type": "string",
+      "required": true,
+      "description": "Vollständige URL derselben Domain, die im Insula-Ingress zugeordnet wird."
+    },
+    {
+      "key": "MAUTIC_ADMIN_USERNAME",
+      "label": "Administratorname",
+      "type": "string",
+      "required": false,
+      "description": "",
+      "default": "admin"
+    },
+    {
+      "key": "MAUTIC_ADMIN_EMAIL",
+      "label": "Administrator: E-Mail",
+      "type": "string",
+      "required": true,
+      "description": ""
+    }
+  ],
+  "env_vars": {
+    "fixed": {
+      "MYSQL_DATABASE": "mautic",
+      "MYSQL_USER": "mautic",
+      "MAUTIC_ADMIN_USERNAME": "admin",
+      "MAUTIC_DB_HOST": "{{SERVICE:database}}",
+      "MAUTIC_DB_PORT": "3306",
+      "MAUTIC_DB_DATABASE": "mautic",
+      "MAUTIC_DB_USER": "mautic",
+      "MAUTIC_DB_PASSWORD": "{{ENV:MYSQL_PASSWORD}}",
+      "DOCKER_MAUTIC_LOAD_TEST_DATA": "false",
+      "DOCKER_MAUTIC_ROLE": "mautic_web",
+      "MAUTIC_VOLUME_CONFIG": "/var/www/html/config",
+      "MAUTIC_VOLUME_LOGS": "/var/www/html/var/logs",
+      "MAUTIC_VOLUME_MEDIA": "/var/www/html/docroot/media",
+      "MAUTIC_VOLUME_FILES": "/var/www/html/docroot/media/files",
+      "MAUTIC_VOLUME_IMAGES": "/var/www/html/docroot/media/images",
+      "MAUTIC_VAR": "/var/www/html/var",
+      "MAUTIC_CONSOLE": "/var/www/html/bin/console",
+      "MAUTIC_WWW_USER": "www-data",
+      "MAUTIC_WWW_GROUP": "www-data",
+      "MAUTIC_VOLUMES": "/var/www/html/config /var/www/html/var /var/www/html/var/logs /var/www/html/docroot/media /var/www/html/docroot/media/files /var/www/html/docroot/media/images",
+      "DEBUG": "false"
+    },
+    "generated": [
+      "MYSQL_PASSWORD",
+      "MYSQL_ROOT_PASSWORD",
+      "MAUTIC_ADMIN_PASSWORD"
+    ],
+    "configurable": [
+      "MAUTIC_SITE_URL",
+      "MAUTIC_ADMIN_USERNAME",
+      "MAUTIC_ADMIN_EMAIL"
+    ]
+  },
+  "tags": [
+    "ki-unit",
+    "open-source",
+    "enterprise",
+    "mautic"
+  ]
+}

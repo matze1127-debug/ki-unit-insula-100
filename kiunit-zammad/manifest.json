@@ -1,0 +1,275 @@
+{
+  "name": "Zammad",
+  "code": "kiunit-zammad",
+  "type": "application",
+  "version": "2026.12.4",
+  "versionLockMode": "strict",
+  "description": "Mehrkanal-Helpdesk mit Tickets, Kundendaten, Wissensartikeln und Teamprozessen.",
+  "url": "https://github.com/zammad/zammad",
+  "documentation": "https://zammad.org/",
+  "category": "communication",
+  "tenancy": [
+    "single-tenant"
+  ],
+  "components": [
+    {
+      "name": "database",
+      "type": "deployment",
+      "image": "postgres:17-alpine@sha256:f9cf3e1f0066f0eb0c48707d864f0ac5941e9ff454a072077d97a4d278d07d73",
+      "ports": [
+        {
+          "port": 5432,
+          "protocol": "TCP"
+        }
+      ],
+      "volumes": [
+        "database"
+      ],
+      "resourceShare": {
+        "weight": 40,
+        "minCpu": "100m",
+        "minMemory": "128Mi"
+      },
+      "database": "postgresql"
+    },
+    {
+      "name": "cache",
+      "type": "deployment",
+      "image": "valkey/valkey:8.1-alpine@sha256:9971099af41c36e887aabdfe22b80c0fe45df949163dfc9cb434febc57cfc3fc",
+      "ports": [
+        {
+          "port": 6379,
+          "protocol": "TCP"
+        }
+      ],
+      "volumes": [
+        "cache"
+      ],
+      "resourceShare": {
+        "weight": 10,
+        "minCpu": "100m",
+        "minMemory": "128Mi"
+      },
+      "command": [
+        "/usr/local/bin/docker-entrypoint.sh",
+        "valkey-server",
+        "--appendonly",
+        "yes"
+      ]
+    },
+    {
+      "name": "memcache",
+      "type": "deployment",
+      "image": "memcached:1.6-alpine@sha256:084fb554292d1447bc2c68b80c2331b98834514f56c866bc21a61be3c2ee376d",
+      "ports": [
+        {
+          "port": 11211,
+          "protocol": "TCP"
+        }
+      ],
+      "volumes": [],
+      "resourceShare": {
+        "weight": 5,
+        "minCpu": "100m",
+        "minMemory": "128Mi"
+      }
+    },
+    {
+      "name": "init",
+      "type": "job",
+      "image": "ghcr.io/zammad/zammad:7.3.1-0000@sha256:46921a3fdbcd9be8171d98347ff314892f354eee6fcde8bd11245d63200ddbf3",
+      "ports": [],
+      "volumes": [
+        "storage"
+      ],
+      "resourceShare": {
+        "weight": 80,
+        "minCpu": "100m",
+        "minMemory": "128Mi"
+      },
+      "command": [
+        "/opt/zammad/bin/docker-entrypoint",
+        "zammad-init"
+      ]
+    },
+    {
+      "name": "rails",
+      "type": "deployment",
+      "image": "ghcr.io/zammad/zammad:7.3.1-0000@sha256:46921a3fdbcd9be8171d98347ff314892f354eee6fcde8bd11245d63200ddbf3",
+      "ports": [
+        {
+          "port": 3000,
+          "protocol": "TCP"
+        }
+      ],
+      "volumes": [
+        "storage"
+      ],
+      "resourceShare": {
+        "weight": 80,
+        "minCpu": "100m",
+        "minMemory": "128Mi"
+      },
+      "command": [
+        "/opt/zammad/bin/docker-entrypoint",
+        "zammad-railsserver"
+      ]
+    },
+    {
+      "name": "websocket",
+      "type": "deployment",
+      "image": "ghcr.io/zammad/zammad:7.3.1-0000@sha256:46921a3fdbcd9be8171d98347ff314892f354eee6fcde8bd11245d63200ddbf3",
+      "ports": [
+        {
+          "port": 6042,
+          "protocol": "TCP"
+        }
+      ],
+      "volumes": [
+        "storage"
+      ],
+      "resourceShare": {
+        "weight": 30,
+        "minCpu": "100m",
+        "minMemory": "128Mi"
+      },
+      "command": [
+        "/opt/zammad/bin/docker-entrypoint",
+        "zammad-websocket"
+      ]
+    },
+    {
+      "name": "scheduler",
+      "type": "deployment",
+      "image": "ghcr.io/zammad/zammad:7.3.1-0000@sha256:46921a3fdbcd9be8171d98347ff314892f354eee6fcde8bd11245d63200ddbf3",
+      "ports": [],
+      "volumes": [
+        "storage"
+      ],
+      "resourceShare": {
+        "weight": 50,
+        "minCpu": "100m",
+        "minMemory": "128Mi"
+      },
+      "command": [
+        "/opt/zammad/bin/docker-entrypoint",
+        "zammad-scheduler"
+      ]
+    },
+    {
+      "name": "nginx",
+      "type": "deployment",
+      "image": "ghcr.io/zammad/zammad:7.3.1-0000@sha256:46921a3fdbcd9be8171d98347ff314892f354eee6fcde8bd11245d63200ddbf3",
+      "ports": [
+        {
+          "port": 8080,
+          "protocol": "TCP",
+          "ingress": true
+        }
+      ],
+      "volumes": [
+        "storage"
+      ],
+      "resourceShare": {
+        "weight": 10,
+        "minCpu": "100m",
+        "minMemory": "128Mi"
+      },
+      "command": [
+        "/opt/zammad/bin/docker-entrypoint",
+        "zammad-nginx"
+      ]
+    }
+  ],
+  "networking": {
+    "ingress_ports": [
+      {
+        "port": 443,
+        "protocol": "TCP",
+        "tls": true
+      }
+    ],
+    "host_ports": [],
+    "websocket": true
+  },
+  "volumes": [
+    {
+      "local_path": "database",
+      "container_path": "/var/lib/postgresql/data",
+      "description": "PostgreSQL-Daten"
+    },
+    {
+      "local_path": "cache",
+      "container_path": "/data",
+      "description": "Persistente Warteschlangen-/Cache-Daten"
+    },
+    {
+      "local_path": "storage",
+      "container_path": "/opt/zammad/storage",
+      "description": "Ticketanhänge und dateibasierter Storage"
+    }
+  ],
+  "resources": {
+    "minimum": {
+      "cpu": "2",
+      "memory": "8Gi",
+      "storage": "10Gi"
+    },
+    "recommended": {
+      "cpu": "4",
+      "memory": "12Gi",
+      "storage": "30Gi"
+    }
+  },
+  "health_check": {
+    "port": 8080,
+    "path": "/",
+    "initial_delay_seconds": 300,
+    "period_seconds": 30
+  },
+  "parameters": [
+    {
+      "key": "ZAMMAD_FQDN",
+      "label": "Öffentlicher Hostname",
+      "type": "string",
+      "required": true,
+      "description": "Hostname der Insula-Domain ohne https:// und ohne Pfad."
+    }
+  ],
+  "env_vars": {
+    "fixed": {
+      "POSTGRES_DB": "zammad",
+      "POSTGRES_USER": "zammad",
+      "PGDATA": "/var/lib/postgresql/data/pgdata",
+      "POSTGRESQL_DB": "zammad",
+      "POSTGRESQL_HOST": "{{SERVICE:database}}",
+      "POSTGRESQL_PORT": "5432",
+      "POSTGRESQL_USER": "zammad",
+      "POSTGRESQL_PASS": "{{ENV:POSTGRES_PASSWORD}}",
+      "POSTGRESQL_DB_CREATE": "false",
+      "POSTGRESQL_OPTIONS": "?pool=50",
+      "MEMCACHE_SERVERS": "{{SERVICE:memcache}}:11211",
+      "REDIS_URL": "redis://{{SERVICE:cache}}:6379",
+      "ELASTICSEARCH_ENABLED": "false",
+      "NGINX_PORT": "8080",
+      "NGINX_SERVER_SCHEME": "https",
+      "ZAMMAD_HTTP_TYPE": "https",
+      "ZAMMAD_RAILSSERVER_HOST": "{{SERVICE:rails}}",
+      "ZAMMAD_RAILSSERVER_PORT": "3000",
+      "ZAMMAD_WEBSOCKET_HOST": "{{SERVICE:websocket}}",
+      "ZAMMAD_WEBSOCKET_PORT": "6042"
+    },
+    "generated": [
+      "POSTGRES_PASSWORD"
+    ],
+    "configurable": [
+      "ZAMMAD_FQDN"
+    ]
+  },
+  "tags": [
+    "ki-unit",
+    "open-source",
+    "enterprise",
+    "zammad"
+  ]
+}

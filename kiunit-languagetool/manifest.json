@@ -1,0 +1,70 @@
+{
+  "name": "LanguageTool",
+  "code": "kiunit-languagetool",
+  "type": "application",
+  "version": "2026.12.4",
+  "versionLockMode": "strict",
+  "description": "Proofread more than 20 languages. It finds many errors that a simple spell checker cannot detect.",
+  "url": "https://github.com/languagetool-org/languagetool",
+  "documentation": "https://dev.languagetool.org/http-server",
+  "category": "productivity",
+  "tenancy": [
+    "single-tenant"
+  ],
+  "components": [
+    {
+      "name": "languagetool",
+      "type": "deployment",
+      "image": "collabora/languagetool:6.6@sha256:a93a2470a49c28e36b0e3b73f4562dab21a532ad10819ddc50bf69f80e98240d",
+      "ports": [
+        {
+          "port": 8010,
+          "protocol": "TCP",
+          "ingress": true
+        }
+      ],
+      "volumes": []
+    }
+  ],
+  "networking": {
+    "ingress_ports": [
+      {
+        "port": 443,
+        "protocol": "TCP",
+        "tls": true
+      }
+    ],
+    "host_ports": [],
+    "websocket": true,
+    "notes": "Website und TLS-Zuordnung erfolgen in Insula; interne Komponenten bleiben im Tenant-Netz."
+  },
+  "volumes": [],
+  "resources": {
+    "minimum": {
+      "cpu": "1",
+      "memory": "1Gi",
+      "storage": "5Gi"
+    },
+    "recommended": {
+      "cpu": "2",
+      "memory": "2Gi",
+      "storage": "10Gi"
+    }
+  },
+  "health_check": {
+    "initial_delay_seconds": 60,
+    "period_seconds": 30,
+    "port": 8010
+  },
+  "parameters": [],
+  "tags": [
+    "kiunit",
+    "open-source",
+    "productivity"
+  ],
+  "env_vars": {
+    "fixed": {},
+    "generated": [],
+    "configurable": []
+  }
+}

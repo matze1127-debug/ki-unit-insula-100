@@ -1,0 +1,912 @@
+{
+  "count": 100,
+  "nativeReady": 90,
+  "newTemplatesRequired": 9,
+  "communityJitsi": 1,
+  "items": [
+    {
+      "id": "kiunit-hermes",
+      "name": "Hermes Agent mit Webapp",
+      "category": "KI & Agenten",
+      "source": "https://github.com/nousresearch/hermes-agent",
+      "status": "native-prepared",
+      "manifestPath": "kiunit-hermes/manifest.json",
+      "note": "Bereits vorbereitete Insula-Vorlage; Live-Start noch nicht geprueft"
+    },
+    {
+      "id": "kiunit-open-webui",
+      "name": "Open WebUI",
+      "category": "KI & Agenten",
+      "source": "https://github.com/open-webui/open-webui",
+      "status": "native-prepared",
+      "manifestPath": "kiunit-open-webui/manifest.json",
+      "note": "Bereits vorbereitete Insula-Vorlage; Live-Start noch nicht geprueft"
+    },
+    {
+      "id": "kiunit-langflow",
+      "name": "Langflow",
+      "category": "KI & Agenten",
+      "source": "https://github.com/langflow-ai/langflow",
+      "status": "native-prepared",
+      "manifestPath": "kiunit-langflow/manifest.json",
+      "note": "Bereits vorbereitete Insula-Vorlage; Live-Start noch nicht geprueft"
+    },
+    {
+      "id": "kiunit-anythingllm",
+      "name": "AnythingLLM",
+      "category": "KI & Agenten",
+      "source": "https://github.com/mintplex-labs/anything-llm",
+      "status": "native-prepared",
+      "manifestPath": "kiunit-anythingllm/manifest.json",
+      "note": "Bereits vorbereitete Insula-Vorlage; Live-Start noch nicht geprueft"
+    },
+    {
+      "id": "kiunit-autogen-studio",
+      "name": "AutoGen Studio",
+      "category": "KI & Agenten",
+      "source": "https://github.com/microsoft/autogen",
+      "status": "native-prepared",
+      "manifestPath": "kiunit-autogen-studio/manifest.json",
+      "note": "Bereits vorbereitete Insula-Vorlage; Live-Start noch nicht geprueft"
+    },
+    {
+      "id": "kiunit-agent-zero",
+      "name": "Agent Zero",
+      "category": "KI & Agenten",
+      "source": "https://github.com/agent0ai/agent-zero",
+      "status": "native-prepared",
+      "manifestPath": "kiunit-agent-zero/manifest.json",
+      "note": "Bereits vorbereitete Insula-Vorlage; Live-Start noch nicht geprueft"
+    },
+    {
+      "id": "kiunit-perplexica",
+      "name": "Vane (Perplexica)",
+      "category": "KI & Agenten",
+      "source": "https://github.com/itzcrazykns/vane",
+      "status": "native-prepared",
+      "manifestPath": "kiunit-perplexica/manifest.json",
+      "note": "Bereits vorbereitete Insula-Vorlage; Live-Start noch nicht geprueft"
+    },
+    {
+      "id": "kiunit-paperless-ai",
+      "name": "Paperless-AI",
+      "category": "KI & Agenten",
+      "source": "https://github.com/clusterzx/paperless-ai",
+      "status": "native-prepared",
+      "manifestPath": "kiunit-paperless-ai/manifest.json",
+      "note": "Bereits vorbereitete Insula-Vorlage; Live-Start noch nicht geprueft"
+    },
+    {
+      "id": "kiunit-code-server",
+      "name": "code-server",
+      "category": "KI & Agenten",
+      "source": "https://github.com/coder/code-server",
+      "status": "native-prepared",
+      "manifestPath": "kiunit-code-server/manifest.json",
+      "note": "Bereits vorbereitete Insula-Vorlage; Live-Start noch nicht geprueft"
+    },
+    {
+      "id": "kiunit-contextforge",
+      "name": "IBM ContextForge",
+      "category": "MCP & Hermes",
+      "source": "https://github.com/ibm/mcp-context-forge",
+      "status": "native-prepared",
+      "manifestPath": "kiunit-contextforge/manifest.json",
+      "note": "Bereits vorbereitete Insula-Vorlage; Live-Start noch nicht geprueft"
+    },
+    {
+      "id": "kiunit-filesystem-mcp",
+      "name": "Filesystem MCP",
+      "category": "MCP & Hermes",
+      "source": "https://github.com/modelcontextprotocol/servers",
+      "status": "native-prepared",
+      "manifestPath": "kiunit-filesystem-mcp/manifest.json",
+      "note": "Bereits vorbereitete Insula-Vorlage; Live-Start noch nicht geprueft"
+    },
+    {
+      "id": "kiunit-git-mcp",
+      "name": "Git Workspace MCP",
+      "category": "MCP & Hermes",
+      "source": "https://github.com/modelcontextprotocol/servers",
+      "status": "native-prepared",
+      "manifestPath": "kiunit-git-mcp/manifest.json",
+      "note": "Bereits vorbereitete Insula-Vorlage; Live-Start noch nicht geprueft"
+    },
+    {
+      "id": "kiunit-gitea-mcp",
+      "name": "Gitea MCP",
+      "category": "MCP & Hermes",
+      "source": "https://gitea.com/gitea/gitea-mcp",
+      "status": "native-prepared",
+      "manifestPath": "kiunit-gitea-mcp/manifest.json",
+      "note": "Bereits vorbereitete Insula-Vorlage; Live-Start noch nicht geprueft"
+    },
+    {
+      "id": "kiunit-grafana-mcp",
+      "name": "Grafana MCP",
+      "category": "MCP & Hermes",
+      "source": "https://github.com/grafana/mcp-grafana",
+      "status": "native-prepared",
+      "manifestPath": "kiunit-grafana-mcp/manifest.json",
+      "note": "Bereits vorbereitete Insula-Vorlage; Live-Start noch nicht geprueft"
+    },
+    {
+      "id": "kiunit-openapi-mcp",
+      "name": "OpenAPI MCP Adapter",
+      "category": "MCP & Hermes",
+      "source": "https://insula-unternehmens-katalog.augustinuswe-0114.chatgpt.site/integrations/openapi-mcp/server.py",
+      "status": "native-prepared",
+      "manifestPath": "kiunit-openapi-mcp/manifest.json",
+      "note": "Bereits vorbereitete Insula-Vorlage; Live-Start noch nicht geprueft"
+    },
+    {
+      "id": "kiunit-playwright-mcp",
+      "name": "Playwright Browser MCP",
+      "category": "MCP & Hermes",
+      "source": "https://github.com/microsoft/playwright-mcp",
+      "status": "native-prepared",
+      "manifestPath": "kiunit-playwright-mcp/manifest.json",
+      "note": "Bereits vorbereitete Insula-Vorlage; Live-Start noch nicht geprueft"
+    },
+    {
+      "id": "kiunit-searxng-mcp",
+      "name": "SearXNG Recherche MCP",
+      "category": "MCP & Hermes",
+      "source": "https://github.com/ihor-sokoliuk/mcp-searxng",
+      "status": "native-prepared",
+      "manifestPath": "kiunit-searxng-mcp/manifest.json",
+      "note": "Bereits vorbereitete Insula-Vorlage; Live-Start noch nicht geprueft"
+    },
+    {
+      "id": "kiunit-qdrant-mcp",
+      "name": "Qdrant MCP",
+      "category": "MCP & Hermes",
+      "source": "https://github.com/qdrant/mcp-server-qdrant",
+      "status": "native-prepared",
+      "manifestPath": "kiunit-qdrant-mcp/manifest.json",
+      "note": "Bereits vorbereitete Insula-Vorlage; Live-Start noch nicht geprueft"
+    },
+    {
+      "id": "kiunit-markitdown-mcp",
+      "name": "MarkItDown MCP",
+      "category": "MCP & Hermes",
+      "source": "https://github.com/microsoft/markitdown",
+      "status": "native-prepared",
+      "manifestPath": "kiunit-markitdown-mcp/manifest.json",
+      "note": "Bereits vorbereitete Insula-Vorlage; Live-Start noch nicht geprueft"
+    },
+    {
+      "id": "kiunit-memory-mcp",
+      "name": "Knowledge Graph Memory MCP",
+      "category": "MCP & Hermes",
+      "source": "https://github.com/modelcontextprotocol/servers",
+      "status": "native-prepared",
+      "manifestPath": "kiunit-memory-mcp/manifest.json",
+      "note": "Bereits vorbereitete Insula-Vorlage; Live-Start noch nicht geprueft"
+    },
+    {
+      "id": "kiunit-kiwix",
+      "name": "Kiwix Offline-Bibliothek",
+      "category": "Wissen & Recherche",
+      "source": "https://github.com/kiwix/kiwix-tools",
+      "status": "native-prepared",
+      "manifestPath": "kiunit-kiwix/manifest.json",
+      "note": "Bereits vorbereitete Insula-Vorlage; Live-Start noch nicht geprueft"
+    },
+    {
+      "id": "kiunit-archivebox",
+      "name": "ArchiveBox Webarchiv",
+      "category": "Wissen & Recherche",
+      "source": "https://archivebox.io",
+      "status": "native-prepared",
+      "manifestPath": "kiunit-archivebox/manifest.json",
+      "note": "Bereits vorbereitete Insula-Vorlage; Live-Start noch nicht geprueft"
+    },
+    {
+      "id": "kiunit-docling-serve",
+      "name": "Docling Serve",
+      "category": "Wissen & Recherche",
+      "source": "https://github.com/docling-project/docling-serve",
+      "status": "native-prepared",
+      "manifestPath": "kiunit-docling-serve/manifest.json",
+      "note": "Bereits vorbereitete Insula-Vorlage; Live-Start noch nicht geprueft"
+    },
+    {
+      "id": "kiunit-tika",
+      "name": "Apache Tika",
+      "category": "Wissen & Recherche",
+      "source": "https://tika.apache.org",
+      "status": "native-prepared",
+      "manifestPath": "kiunit-tika/manifest.json",
+      "note": "Bereits vorbereitete Insula-Vorlage; Live-Start noch nicht geprueft"
+    },
+    {
+      "id": "kiunit-searxng",
+      "name": "SearXNG",
+      "category": "Wissen & Recherche",
+      "source": "https://github.com/searxng/searxng",
+      "status": "native-prepared",
+      "manifestPath": "kiunit-searxng/manifest.json",
+      "note": "Bereits vorbereitete Insula-Vorlage; Live-Start noch nicht geprueft"
+    },
+    {
+      "id": "kiunit-changedetection",
+      "name": "Change Detection",
+      "category": "Wissen & Recherche",
+      "source": "https://github.com/dgtlmoon/changedetection.io",
+      "status": "native-prepared",
+      "manifestPath": "kiunit-changedetection/manifest.json",
+      "note": "Bereits vorbereitete Insula-Vorlage; Live-Start noch nicht geprueft"
+    },
+    {
+      "id": "kiunit-linkwarden",
+      "name": "Linkwarden",
+      "category": "Wissen & Recherche",
+      "source": "https://github.com/linkwarden/linkwarden",
+      "status": "native-prepared",
+      "manifestPath": "kiunit-linkwarden/manifest.json",
+      "note": "Bereits vorbereitete Insula-Vorlage; Live-Start noch nicht geprueft"
+    },
+    {
+      "id": "kiunit-readeck",
+      "name": "Readeck",
+      "category": "Wissen & Recherche",
+      "source": "https://readeck.org",
+      "status": "native-prepared",
+      "manifestPath": "kiunit-readeck/manifest.json",
+      "note": "Bereits vorbereitete Insula-Vorlage; Live-Start noch nicht geprueft"
+    },
+    {
+      "id": "kiunit-booklore",
+      "name": "BookLore",
+      "category": "Wissen & Recherche",
+      "source": "https://github.com/booklore-app/booklore",
+      "status": "native-prepared",
+      "manifestPath": "kiunit-booklore/manifest.json",
+      "note": "Bereits vorbereitete Insula-Vorlage; Live-Start noch nicht geprueft"
+    },
+    {
+      "id": "kiunit-calibre-web",
+      "name": "Calibre-Web",
+      "category": "Wissen & Recherche",
+      "source": "https://github.com/janeczku/calibre-web",
+      "status": "native-prepared",
+      "manifestPath": "kiunit-calibre-web/manifest.json",
+      "note": "Bereits vorbereitete Insula-Vorlage; Live-Start noch nicht geprueft"
+    },
+    {
+      "id": "kiunit-node-red",
+      "name": "Node-RED Automatisierung",
+      "category": "Automatisierung",
+      "source": "https://github.com/node-red/node-red",
+      "status": "native-prepared",
+      "manifestPath": "kiunit-node-red/manifest.json",
+      "note": "Bereits vorbereitete Insula-Vorlage; Live-Start noch nicht geprueft"
+    },
+    {
+      "id": "kiunit-kestra",
+      "name": "Kestra Open Source",
+      "category": "Automatisierung",
+      "source": "https://github.com/kestra-io/kestra",
+      "status": "native-prepared",
+      "manifestPath": "kiunit-kestra/manifest.json",
+      "note": "Bereits vorbereitete Insula-Vorlage; Live-Start noch nicht geprueft"
+    },
+    {
+      "id": "kiunit-olivetin",
+      "name": "Olivetin",
+      "category": "Automatisierung",
+      "source": "https://github.com/olivetin/olivetin",
+      "status": "native-prepared",
+      "manifestPath": "kiunit-olivetin/manifest.json",
+      "note": "Bereits vorbereitete Insula-Vorlage; Live-Start noch nicht geprueft"
+    },
+    {
+      "id": "kiunit-dagu",
+      "name": "Dagu",
+      "category": "Automatisierung",
+      "source": "https://github.com/dagucloud/dagu",
+      "status": "native-prepared",
+      "manifestPath": "kiunit-dagu/manifest.json",
+      "note": "Bereits vorbereitete Insula-Vorlage; Live-Start noch nicht geprueft"
+    },
+    {
+      "id": "kiunit-erpnext",
+      "name": "ERPNext Komplett – inkl. Buchhaltung",
+      "category": "ERP & Unternehmenssoftware",
+      "source": "https://erpnext.com",
+      "status": "native-prepared",
+      "manifestPath": "kiunit-erpnext/manifest.json",
+      "note": "ERPNext-Kernbuchhaltung im Standardimage vorhanden; Frappe HR nur nach Custom-Image-Build und Installation."
+    },
+    {
+      "id": "kiunit-havewa",
+      "name": "HaVeWa Hausverwaltung",
+      "category": "ERP & Unternehmenssoftware",
+      "source": "https://github.com/fgilde/hausverwaltung",
+      "status": "native-prepared",
+      "manifestPath": "kiunit-havewa/manifest.json",
+      "note": "Bereits vorbereitete Insula-Vorlage; Live-Start noch nicht geprueft"
+    },
+    {
+      "id": "kiunit-espocrm",
+      "name": "EspoCRM",
+      "category": "ERP & Unternehmenssoftware",
+      "source": "https://github.com/espocrm/espocrm",
+      "status": "native-prepared",
+      "manifestPath": "kiunit-espocrm/manifest.json",
+      "note": "Bereits vorbereitete Insula-Vorlage; Live-Start noch nicht geprueft"
+    },
+    {
+      "id": "kiunit-openproject",
+      "name": "OpenProject Community",
+      "category": "ERP & Unternehmenssoftware",
+      "source": "https://github.com/opf/openproject",
+      "status": "native-prepared",
+      "manifestPath": "kiunit-openproject/manifest.json",
+      "note": "Bereits vorbereitete Insula-Vorlage; Live-Start noch nicht geprueft"
+    },
+    {
+      "id": "kiunit-kimai",
+      "name": "Kimai",
+      "category": "ERP & Unternehmenssoftware",
+      "source": "https://github.com/kimai/kimai",
+      "status": "native-prepared",
+      "manifestPath": "kiunit-kimai/manifest.json",
+      "note": "Bereits vorbereitete Insula-Vorlage; Live-Start noch nicht geprueft"
+    },
+    {
+      "id": "kiunit-zammad",
+      "name": "Zammad",
+      "category": "ERP & Unternehmenssoftware",
+      "source": "https://github.com/zammad/zammad",
+      "status": "native-prepared",
+      "manifestPath": "kiunit-zammad/manifest.json",
+      "note": "Bereits vorbereitete Insula-Vorlage; Live-Start noch nicht geprueft"
+    },
+    {
+      "id": "kiunit-glpi",
+      "name": "GLPI",
+      "category": "ERP & Unternehmenssoftware",
+      "source": "https://github.com/glpi-project/glpi",
+      "status": "native-prepared",
+      "manifestPath": "kiunit-glpi/manifest.json",
+      "note": "Bereits vorbereitete Insula-Vorlage; Live-Start noch nicht geprueft"
+    },
+    {
+      "id": "kiunit-snipe-it",
+      "name": "Snipe-IT Asset-Verwaltung",
+      "category": "ERP & Unternehmenssoftware",
+      "source": "https://snipeitapp.com",
+      "status": "native-prepared",
+      "manifestPath": "kiunit-snipe-it/manifest.json",
+      "note": "Bereits vorbereitete Insula-Vorlage; Live-Start noch nicht geprueft"
+    },
+    {
+      "id": "kiunit-easyappointments",
+      "name": "Easy!Appointments Terminbuchung",
+      "category": "ERP & Unternehmenssoftware",
+      "source": "https://easyappointments.org",
+      "status": "native-prepared",
+      "manifestPath": "kiunit-easyappointments/manifest.json",
+      "note": "Bereits vorbereitete Insula-Vorlage; Live-Start noch nicht geprueft"
+    },
+    {
+      "id": "kiunit-metabase",
+      "name": "Metabase Open Source",
+      "category": "ERP & Unternehmenssoftware",
+      "source": "https://github.com/metabase/metabase",
+      "status": "native-prepared",
+      "manifestPath": "kiunit-metabase/manifest.json",
+      "note": "Bereits vorbereitete Insula-Vorlage; Live-Start noch nicht geprueft"
+    },
+    {
+      "id": "kiunit-limesurvey",
+      "name": "LimeSurvey Umfragen",
+      "category": "ERP & Unternehmenssoftware",
+      "source": "https://limesurvey.org",
+      "status": "native-prepared",
+      "manifestPath": "kiunit-limesurvey/manifest.json",
+      "note": "Bereits vorbereitete Insula-Vorlage; Live-Start noch nicht geprueft"
+    },
+    {
+      "id": "kiunit-matomo",
+      "name": "Matomo",
+      "category": "ERP & Unternehmenssoftware",
+      "source": "https://github.com/matomo-org/matomo",
+      "status": "native-prepared",
+      "manifestPath": "kiunit-matomo/manifest.json",
+      "note": "Bereits vorbereitete Insula-Vorlage; Live-Start noch nicht geprueft"
+    },
+    {
+      "id": "kiunit-libreoffice",
+      "name": "LibreOffice im Browser",
+      "category": "Office & Dokumente",
+      "source": "https://git.libreoffice.org/core",
+      "status": "native-prepared",
+      "manifestPath": "kiunit-libreoffice/manifest.json",
+      "note": "Bereits vorbereitete Insula-Vorlage; Live-Start noch nicht geprueft"
+    },
+    {
+      "id": "kiunit-nextcloud",
+      "name": "Nextcloud",
+      "category": "Office & Dokumente",
+      "source": "https://github.com/nextcloud/server",
+      "status": "native-prepared",
+      "manifestPath": "kiunit-nextcloud/manifest.json",
+      "note": "Bereits vorbereitete Insula-Vorlage; Live-Start noch nicht geprueft"
+    },
+    {
+      "id": "kiunit-paperless",
+      "name": "Paperless-ngx",
+      "category": "Office & Dokumente",
+      "source": "https://github.com/paperless-ngx/paperless-ngx",
+      "status": "native-prepared",
+      "manifestPath": "kiunit-paperless/manifest.json",
+      "note": "Bereits vorbereitete Insula-Vorlage; Live-Start noch nicht geprueft"
+    },
+    {
+      "id": "kiunit-bookstack",
+      "name": "BookStack",
+      "category": "Office & Dokumente",
+      "source": "https://bookstackapp.com",
+      "status": "native-prepared",
+      "manifestPath": "kiunit-bookstack/manifest.json",
+      "note": "Bereits vorbereitete Insula-Vorlage; Live-Start noch nicht geprueft"
+    },
+    {
+      "id": "kiunit-bentopdf",
+      "name": "BentoPDF",
+      "category": "Office & Dokumente",
+      "source": "https://github.com/alam00000/bentopdf",
+      "status": "native-prepared",
+      "manifestPath": "kiunit-bentopdf/manifest.json",
+      "note": "Bereits vorbereitete Insula-Vorlage; Live-Start noch nicht geprueft"
+    },
+    {
+      "id": "kiunit-docuseal",
+      "name": "DocuSeal Community",
+      "category": "Office & Dokumente",
+      "source": "https://github.com/docusealco/docuseal",
+      "status": "native-prepared",
+      "manifestPath": "kiunit-docuseal/manifest.json",
+      "note": "Bereits vorbereitete Insula-Vorlage; Live-Start noch nicht geprueft"
+    },
+    {
+      "id": "kiunit-hedgedoc",
+      "name": "HedgeDoc Team-Notizen",
+      "category": "Office & Dokumente",
+      "source": "https://hedgedoc.org",
+      "status": "native-prepared",
+      "manifestPath": "kiunit-hedgedoc/manifest.json",
+      "note": "Bereits vorbereitete Insula-Vorlage; Live-Start noch nicht geprueft"
+    },
+    {
+      "id": "kiunit-drawio",
+      "name": "draw.io / diagrams.net",
+      "category": "Office & Dokumente",
+      "source": "https://github.com/jgraph/drawio",
+      "status": "native-prepared",
+      "manifestPath": "kiunit-drawio/manifest.json",
+      "note": "Bereits vorbereitete Insula-Vorlage; Live-Start noch nicht geprueft"
+    },
+    {
+      "id": "kiunit-gotenberg",
+      "name": "Gotenberg PDF-API",
+      "category": "Office & Dokumente",
+      "source": "https://gotenberg.dev",
+      "status": "native-prepared",
+      "manifestPath": "kiunit-gotenberg/manifest.json",
+      "note": "Bereits vorbereitete Insula-Vorlage; Live-Start noch nicht geprueft"
+    },
+    {
+      "id": "kiunit-languagetool",
+      "name": "LanguageTool",
+      "category": "Office & Dokumente",
+      "source": "https://github.com/languagetool-org/languagetool",
+      "status": "native-prepared",
+      "manifestPath": "kiunit-languagetool/manifest.json",
+      "note": "Bereits vorbereitete Insula-Vorlage; Live-Start noch nicht geprueft"
+    },
+    {
+      "id": "kiunit-freecad",
+      "name": "FreeCAD im Browser",
+      "category": "CAD & Grafik",
+      "source": "https://github.com/freecad/freecad",
+      "status": "native-prepared",
+      "manifestPath": "kiunit-freecad/manifest.json",
+      "note": "Bereits vorbereitete Insula-Vorlage; Live-Start noch nicht geprueft"
+    },
+    {
+      "id": "kiunit-gimp",
+      "name": "GIMP im Browser",
+      "category": "CAD & Grafik",
+      "source": "https://gitlab.gnome.org/gnome/gimp",
+      "status": "native-prepared",
+      "manifestPath": "kiunit-gimp/manifest.json",
+      "note": "Bereits vorbereitete Insula-Vorlage; Live-Start noch nicht geprueft"
+    },
+    {
+      "id": "kiunit-wordpress",
+      "name": "WordPress",
+      "category": "Web & Kommunikation",
+      "source": "https://github.com/wordpress/wordpress",
+      "status": "native-prepared",
+      "manifestPath": "kiunit-wordpress/manifest.json",
+      "note": "Bereits vorbereitete Insula-Vorlage; Live-Start noch nicht geprueft"
+    },
+    {
+      "id": "kiunit-mautic",
+      "name": "Mautic",
+      "category": "Web & Kommunikation",
+      "source": "https://github.com/mautic/mautic",
+      "status": "native-prepared",
+      "manifestPath": "kiunit-mautic/manifest.json",
+      "note": "Bereits vorbereitete Insula-Vorlage; Live-Start noch nicht geprueft"
+    },
+    {
+      "id": "kiunit-etherpad",
+      "name": "Etherpad",
+      "category": "Web & Kommunikation",
+      "source": "https://github.com/ether/etherpad-lite",
+      "status": "native-prepared",
+      "manifestPath": "kiunit-etherpad/manifest.json",
+      "note": "Bereits vorbereitete Insula-Vorlage; Live-Start noch nicht geprueft"
+    },
+    {
+      "id": "kiunit-freescout",
+      "name": "FreeScout",
+      "category": "Web & Kommunikation",
+      "source": "https://github.com/freescout-helpdesk/freescout",
+      "status": "native-prepared",
+      "manifestPath": "kiunit-freescout/manifest.json",
+      "note": "Bereits vorbereitete Insula-Vorlage; Live-Start noch nicht geprueft"
+    },
+    {
+      "id": "kiunit-pretix",
+      "name": "pretix Community",
+      "category": "Web & Kommunikation",
+      "source": "https://github.com/pretix/pretix",
+      "status": "native-prepared",
+      "manifestPath": "kiunit-pretix/manifest.json",
+      "note": "Bereits vorbereitete Insula-Vorlage; Live-Start noch nicht geprueft"
+    },
+    {
+      "id": "kiunit-calnode",
+      "name": "Calnode",
+      "category": "Web & Kommunikation",
+      "source": "https://github.com/calnode/calnode",
+      "status": "native-prepared",
+      "manifestPath": "kiunit-calnode/manifest.json",
+      "note": "Bereits vorbereitete Insula-Vorlage; Live-Start noch nicht geprueft"
+    },
+    {
+      "id": "kiunit-gotify",
+      "name": "Gotify",
+      "category": "Web & Kommunikation",
+      "source": "https://github.com/gotify/server",
+      "status": "native-prepared",
+      "manifestPath": "kiunit-gotify/manifest.json",
+      "note": "Bereits vorbereitete Insula-Vorlage; Live-Start noch nicht geprueft"
+    },
+    {
+      "id": "kiunit-gitea",
+      "name": "Gitea",
+      "category": "IT & Sicherheit",
+      "source": "https://github.com/go-gitea/gitea",
+      "status": "native-prepared",
+      "manifestPath": "kiunit-gitea/manifest.json",
+      "note": "Bereits vorbereitete Insula-Vorlage; Live-Start noch nicht geprueft"
+    },
+    {
+      "id": "kiunit-vaultwarden",
+      "name": "Vaultwarden",
+      "category": "IT & Sicherheit",
+      "source": "https://github.com/dani-garcia/vaultwarden",
+      "status": "native-prepared",
+      "manifestPath": "kiunit-vaultwarden/manifest.json",
+      "note": "Bereits vorbereitete Insula-Vorlage; Live-Start noch nicht geprueft"
+    },
+    {
+      "id": "kiunit-uptime-kuma",
+      "name": "Uptime Kuma",
+      "category": "IT & Sicherheit",
+      "source": "https://github.com/louislam/uptime-kuma",
+      "status": "native-prepared",
+      "manifestPath": "kiunit-uptime-kuma/manifest.json",
+      "note": "Bereits vorbereitete Insula-Vorlage; Live-Start noch nicht geprueft"
+    },
+    {
+      "id": "kiunit-keycloak",
+      "name": "Keycloak",
+      "category": "IT & Sicherheit",
+      "source": "https://github.com/keycloak/keycloak",
+      "status": "native-prepared",
+      "manifestPath": "kiunit-keycloak/manifest.json",
+      "note": "Bereits vorbereitete Insula-Vorlage; Live-Start noch nicht geprueft"
+    },
+    {
+      "id": "kiunit-healthchecks",
+      "name": "Healthchecks",
+      "category": "IT & Sicherheit",
+      "source": "https://github.com/healthchecks/healthchecks",
+      "status": "native-prepared",
+      "manifestPath": "kiunit-healthchecks/manifest.json",
+      "note": "Bereits vorbereitete Insula-Vorlage; Live-Start noch nicht geprueft"
+    },
+    {
+      "id": "kiunit-grafana",
+      "name": "Grafana Open Source",
+      "category": "IT & Sicherheit",
+      "source": "https://github.com/grafana/grafana",
+      "status": "native-prepared",
+      "manifestPath": "kiunit-grafana/manifest.json",
+      "note": "Bereits vorbereitete Insula-Vorlage; Live-Start noch nicht geprueft"
+    },
+    {
+      "id": "kiunit-syncthing",
+      "name": "Syncthing",
+      "category": "IT & Sicherheit",
+      "source": "https://github.com/syncthing/syncthing",
+      "status": "native-prepared",
+      "manifestPath": "kiunit-syncthing/manifest.json",
+      "note": "Bereits vorbereitete Insula-Vorlage; Live-Start noch nicht geprueft"
+    },
+    {
+      "id": "kiunit-jupyterlab",
+      "name": "JupyterLab",
+      "category": "Daten, Analysen & Formulare",
+      "source": "https://github.com/jupyterlab/jupyterlab",
+      "status": "native-prepared",
+      "manifestPath": "kiunit-jupyterlab/manifest.json",
+      "note": "Bereits vorbereitete Insula-Vorlage; Live-Start noch nicht geprueft"
+    },
+    {
+      "id": "kiunit-apprise-api",
+      "name": "Apprise API",
+      "category": "Kommunikation & Kundenservice",
+      "source": "https://github.com/caronc/apprise-api",
+      "status": "native-prepared",
+      "manifestPath": "kiunit-apprise-api/manifest.json",
+      "note": "Bereits vorbereitete Insula-Vorlage; Live-Start noch nicht geprueft"
+    },
+    {
+      "id": "kiunit-khoj",
+      "name": "Khoj",
+      "category": "Office, Wissen & Dokumente",
+      "source": "https://github.com/khoj-ai/khoj",
+      "status": "native-prepared",
+      "manifestPath": "kiunit-khoj/manifest.json",
+      "note": "Bereits vorbereitete Insula-Vorlage; Live-Start noch nicht geprueft"
+    },
+    {
+      "id": "kiunit-unstructured",
+      "name": "Unstructured",
+      "category": "Office, Wissen & Dokumente",
+      "source": "https://github.com/unstructured-io/unstructured",
+      "status": "native-prepared",
+      "manifestPath": "kiunit-unstructured/manifest.json",
+      "note": "Bereits vorbereitete Insula-Vorlage; Live-Start noch nicht geprueft"
+    },
+    {
+      "id": "kiunit-labelstudio",
+      "name": "Label Studio",
+      "category": "Grafik, Medien & Gestaltung",
+      "source": "https://github.com/humansignal/label-studio",
+      "status": "native-prepared",
+      "manifestPath": "kiunit-labelstudio/manifest.json",
+      "note": "Bereits vorbereitete Insula-Vorlage; Live-Start noch nicht geprueft"
+    },
+    {
+      "id": "kiunit-kokoro-web",
+      "name": "Kokoro Web",
+      "category": "KI, Automatisierung & Integration",
+      "source": "https://github.com/eduardolat/kokoro-web",
+      "status": "native-prepared",
+      "manifestPath": "kiunit-kokoro-web/manifest.json",
+      "note": "Bereits vorbereitete Insula-Vorlage; Live-Start noch nicht geprueft"
+    },
+    {
+      "id": "kiunit-n8n",
+      "name": "n8n (Fair-Code)",
+      "category": "Automatisierung",
+      "source": "https://github.com/n8n-io/n8n",
+      "status": "native-prepared-license-restricted",
+      "manifestPath": "kiunit-n8n/manifest.json",
+      "note": "Sustainable Use License, kein OSI-Open-Source; fuer KI-Unit-SaaS mit Kundeneditor ist kommerzielle Lizenz erforderlich; Start nicht getestet."
+    },
+    {
+      "id": "kiunit-omni-tools",
+      "name": "Omni-Tools",
+      "category": "Office, Wissen & Dokumente",
+      "source": "https://github.com/iib0011/omni-tools",
+      "status": "native-prepared",
+      "manifestPath": "kiunit-omni-tools/manifest.json",
+      "note": "Bereits vorbereitete Insula-Vorlage; Live-Start noch nicht geprueft"
+    },
+    {
+      "id": "kiunit-cyberchef",
+      "name": "CyberChef",
+      "category": "Infrastruktur & Entwicklerwerkzeuge",
+      "source": "https://github.com/gchq/cyberchef",
+      "status": "native-prepared",
+      "manifestPath": "kiunit-cyberchef/manifest.json",
+      "note": "Bereits vorbereitete Insula-Vorlage; Live-Start noch nicht geprueft"
+    },
+    {
+      "id": "kiunit-privatebin",
+      "name": "PrivateBin",
+      "category": "IT-Betrieb, Sicherheit & Monitoring",
+      "source": "https://github.com/privatebin/privatebin",
+      "status": "native-prepared",
+      "manifestPath": "kiunit-privatebin/manifest.json",
+      "note": "Bereits vorbereitete Insula-Vorlage; Live-Start noch nicht geprueft"
+    },
+    {
+      "id": "kiunit-ntfy",
+      "name": "Ntfy",
+      "category": "Kommunikation & Kundenservice",
+      "source": "https://github.com/binwiederhier/ntfy",
+      "status": "native-prepared",
+      "manifestPath": "kiunit-ntfy/manifest.json",
+      "note": "Bereits vorbereitete Insula-Vorlage; Live-Start noch nicht geprueft"
+    },
+    {
+      "id": "kiunit-zotero",
+      "name": "Zotero im Browser",
+      "category": "Office, Wissen & Dokumente",
+      "source": "https://github.com/zotero/zotero",
+      "status": "native-prepared",
+      "manifestPath": "kiunit-zotero/manifest.json",
+      "note": "Bereits vorbereitete Insula-Vorlage; Live-Start noch nicht geprueft"
+    },
+    {
+      "id": "kiunit-memos",
+      "name": "Memos",
+      "category": "Office, Wissen & Dokumente",
+      "source": "https://github.com/usememos/memos",
+      "status": "native-prepared",
+      "manifestPath": "kiunit-memos/manifest.json",
+      "note": "Bereits vorbereitete Insula-Vorlage; Live-Start noch nicht geprueft"
+    },
+    {
+      "id": "kiunit-openobserve",
+      "name": "Openobserve",
+      "category": "IT-Betrieb, Sicherheit & Monitoring",
+      "source": "https://github.com/openobserve/openobserve",
+      "status": "native-prepared",
+      "manifestPath": "kiunit-openobserve/manifest.json",
+      "note": "Bereits vorbereitete Insula-Vorlage; Live-Start noch nicht geprueft"
+    },
+    {
+      "id": "kiunit-pairdrop",
+      "name": "PairDrop",
+      "category": "Dateien, Backup & Archiv",
+      "source": "https://github.com/schlagmichdoch/pairdrop",
+      "status": "native-prepared",
+      "manifestPath": "kiunit-pairdrop/manifest.json",
+      "note": "Bereits vorbereitete Insula-Vorlage; Live-Start noch nicht geprueft"
+    },
+    {
+      "id": "kiunit-filebrowser",
+      "name": "File Browser",
+      "category": "Dateien und Zusammenarbeit",
+      "status": "native-prepared",
+      "manifestPath": "kiunit-filebrowser/manifest.json",
+      "source": "catalog source"
+    },
+    {
+      "id": "kiunit-filezilla",
+      "name": "FileZilla im Browser",
+      "category": "Dateien und Zusammenarbeit",
+      "status": "native-prepared",
+      "manifestPath": "kiunit-filezilla/manifest.json",
+      "source": "catalog source"
+    },
+    {
+      "id": "kiunit-bonsai-bim",
+      "name": "Bonsai BIM",
+      "category": "TGA & Energie",
+      "source": "https://github.com/IfcOpenShell/IfcOpenShell",
+      "status": "native-draft-unverified",
+      "manifestPath": "kiunit-bonsai-bim/manifest.json",
+      "note": "Entwurf vorhanden. Ohne Containerstart und Plattformtest keine One-Click-Freigabe."
+    },
+    {
+      "id": "kiunit-openecraft",
+      "name": "OpenECraft",
+      "category": "TGA & Energie",
+      "source": "https://openecraft.org/",
+      "status": "native-draft-unverified",
+      "manifestPath": "kiunit-openecraft/manifest.json",
+      "note": "Entwurf vorhanden. Ohne Containerstart und Plattformtest keine One-Click-Freigabe."
+    },
+    {
+      "id": "kiunit-openems",
+      "name": "OpenEMS",
+      "category": "TGA & Energie",
+      "source": "https://github.com/OpenEMS/openems",
+      "status": "native-draft-unverified",
+      "manifestPath": "kiunit-openems/manifest.json",
+      "note": "Entwurf vorhanden. Ohne Containerstart und Plattformtest keine One-Click-Freigabe."
+    },
+    {
+      "id": "kiunit-openheatloss",
+      "name": "OpenHeatLoss",
+      "category": "TGA & Energie",
+      "source": "https://github.com/OpenHeatLoss/OpenHeatLoss",
+      "status": "native-draft-unverified",
+      "manifestPath": "kiunit-openheatloss/manifest.json",
+      "note": "Entwurf vorhanden. Ohne Containerstart und Plattformtest keine One-Click-Freigabe."
+    },
+    {
+      "id": "kiunit-erp-handwerk",
+      "name": "ERP-Handwerk",
+      "category": "Handwerk",
+      "source": "https://github.com/Winfo2024Kuhn/ERP-System-fuer-Handwerksbetriebe",
+      "status": "native-draft-unverified",
+      "manifestPath": "kiunit-erp-handwerk/manifest.json",
+      "note": "Entwurf vorhanden. Ohne Containerstart und Plattformtest keine One-Click-Freigabe."
+    },
+    {
+      "id": "kiunit-opengewerk",
+      "name": "OpenGewerk",
+      "category": "Handwerk",
+      "source": "https://github.com/opengewerk",
+      "status": "native-draft-unverified",
+      "manifestPath": "kiunit-opengewerk/manifest.json",
+      "note": "Entwurf vorhanden. Ohne Containerstart und Plattformtest keine One-Click-Freigabe."
+    },
+    {
+      "id": "kiunit-carstio",
+      "name": "Carstio",
+      "category": "KFZ & Autohaus",
+      "source": "https://github.com/carstio/carstio",
+      "status": "native-draft-unverified",
+      "manifestPath": "kiunit-carstio/manifest.json",
+      "note": "Entwurf vorhanden. Ohne Containerstart und Plattformtest keine One-Click-Freigabe."
+    },
+    {
+      "id": "kiunit-openfront-dealership",
+      "name": "Openfront Dealership",
+      "category": "KFZ & Autohaus",
+      "source": "https://github.com/openshiporg/openfront-dealership",
+      "status": "native-draft-unverified",
+      "manifestPath": "kiunit-openfront-dealership/manifest.json",
+      "note": "Entwurf vorhanden. Ohne Containerstart und Plattformtest keine One-Click-Freigabe."
+    },
+    {
+      "id": "kiunit-ark-core",
+      "name": "ARK Core",
+      "category": "KFZ & Autohaus",
+      "source": "https://github.com/EdwardSoaresJr/ark-core",
+      "status": "native-draft-unverified",
+      "manifestPath": "kiunit-ark-core/manifest.json",
+      "note": "Entwurf vorhanden. Ohne Containerstart und Plattformtest keine One-Click-Freigabe."
+    },
+    {
+      "id": "kiunit-jitsi-meet",
+      "name": "Jitsi Meet",
+      "category": "Kommunikation",
+      "source": "https://github.com/jitsi/jitsi-meet",
+      "status": "native-draft-unverified",
+      "manifestPath": "kiunit-jitsi-meet/manifest.json",
+      "note": "Entwurf vorhanden. Ohne Containerstart und Plattformtest keine One-Click-Freigabe."
+    },
+    {
+      "id": "kiunit-moodle",
+      "name": "Moodle LMS",
+      "category": "E-Learning und Schulungen",
+      "source": "https://moodle.org/",
+      "status": "native-prepared",
+      "manifestPath": "kiunit-moodle/manifest.json",
+      "note": "Kurse, Teilnehmer, Lernfortschritt, Tests, Lernmaterial; native Vorlage bereit, Livebetrieb ungeprueft."
+    }
+  ],
+  "n8nReplacesLibreTranslate": true,
+  "newTemplateRuntimeVerified": false,
+  "addedElearn": "kiunit-moodle",
+  "nativeDrafts": 100,
+  "oneClickLiveVerified": 0,
+  "awaitingAppImageBuilds": 7
+}

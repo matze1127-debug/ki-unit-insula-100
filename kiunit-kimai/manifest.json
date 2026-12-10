@@ -1,0 +1,127 @@
+{
+  "name": "Kimai",
+  "code": "kiunit-kimai",
+  "type": "application",
+  "version": "2026.12.4",
+  "versionLockMode": "strict",
+  "description": "Zeiterfassung, Projekte, Kunden, Auswertungen und Abrechnungsvorbereitung.",
+  "url": "https://github.com/kimai/kimai",
+  "documentation": "https://www.kimai.org/documentation/docker.html",
+  "category": "productivity",
+  "tenancy": [
+    "single-tenant"
+  ],
+  "components": [
+    {
+      "name": "app",
+      "type": "deployment",
+      "image": "kimai/kimai2:apache@sha256:66538f228da652fb14ae5ec4046af76472200acc10c4c1825cf5cba4a3607a2b",
+      "ports": [
+        {
+          "port": 8001,
+          "protocol": "TCP",
+          "ingress": true
+        }
+      ],
+      "volumes": [
+        "data"
+      ],
+      "resourceShare": {
+        "weight": 4,
+        "minCpu": "0.05",
+        "minMemory": "64Mi"
+      }
+    },
+    {
+      "name": "database",
+      "type": "deployment",
+      "image": "mariadb:11.4@sha256:221c31c85c2243416cd7067326bc803694243bcf1d1edd3e655bee3e3124a476",
+      "ports": [
+        {
+          "port": 3306,
+          "protocol": "TCP",
+          "ingress": false
+        }
+      ],
+      "volumes": [
+        "database"
+      ],
+      "database": "mariadb",
+      "resourceShare": {
+        "weight": 1,
+        "minCpu": "0.05",
+        "minMemory": "64Mi"
+      }
+    }
+  ],
+  "networking": {
+    "ingress_ports": [
+      {
+        "port": 443,
+        "protocol": "TCP",
+        "tls": true
+      }
+    ],
+    "host_ports": [],
+    "websocket": true,
+    "notes": "TLS und Website-Zuordnung erfolgen durch Insula. Eine Installation je Kunde."
+  },
+  "volumes": [
+    {
+      "local_path": "data",
+      "container_path": "/opt/kimai/var"
+    },
+    {
+      "local_path": "database",
+      "container_path": "/var/lib/mysql"
+    }
+  ],
+  "resources": {
+    "minimum": {
+      "cpu": "0.5",
+      "memory": "512Mi",
+      "storage": "10Gi"
+    },
+    "recommended": {
+      "cpu": "1",
+      "memory": "2Gi",
+      "storage": "10Gi"
+    }
+  },
+  "health_check": {
+    "initial_delay_seconds": 60,
+    "period_seconds": 30,
+    "port": 8001
+  },
+  "parameters": [
+    {
+      "key": "ADMINMAIL",
+      "label": "E-Mail des Administrators",
+      "type": "string",
+      "required": true
+    }
+  ],
+  "tags": [
+    "kiunit",
+    "open-source",
+    "productivity"
+  ],
+  "env_vars": {
+    "fixed": {
+      "MARIADB_DATABASE": "kimai",
+      "MARIADB_USER": "kimai",
+      "DATABASE_URL": "mysql://kimai:{{ENV_URLSAFE:MARIADB_PASSWORD}}@{{SERVICE:database}}:3306/kimai?charset=utf8mb4&serverVersion=11.4.0-MariaDB",
+      "APP_ENV": "prod",
+      "MAILER_URL": "null://null"
+    },
+    "generated": [
+      "MARIADB_PASSWORD",
+      "MARIADB_ROOT_PASSWORD",
+      "APP_SECRET",
+      "ADMINPASS"
+    ],
+    "configurable": [
+      "ADMINMAIL"
+    ]
+  }
+}

@@ -1,0 +1,114 @@
+{
+  "name": "OpenHeatLoss Heizlast",
+  "code": "kiunit-openheatloss",
+  "type": "application",
+  "version": "2026.12.10",
+  "description": "Heizlast/Waermepumpe nach britischer BS EN 12831/CIBSE-Praxis. Deutsche Normberechnung nicht bescheinigt. Eigenes Image aus Upstream-Dockerfile bauen.",
+  "url": "https://github.com/OpenHeatLoss/OpenHeatLoss",
+  "documentation": "https://github.com/OpenHeatLoss/OpenHeatLoss",
+  "category": "productivity",
+  "tenancy": [
+    "single-tenant"
+  ],
+  "components": [
+    {
+      "name": "app",
+      "type": "deployment",
+      "image": "ghcr.io/REPLACE_OWNER/kiunit-openheatloss:BUILD_REQUIRED",
+      "ports": [
+        {
+          "port": 3000,
+          "protocol": "TCP",
+          "ingress": true
+        }
+      ],
+      "volumes": [],
+      "resourceShare": {
+        "weight": 1,
+        "minCpu": "100m",
+        "minMemory": "128Mi"
+      }
+    },
+    {
+      "name": "database",
+      "type": "deployment",
+      "image": "postgres:17-alpine",
+      "ports": [
+        {
+          "port": 5432,
+          "protocol": "TCP",
+          "ingress": false
+        }
+      ],
+      "volumes": [
+        "database"
+      ],
+      "resourceShare": {
+        "weight": 1,
+        "minCpu": "100m",
+        "minMemory": "128Mi"
+      },
+      "database": "postgresql"
+    }
+  ],
+  "networking": {
+    "ingress_ports": [
+      {
+        "port": 443,
+        "protocol": "TCP",
+        "tls": true
+      }
+    ],
+    "host_ports": [],
+    "websocket": false,
+    "notes": "Build upstream multi-stage Dockerfile und Insula-Starttest erforderlich; deutschen DIN EN 12831/NA-Nachweis nicht behaupten."
+  },
+  "volumes": [
+    {
+      "local_path": "database",
+      "container_path": "/var/lib/postgresql/data",
+      "description": "Datenbankpersistenz"
+    }
+  ],
+  "resources": {
+    "minimum": {
+      "cpu": "1",
+      "memory": "1Gi",
+      "storage": "5Gi"
+    },
+    "recommended": {
+      "cpu": "4",
+      "memory": "8Gi",
+      "storage": "30Gi"
+    }
+  },
+  "health_check": {
+    "port": 3000,
+    "initial_delay_seconds": 90,
+    "period_seconds": 30
+  },
+  "parameters": [],
+  "tags": [
+    "kiunit",
+    "source-verified",
+    "new-manifest",
+    "not-live-tested",
+    "pilot",
+    "image-build-pipeline-prepared"
+  ],
+  "env_vars": {
+    "fixed": {
+      "POSTGRES_DB": "openheatloss",
+      "POSTGRES_USER": "openheatloss",
+      "DATABASE_URL": "postgresql://openheatloss:{{ENV_URLSAFE:POSTGRES_PASSWORD}}@{{SERVICE:database}}:5432/openheatloss",
+      "PGDATA": "/var/lib/postgresql/data/pgdata",
+      "PORT": "3000",
+      "NODE_ENV": "production"
+    },
+    "generated": [
+      "POSTGRES_PASSWORD",
+      "JWT_SECRET"
+    ],
+    "configurable": []
+  }
+}

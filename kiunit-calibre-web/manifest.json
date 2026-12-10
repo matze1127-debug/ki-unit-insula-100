@@ -1,0 +1,144 @@
+{
+  "name": "Calibre-Web",
+  "code": "kiunit-calibre-web",
+  "type": "application",
+  "version": "0.6.27-ls412",
+  "versionLockMode": "strict",
+  "description": "Vorhandene Calibre-Bibliotheken mit Konten und Lesefunktionen im Browser bereitstellen.",
+  "url": "https://github.com/janeczku/calibre-web",
+  "documentation": "https://docs.linuxserver.io/images/docker-calibre-web/",
+  "category": "documentation",
+  "tenancy": [
+    "single-tenant"
+  ],
+  "components": [
+    {
+      "name": "app",
+      "type": "deployment",
+      "image": "lscr.io/linuxserver/calibre-web:latest@sha256:4045c08f77e78e6c7f65ce5326186818af39ee54c9f339f71882920f20a92387",
+      "ports": [
+        {
+          "port": 8083,
+          "protocol": "TCP",
+          "ingress": false
+        }
+      ],
+      "volumes": [
+        "config",
+        "books"
+      ],
+      "command": [
+        "/bin/sh",
+        "-eu",
+        "-c",
+        "while [ ! -f /books/.kiunit-library-ready ]; do sleep 2; done\nmkdir -p /config\nif [ ! -f /config/.kiunit-calibre-web-ready ]; then\n  if [ ! -s /config/app.db ]; then\n    touch /config/.kiunit-calibre-web-admin-pending\n  fi\n  if [ -f /config/.kiunit-calibre-web-admin-pending ]; then\n    /lsiopy/bin/python3 /app/calibre-web/cps.py -p /config/app.db -s \"admin:$KI_WEB_PASSWORD\"\n  fi\n  /lsiopy/bin/python3 - <<'PY'\nimport sqlite3\nwith sqlite3.connect('/config/app.db') as db:\n    row=db.execute('SELECT id, config_calibre_dir FROM settings ORDER BY id LIMIT 1').fetchone()\n    if row is None:\n        raise RuntimeError('Calibre-Web did not initialize its application settings')\n    if not row[1]:\n        db.execute('UPDATE settings SET config_calibre_dir = ? WHERE id = ?',('/books',row[0]))\nPY\n  touch /config/.kiunit-calibre-web-ready\n  rm -f /config/.kiunit-calibre-web-admin-pending\nfi\nexec /init\n"
+      ],
+      "resourceShare": {
+        "weight": 4,
+        "minCpu": "0.05",
+        "minMemory": "64Mi"
+      }
+    },
+    {
+      "name": "library-init",
+      "type": "job",
+      "image": "lscr.io/linuxserver/calibre:latest@sha256:a2baac27eb53fd7d3dc35f361a319fcf95cdc765eedee126f0220ae3525b0aab",
+      "ports": [],
+      "volumes": [
+        "books"
+      ],
+      "command": [
+        "/bin/sh",
+        "-eu",
+        "-c",
+        "export QT_QPA_PLATFORM=offscreen\nif [ ! -s /books/metadata.db ]; then\n  printf \"%s\\n\" \"Willkommen in Ihrer eigenen Fachbibliothek.\" \"Diese Beispieldatei kann nach dem ersten Import entfernt werden.\" > /tmp/Willkommen.txt\n  /opt/calibre/calibredb add --with-library=/books /tmp/Willkommen.txt\nfi\nchown -R 1000:1000 /books\ntouch /books/.kiunit-library-ready\n"
+      ],
+      "resourceShare": {
+        "weight": 1,
+        "minCpu": "0.05",
+        "minMemory": "64Mi"
+      }
+    },
+    {
+      "name": "access",
+      "type": "deployment",
+      "image": "caddy:2-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0",
+      "ports": [
+        {
+          "port": 8080,
+          "protocol": "TCP",
+          "ingress": true
+        }
+      ],
+      "volumes": [],
+      "command": [
+        "/bin/sh",
+        "-c",
+        "set -eu\ntest -n \"$KI_WEB_PASSWORD\"\nHASH=\"$(caddy hash-password --plaintext \"$KI_WEB_PASSWORD\")\"\ncat > /tmp/Caddyfile <<EOF\n:8080 {\n  basic_auth {\n    admin $HASH\n  }\n  reverse_proxy $KI_PROXY_UPSTREAM {\n    header_up -Authorization\n  }\n}\nEOF\nexec caddy run --config /tmp/Caddyfile --adapter caddyfile\n"
+      ],
+      "resourceShare": {
+        "weight": 1,
+        "minCpu": "0.05",
+        "minMemory": "64Mi"
+      }
+    }
+  ],
+  "networking": {
+    "ingress_ports": [
+      {
+        "port": 443,
+        "protocol": "TCP",
+        "tls": true
+      }
+    ],
+    "host_ports": [],
+    "websocket": true,
+    "notes": "TLS und Website-Zuordnung erfolgen durch Insula. Eine Installation je Kunde."
+  },
+  "volumes": [
+    {
+      "local_path": "config",
+      "container_path": "/config"
+    },
+    {
+      "local_path": "books",
+      "container_path": "/books"
+    }
+  ],
+  "resources": {
+    "minimum": {
+      "cpu": "0.5",
+      "memory": "512Mi",
+      "storage": "20Gi"
+    },
+    "recommended": {
+      "cpu": "1",
+      "memory": "2Gi",
+      "storage": "20Gi"
+    }
+  },
+  "health_check": {
+    "initial_delay_seconds": 30,
+    "period_seconds": 30,
+    "port": 8080
+  },
+  "parameters": [],
+  "tags": [
+    "kiunit",
+    "open-source",
+    "documentation"
+  ],
+  "env_vars": {
+    "fixed": {
+      "PUID": "1000",
+      "PGID": "1000",
+      "TZ": "Europe/Berlin",
+      "CALIBRE_DBPATH": "/config",
+      "KI_PROXY_UPSTREAM": "{{SERVICE:app}}:8083"
+    },
+    "generated": [
+      "KI_WEB_PASSWORD"
+    ],
+    "configurable": []
+  }
+}

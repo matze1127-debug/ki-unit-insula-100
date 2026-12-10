@@ -1,0 +1,127 @@
+{
+  "name": "Linkwarden",
+  "code": "kiunit-linkwarden",
+  "type": "application",
+  "version": "2026.12.4",
+  "versionLockMode": "strict",
+  "description": "Team-Lesezeichen, recherchierte Quellen und archivierte Webseiten verwalten.",
+  "url": "https://github.com/linkwarden/linkwarden",
+  "documentation": "https://docs.linkwarden.app/",
+  "category": "productivity",
+  "tenancy": [
+    "single-tenant"
+  ],
+  "components": [
+    {
+      "name": "app",
+      "type": "deployment",
+      "image": "ghcr.io/linkwarden/linkwarden:v2.9.3@sha256:0d9ab9dcf70aaf81fddbaf2d215a057670fff5eb01ef7cfd97b08900ffcddd1c",
+      "ports": [
+        {
+          "port": 3000,
+          "protocol": "TCP",
+          "ingress": true
+        }
+      ],
+      "volumes": [
+        "data"
+      ],
+      "resourceShare": {
+        "weight": 100,
+        "minCpu": "100m",
+        "minMemory": "128Mi"
+      }
+    },
+    {
+      "name": "database",
+      "type": "deployment",
+      "image": "postgres:16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d",
+      "ports": [
+        {
+          "port": 5432,
+          "protocol": "TCP"
+        }
+      ],
+      "volumes": [
+        "database"
+      ],
+      "resourceShare": {
+        "weight": 30,
+        "minCpu": "100m",
+        "minMemory": "128Mi"
+      },
+      "database": "postgresql"
+    }
+  ],
+  "networking": {
+    "ingress_ports": [
+      {
+        "port": 443,
+        "protocol": "TCP",
+        "tls": true
+      }
+    ],
+    "host_ports": [],
+    "websocket": true
+  },
+  "volumes": [
+    {
+      "local_path": "database",
+      "container_path": "/var/lib/postgresql/data",
+      "description": "PostgreSQL-Daten"
+    },
+    {
+      "local_path": "data",
+      "container_path": "/data/data",
+      "description": "Gespeicherte Screenshots, PDFs und Webseiten"
+    }
+  ],
+  "resources": {
+    "minimum": {
+      "cpu": "1",
+      "memory": "2Gi",
+      "storage": "10Gi"
+    },
+    "recommended": {
+      "cpu": "2",
+      "memory": "4Gi",
+      "storage": "30Gi"
+    }
+  },
+  "health_check": {
+    "port": 3000,
+    "path": "/",
+    "initial_delay_seconds": 120,
+    "period_seconds": 30
+  },
+  "parameters": [
+    {
+      "key": "NEXTAUTH_URL",
+      "label": "Öffentliche HTTPS-URL",
+      "type": "string",
+      "required": true,
+      "description": "Vollständige URL derselben Domain, die im Insula-Ingress zugeordnet wird."
+    }
+  ],
+  "env_vars": {
+    "fixed": {
+      "POSTGRES_DB": "linkwarden",
+      "POSTGRES_USER": "linkwarden",
+      "PGDATA": "/var/lib/postgresql/data/pgdata",
+      "DATABASE_URL": "postgresql://linkwarden:{{ENV_URLSAFE:POSTGRES_PASSWORD}}@{{SERVICE:database}}:5432/linkwarden"
+    },
+    "generated": [
+      "POSTGRES_PASSWORD",
+      "NEXTAUTH_SECRET"
+    ],
+    "configurable": [
+      "NEXTAUTH_URL"
+    ]
+  },
+  "tags": [
+    "ki-unit",
+    "open-source",
+    "enterprise",
+    "linkwarden"
+  ]
+}

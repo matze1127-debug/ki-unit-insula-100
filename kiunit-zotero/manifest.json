@@ -1,0 +1,112 @@
+{
+  "name": "Zotero im Browser",
+  "code": "kiunit-zotero",
+  "type": "application",
+  "version": "10.0.8-ls161",
+  "versionLockMode": "strict",
+  "description": "Literatur, Quellen, Referenzen und Forschungsunterlagen verwalten.",
+  "url": "https://github.com/zotero/zotero",
+  "documentation": "https://docs.linuxserver.io/images/docker-zotero/",
+  "category": "productivity",
+  "tenancy": [
+    "single-tenant"
+  ],
+  "components": [
+    {
+      "name": "app",
+      "type": "deployment",
+      "image": "lscr.io/linuxserver/zotero:latest@sha256:1c5f94bbed470f282562af31972363807a7a825ad5be0d2c899f7151c0743af0",
+      "ports": [
+        {
+          "port": 3000,
+          "protocol": "TCP",
+          "ingress": true
+        }
+      ],
+      "volumes": [
+        "config"
+      ]
+    }
+  ],
+  "networking": {
+    "ingress_ports": [
+      {
+        "port": 443,
+        "protocol": "TCP",
+        "tls": true
+      }
+    ],
+    "host_ports": [],
+    "websocket": true,
+    "notes": "TLS und Website-Zuordnung erfolgen durch Insula. Eine Installation je Kunde."
+  },
+  "volumes": [
+    {
+      "local_path": "config",
+      "container_path": "/config"
+    }
+  ],
+  "resources": {
+    "minimum": {
+      "cpu": "0.5",
+      "memory": "512Mi",
+      "storage": "20Gi"
+    },
+    "recommended": {
+      "cpu": "2",
+      "memory": "4Gi",
+      "storage": "20Gi"
+    }
+  },
+  "health_check": {
+    "initial_delay_seconds": 60,
+    "period_seconds": 30,
+    "port": 3000
+  },
+  "parameters": [
+    {
+      "key": "CUSTOM_USER",
+      "label": "Desktop-Benutzer",
+      "type": "string",
+      "required": false,
+      "default": "operator"
+    },
+    {
+      "key": "TZ",
+      "label": "Zeitzone",
+      "type": "string",
+      "required": false,
+      "default": "Europe/Berlin"
+    },
+    {
+      "key": "LC_ALL",
+      "label": "Sprache",
+      "type": "string",
+      "required": false,
+      "default": "de_DE.UTF-8"
+    }
+  ],
+  "tags": [
+    "kiunit",
+    "open-source",
+    "productivity"
+  ],
+  "env_vars": {
+    "fixed": {
+      "PUID": "1000",
+      "PGID": "1000",
+      "TZ": "Europe/Berlin",
+      "CUSTOM_USER": "operator",
+      "LC_ALL": "de_DE.UTF-8",
+      "START_DOCKER": "false"
+    },
+    "generated": [
+      "PASSWORD"
+    ],
+    "configurable": [
+      "CUSTOM_USER",
+      "TZ",
+      "LC_ALL"
+    ]
+  }
+}

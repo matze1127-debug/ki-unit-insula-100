@@ -1,0 +1,198 @@
+{
+  "name": "HaVeWa Hausverwaltung",
+  "code": "kiunit-havewa",
+  "type": "application",
+  "version": "0.4.6",
+  "description": "Immobilien, Einheiten, Mietverträge, Zahlungen und Betriebskosten mit lokalem Datenbestand verwalten.",
+  "url": "https://github.com/fgilde/hausverwaltung",
+  "documentation": "https://github.com/fgilde/hausverwaltung",
+  "category": "productivity",
+  "tenancy": [
+    "single-tenant"
+  ],
+  "components": [
+    {
+      "name": "app",
+      "type": "deployment",
+      "image": "ghcr.io/fgilde/hausverwaltung:0.4.6@sha256:0c56110ccba0b59682d17a66676bfea5f5ec5c73e753d76f4518a9bd90c0b0f8",
+      "ports": [
+        {
+          "port": 3000,
+          "protocol": "TCP",
+          "ingress": true
+        }
+      ],
+      "volumes": [
+        "storage"
+      ],
+      "resourceShare": {
+        "weight": 70,
+        "minCpu": "200m",
+        "minMemory": "512Mi"
+      }
+    },
+    {
+      "name": "postgresql",
+      "type": "deployment",
+      "image": "postgres:16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d",
+      "ports": [
+        {
+          "port": 5432,
+          "protocol": "TCP"
+        }
+      ],
+      "volumes": [
+        "database"
+      ],
+      "resourceShare": {
+        "weight": 30,
+        "minCpu": "100m",
+        "minMemory": "256Mi"
+      },
+      "database": "postgresql"
+    }
+  ],
+  "networking": {
+    "ingress_ports": [
+      {
+        "port": 3000,
+        "protocol": "TCP",
+        "tls": true,
+        "description": "HaVeWa Hausverwaltung Weboberfläche"
+      }
+    ]
+  },
+  "volumes": [
+    {
+      "local_path": "storage",
+      "container_path": "/app/storage",
+      "description": "Dokumente und hochgeladene Dateien"
+    },
+    {
+      "local_path": "database",
+      "container_path": "/var/lib/postgresql/data",
+      "description": "PostgreSQL-Daten"
+    }
+  ],
+  "resources": {
+    "minimum": {
+      "cpu": "1",
+      "memory": "2Gi",
+      "storage": "10Gi"
+    },
+    "recommended": {
+      "cpu": "2",
+      "memory": "4Gi",
+      "storage": "30Gi"
+    }
+  },
+  "health_check": {
+    "path": "/",
+    "port": 3000,
+    "initial_delay_seconds": 120,
+    "period_seconds": 15
+  },
+  "parameters": [
+    {
+      "key": "APP_URL",
+      "label": "Öffentliche HTTPS-URL",
+      "type": "string",
+      "required": true,
+      "description": "Vollständige URL dieser Insula-Domain, z. B. https://hausverwaltung.firma.example"
+    },
+    {
+      "key": "ADMIN_EMAIL",
+      "label": "Erster Administrator: E-Mail",
+      "type": "string",
+      "required": true,
+      "description": ""
+    },
+    {
+      "key": "ADMIN_NAME",
+      "label": "Administratorname",
+      "type": "string",
+      "required": false,
+      "description": "",
+      "default": "Admin"
+    },
+    {
+      "key": "TENANT_NAME",
+      "label": "Firmenname",
+      "type": "string",
+      "required": false,
+      "description": "",
+      "default": "Meine Firma"
+    },
+    {
+      "key": "OIDC_ISSUER",
+      "label": "OIDC Issuer URL",
+      "type": "string",
+      "required": false,
+      "description": "",
+      "advanced": true
+    },
+    {
+      "key": "OIDC_CLIENT_ID",
+      "label": "OIDC Client ID",
+      "type": "string",
+      "required": false,
+      "description": "",
+      "advanced": true
+    },
+    {
+      "key": "OIDC_CLIENT_SECRET",
+      "label": "OIDC Client Secret",
+      "type": "secret",
+      "required": false,
+      "description": "",
+      "advanced": true
+    },
+    {
+      "key": "OIDC_NAME",
+      "label": "Name der SSO-Anmeldung",
+      "type": "string",
+      "required": false,
+      "description": "",
+      "default": "Firmenkonto",
+      "advanced": true
+    }
+  ],
+  "tags": [
+    "ki-unit",
+    "open-source",
+    "hausverwaltung",
+    "real-estate",
+    "property-management"
+  ],
+  "env_vars": {
+    "generated": [
+      "POSTGRES_PASSWORD",
+      "AUTH_SECRET",
+      "ADMIN_PASSWORD"
+    ],
+    "fixed": {
+      "POSTGRES_DB": "havewa",
+      "POSTGRES_USER": "havewa",
+      "PGDATA": "/var/lib/postgresql/data/pgdata",
+      "DATABASE_URL": "postgresql://havewa:{{ENV_URLSAFE:POSTGRES_PASSWORD}}@{{SERVICE:postgresql}}:5432/havewa?schema=public",
+      "AUTH_TRUST_HOST": "true",
+      "SEED_DEMO": "false",
+      "ADMIN_NAME": "Admin",
+      "TENANT_NAME": "Meine Firma",
+      "OIDC_NAME": "Firmenkonto"
+    },
+    "configurable": [
+      "POSTGRES_PASSWORD",
+      "AUTH_SECRET",
+      "APP_URL",
+      "ADMIN_EMAIL",
+      "ADMIN_PASSWORD",
+      "ADMIN_NAME",
+      "TENANT_NAME",
+      "OIDC_ISSUER",
+      "OIDC_CLIENT_ID",
+      "OIDC_CLIENT_SECRET",
+      "OIDC_NAME"
+    ]
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "name": "WordPress",
+  "code": "kiunit-wordpress",
+  "type": "application",
+  "version": "2026.12.4",
+  "versionLockMode": "strict",
+  "description": "Firmenwebseiten, Blogs und ein erweiterbares Content-Management-System.",
+  "url": "https://github.com/WordPress/WordPress",
+  "documentation": "https://hub.docker.com/_/wordpress",
+  "category": "cms",
+  "tenancy": [
+    "single-tenant"
+  ],
+  "components": [
+    {
+      "name": "app",
+      "type": "deployment",
+      "image": "wordpress:latest@sha256:5514072bf6fadd563e98959724880fbc0afb99455a8644e878d373aabf7706d5",
+      "ports": [
+        {
+          "port": 80,
+          "protocol": "TCP",
+          "ingress": true
+        }
+      ],
+      "volumes": [
+        "files"
+      ],
+      "resourceShare": {
+        "weight": 4,
+        "minCpu": "0.05",
+        "minMemory": "64Mi"
+      }
+    },
+    {
+      "name": "database",
+      "type": "deployment",
+      "image": "mariadb:11.4@sha256:221c31c85c2243416cd7067326bc803694243bcf1d1edd3e655bee3e3124a476",
+      "ports": [
+        {
+          "port": 3306,
+          "protocol": "TCP",
+          "ingress": false
+        }
+      ],
+      "volumes": [
+        "database"
+      ],
+      "database": "mariadb",
+      "resourceShare": {
+        "weight": 1,
+        "minCpu": "0.05",
+        "minMemory": "64Mi"
+      }
+    }
+  ],
+  "networking": {
+    "ingress_ports": [
+      {
+        "port": 443,
+        "protocol": "TCP",
+        "tls": true
+      }
+    ],
+    "host_ports": [],
+    "websocket": true,
+    "notes": "TLS und Website-Zuordnung erfolgen durch Insula. Eine Installation je Kunde."
+  },
+  "volumes": [
+    {
+      "local_path": "files",
+      "container_path": "/var/www/html"
+    },
+    {
+      "local_path": "database",
+      "container_path": "/var/lib/mysql"
+    }
+  ],
+  "resources": {
+    "minimum": {
+      "cpu": "0.5",
+      "memory": "512Mi",
+      "storage": "10Gi"
+    },
+    "recommended": {
+      "cpu": "1",
+      "memory": "2Gi",
+      "storage": "10Gi"
+    }
+  },
+  "health_check": {
+    "initial_delay_seconds": 60,
+    "period_seconds": 30,
+    "port": 80
+  },
+  "parameters": [],
+  "tags": [
+    "kiunit",
+    "open-source",
+    "cms"
+  ],
+  "env_vars": {
+    "fixed": {
+      "MARIADB_DATABASE": "wordpress",
+      "MARIADB_USER": "wordpress",
+      "WORDPRESS_DB_HOST": "{{SERVICE:database}}:3306",
+      "WORDPRESS_DB_NAME": "wordpress",
+      "WORDPRESS_DB_USER": "wordpress",
+      "WORDPRESS_DB_PASSWORD": "{{ENV:MARIADB_PASSWORD}}"
+    },
+    "generated": [
+      "MARIADB_PASSWORD",
+      "MARIADB_ROOT_PASSWORD"
+    ],
+    "configurable": []
+  }
+}

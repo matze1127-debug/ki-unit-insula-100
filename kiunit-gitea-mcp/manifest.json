@@ -1,0 +1,127 @@
+{
+  "name": "Gitea MCP",
+  "code": "kiunit-gitea-mcp",
+  "type": "application",
+  "version": "2026.12.4",
+  "versionLockMode": "strict",
+  "description": "Eigenständiger HTTP-MCP-Konnektor für lesenden Zugriff auf eine vorhandene Gitea-Instanz.",
+  "url": "https://gitea.com/gitea/gitea-mcp",
+  "documentation": "https://gitea.com/gitea/gitea-mcp",
+  "category": "productivity",
+  "tenancy": [
+    "single-tenant"
+  ],
+  "components": [
+    {
+      "name": "app",
+      "type": "deployment",
+      "image": "caddy:2-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0",
+      "ports": [
+        {
+          "port": 8080,
+          "protocol": "TCP",
+          "ingress": true
+        }
+      ],
+      "volumes": [],
+      "command": [
+        "/bin/sh",
+        "-ec",
+        "set -eu\ncat > /tmp/kiunit.Caddyfile <<'CADDY'\n{\n    admin off\n    auto_https off\n}\n:8080 {\n    @authorized header Authorization \"Bearer {$MCP_ACCESS_TOKEN}\"\n    handle @authorized {\n        reverse_proxy {$KIUNIT_UPSTREAM} {\n            flush_interval -1\n            header_up Host localhost:8000\n            header_up Authorization \"Bearer {$GITEA_ACCESS_TOKEN}\"\n        }\n    }\n    handle {\n        respond \"Unauthorized\" 401\n    }\n}\nCADDY\nexec caddy run --config /tmp/kiunit.Caddyfile --adapter caddyfile\n"
+      ],
+      "resourceShare": {
+        "weight": 1,
+        "minCpu": "0.05",
+        "minMemory": "64Mi"
+      }
+    },
+    {
+      "name": "backend",
+      "type": "deployment",
+      "image": "docker.gitea.com/gitea-mcp-server:latest@sha256:2daf12dfa853bfc21f6f4754bca2612957c2acbc4288b03ddcce81e37f18ea18",
+      "ports": [
+        {
+          "port": 8000,
+          "protocol": "TCP",
+          "ingress": false
+        }
+      ],
+      "volumes": [],
+      "command": [
+        "/app/gitea-mcp",
+        "-t",
+        "http",
+        "--port",
+        "8000",
+        "-r"
+      ],
+      "resourceShare": {
+        "weight": 4,
+        "minCpu": "0.05",
+        "minMemory": "64Mi"
+      }
+    }
+  ],
+  "networking": {
+    "ingress_ports": [
+      {
+        "port": 443,
+        "protocol": "TCP",
+        "tls": true
+      }
+    ],
+    "host_ports": [],
+    "websocket": true,
+    "notes": "Nur den geschützten app-Service veröffentlichen. Interne Komponenten erhalten keine Ingress-Route. TLS stellt Insula bereit."
+  },
+  "volumes": [],
+  "resources": {
+    "minimum": {
+      "cpu": "0.5",
+      "memory": "512Mi",
+      "storage": "2Gi"
+    },
+    "recommended": {
+      "cpu": "1",
+      "memory": "512Mi",
+      "storage": "2Gi"
+    }
+  },
+  "health_check": {
+    "initial_delay_seconds": 60,
+    "period_seconds": 30,
+    "port": 8080
+  },
+  "parameters": [
+    {
+      "key": "GITEA_HOST",
+      "label": "Basisadresse der vorhandenen Gitea-Instanz",
+      "type": "string",
+      "required": true
+    },
+    {
+      "key": "GITEA_ACCESS_TOKEN",
+      "label": "Gitea-Token mit gezielten Leserechten",
+      "type": "secret",
+      "required": true
+    }
+  ],
+  "tags": [
+    "kiunit",
+    "open-source",
+    "productivity",
+    "mcp"
+  ],
+  "env_vars": {
+    "fixed": {
+      "KIUNIT_UPSTREAM": "http://{{SERVICE:backend}}:8000"
+    },
+    "generated": [
+      "MCP_ACCESS_TOKEN"
+    ],
+    "configurable": [
+      "GITEA_HOST",
+      "GITEA_ACCESS_TOKEN"
+    ]
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "asOf": "2026-12-10",
+  "targetCount": 100,
+  "manifestCount": 100,
+  "old304ReplacementAuthorized": true,
+  "old304Modified": false,
+  "publicUrlCreated": false,
+  "liveInsulaInstallCount": 0,
+  "customOciImagesMissing": 7,
+  "customImageBuildRecipesPrepared": 7,
+  "customImageDigestPatchingAutomated": true,
+  "publicationGate": "FAIL_CLOSED_UNTIL_7_IMAGES_PUSHED_AND_PINNED",
+  "chatgptSitesWriteAccessAvailable": false,
+  "licenseException": "n8n Sustainable Use License (not OSI Open Source)."
+}

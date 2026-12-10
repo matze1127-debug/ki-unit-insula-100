@@ -1,0 +1,154 @@
+{
+  "name": "FreeScout",
+  "code": "kiunit-freescout",
+  "type": "application",
+  "version": "2026.12.4",
+  "versionLockMode": "strict",
+  "description": "Gemeinsame Support-Postfächer, E-Mail-Tickets und interne Zusammenarbeit im Kundendienst.",
+  "url": "https://github.com/freescout-helpdesk/freescout",
+  "documentation": "https://github.com/freescout-helpdesk/freescout/wiki/Installation-Guide",
+  "category": "communication",
+  "tenancy": [
+    "single-tenant"
+  ],
+  "components": [
+    {
+      "name": "database",
+      "type": "deployment",
+      "image": "mariadb:11.4@sha256:221c31c85c2243416cd7067326bc803694243bcf1d1edd3e655bee3e3124a476",
+      "ports": [
+        {
+          "port": 3306,
+          "protocol": "TCP"
+        }
+      ],
+      "volumes": [
+        "database"
+      ],
+      "resourceShare": {
+        "weight": 30,
+        "minCpu": "100m",
+        "minMemory": "128Mi"
+      },
+      "database": "mariadb"
+    },
+    {
+      "name": "app",
+      "type": "deployment",
+      "image": "ghcr.io/nfrastack/container-freescout:2.2.0@sha256:d838cb3c9086fbebb07794ba3b87ab6bc2493698b7c541115475c3c81a341df5",
+      "ports": [
+        {
+          "port": 80,
+          "protocol": "TCP",
+          "ingress": true
+        }
+      ],
+      "volumes": [
+        "data",
+        "logs"
+      ],
+      "resourceShare": {
+        "weight": 100,
+        "minCpu": "100m",
+        "minMemory": "128Mi"
+      }
+    }
+  ],
+  "networking": {
+    "ingress_ports": [
+      {
+        "port": 443,
+        "protocol": "TCP",
+        "tls": true
+      }
+    ],
+    "host_ports": [],
+    "websocket": true
+  },
+  "volumes": [
+    {
+      "local_path": "database",
+      "container_path": "/var/lib/mysql",
+      "description": "MariaDB-Daten"
+    },
+    {
+      "local_path": "data",
+      "container_path": "/data",
+      "description": "Konfiguration, Anhänge, Sitzungen, freie Module und Anwendungszustand"
+    },
+    {
+      "local_path": "logs",
+      "container_path": "/logs",
+      "description": "Web- und PHP-Protokolle"
+    }
+  ],
+  "resources": {
+    "minimum": {
+      "cpu": "1",
+      "memory": "2Gi",
+      "storage": "10Gi"
+    },
+    "recommended": {
+      "cpu": "2",
+      "memory": "4Gi",
+      "storage": "30Gi"
+    }
+  },
+  "health_check": {
+    "port": 80,
+    "path": "/",
+    "initial_delay_seconds": 300,
+    "period_seconds": 30
+  },
+  "parameters": [
+    {
+      "key": "APP_URL",
+      "label": "Öffentliche HTTPS-URL",
+      "type": "string",
+      "required": true,
+      "description": "Vollständige URL derselben Domain, die im Insula-Ingress zugeordnet wird."
+    },
+    {
+      "key": "ADMIN_EMAIL",
+      "label": "Administrator: E-Mail",
+      "type": "string",
+      "required": true,
+      "description": ""
+    }
+  ],
+  "env_vars": {
+    "fixed": {
+      "MYSQL_DATABASE": "freescout",
+      "MYSQL_USER": "freescout",
+      "SETUP_TYPE": "AUTO",
+      "ADMIN_FIRST_NAME": "System",
+      "ADMIN_LAST_NAME": "Administrator",
+      "DB_TYPE": "mariadb",
+      "DB_HOST": "{{SERVICE:database}}",
+      "DB_PORT": "3306",
+      "DB_NAME": "freescout",
+      "DB_USER": "freescout",
+      "DB_PASS": "{{ENV:MYSQL_PASSWORD}}",
+      "TIMEZONE": "Europe/Berlin",
+      "FREESCOUT_APP_LOCALE": "de",
+      "FREESCOUT_APP_DEBUG": "false",
+      "FREESCOUT_APP_TRUSTED_PROXIES": "*",
+      "ENABLE_AUTO_UPDATE": "FALSE"
+    },
+    "generated": [
+      "MYSQL_PASSWORD",
+      "MYSQL_ROOT_PASSWORD",
+      "ADMIN_PASS"
+    ],
+    "configurable": [
+      "APP_URL",
+      "ADMIN_EMAIL"
+    ]
+  },
+  "tags": [
+    "ki-unit",
+    "open-source",
+    "enterprise",
+    "freescout"
+  ]
+}

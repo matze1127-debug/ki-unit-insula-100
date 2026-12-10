@@ -1,0 +1,93 @@
+{
+  "name": "Vaultwarden",
+  "code": "kiunit-vaultwarden",
+  "type": "application",
+  "version": "2026.12.4",
+  "versionLockMode": "strict",
+  "description": "Passwort- und Geheimnisverwaltung mit kompatiblen Bitwarden-Clients.",
+  "url": "https://github.com/dani-garcia/vaultwarden",
+  "documentation": "https://github.com/dani-garcia/vaultwarden/wiki",
+  "category": "security",
+  "tenancy": [
+    "single-tenant"
+  ],
+  "components": [
+    {
+      "name": "app",
+      "type": "deployment",
+      "image": "vaultwarden/server:latest@sha256:4fe17f415f90087377d37c755e0ea3cf189dcc6794e49cdd2a9adbb4937d9e1f",
+      "ports": [
+        {
+          "port": 80,
+          "protocol": "TCP",
+          "ingress": true
+        }
+      ],
+      "volumes": [
+        "data"
+      ]
+    }
+  ],
+  "networking": {
+    "ingress_ports": [
+      {
+        "port": 443,
+        "protocol": "TCP",
+        "tls": true
+      }
+    ],
+    "host_ports": [],
+    "websocket": true,
+    "notes": "TLS und Website-Zuordnung erfolgen durch Insula. Eine Installation je Kunde."
+  },
+  "volumes": [
+    {
+      "local_path": "data",
+      "container_path": "/data"
+    }
+  ],
+  "resources": {
+    "minimum": {
+      "cpu": "0.5",
+      "memory": "512Mi",
+      "storage": "5Gi"
+    },
+    "recommended": {
+      "cpu": "1",
+      "memory": "1Gi",
+      "storage": "5Gi"
+    }
+  },
+  "health_check": {
+    "initial_delay_seconds": 60,
+    "period_seconds": 30,
+    "port": 80
+  },
+  "parameters": [
+    {
+      "key": "DOMAIN",
+      "label": "Öffentliche HTTPS-Adresse",
+      "type": "string",
+      "required": true,
+      "description": "Vollständige HTTPS-URL der Website, die dieser Installation in Insula zugeordnet wird."
+    }
+  ],
+  "tags": [
+    "kiunit",
+    "open-source",
+    "security"
+  ],
+  "env_vars": {
+    "fixed": {
+      "SIGNUPS_ALLOWED": "false",
+      "INVITATIONS_ALLOWED": "true",
+      "WEBSOCKET_ENABLED": "true"
+    },
+    "generated": [
+      "ADMIN_TOKEN"
+    ],
+    "configurable": [
+      "DOMAIN"
+    ]
+  }
+}

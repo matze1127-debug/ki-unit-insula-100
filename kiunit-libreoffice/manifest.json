@@ -1,0 +1,149 @@
+{
+  "name": "LibreOffice im Browser",
+  "code": "kiunit-libreoffice",
+  "type": "application",
+  "version": "25.8.7.3-r0-ls13",
+  "description": "Writer, Calc, Impress und Draw als lokal betriebene Desktop-Sitzung im Browser.",
+  "url": "https://www.libreoffice.org/",
+  "documentation": "https://docs.linuxserver.io/images/docker-libreoffice/",
+  "category": "productivity",
+  "tenancy": [
+    "single-tenant"
+  ],
+  "components": [
+    {
+      "name": "desktop",
+      "type": "deployment",
+      "image": "lscr.io/linuxserver/libreoffice:25.8.7.3-r0-ls13@sha256:7fcd4bf308d9a535266be9d0a3472132a41d9ec034504df54bc0de5f04c9c3b8",
+      "ports": [
+        {
+          "port": 3000,
+          "protocol": "TCP",
+          "ingress": true
+        }
+      ],
+      "volumes": [
+        "config"
+      ],
+      "resourceShare": {
+        "weight": 100,
+        "minCpu": "250m",
+        "minMemory": "1Gi"
+      }
+    }
+  ],
+  "networking": {
+    "ingress_ports": [
+      {
+        "port": 3000,
+        "protocol": "TCP",
+        "tls": true,
+        "description": "LibreOffice im Browser Weboberfläche"
+      }
+    ],
+    "websocket": true,
+    "notes": "HTTP 3000 ausschließlich hinter dem HTTPS-Ingress. Browser-Desktop mit WebSocket-Verbindung; kein Host-Port und keine GPU-Gerätefreigabe."
+  },
+  "volumes": [
+    {
+      "local_path": "config",
+      "container_path": "/config",
+      "description": "Benutzerprofil, Einstellungen und dort gespeicherte Arbeitsdateien"
+    }
+  ],
+  "resources": {
+    "minimum": {
+      "cpu": "1",
+      "memory": "2Gi",
+      "storage": "10Gi"
+    },
+    "recommended": {
+      "cpu": "2",
+      "memory": "4Gi",
+      "storage": "20Gi"
+    }
+  },
+  "health_check": {
+    "path": null,
+    "port": 3000,
+    "command": [
+      "/bin/sh",
+      "-c",
+      "curl --fail --silent --show-error --user \"$CUSTOM_USER:$PASSWORD\" http://127.0.0.1:3000/ >/dev/null"
+    ],
+    "initial_delay_seconds": 90,
+    "period_seconds": 20
+  },
+  "parameters": [
+    {
+      "key": "CUSTOM_USER",
+      "label": "Desktop-Benutzer",
+      "type": "string",
+      "required": true,
+      "description": "",
+      "default": "operator"
+    },
+    {
+      "key": "TZ",
+      "label": "Zeitzone",
+      "type": "string",
+      "required": false,
+      "description": "",
+      "default": "Europe/Berlin"
+    },
+    {
+      "key": "LC_ALL",
+      "label": "Sprache",
+      "type": "string",
+      "required": false,
+      "description": "",
+      "default": "de_DE.UTF-8"
+    },
+    {
+      "key": "PUID",
+      "label": "UID für Arbeitsdateien",
+      "type": "integer",
+      "required": false,
+      "description": "",
+      "default": 1000,
+      "advanced": true
+    },
+    {
+      "key": "PGID",
+      "label": "GID für Arbeitsdateien",
+      "type": "integer",
+      "required": false,
+      "description": "",
+      "default": 1000,
+      "advanced": true
+    }
+  ],
+  "tags": [
+    "ki-unit",
+    "open-source",
+    "libreoffice",
+    "browser-desktop",
+    "office"
+  ],
+  "env_vars": {
+    "fixed": {
+      "CUSTOM_USER": "operator",
+      "PUID": "1000",
+      "PGID": "1000",
+      "TZ": "Europe/Berlin",
+      "LC_ALL": "de_DE.UTF-8",
+      "START_DOCKER": "false"
+    },
+    "generated": [
+      "PASSWORD"
+    ],
+    "configurable": [
+      "CUSTOM_USER",
+      "PASSWORD",
+      "PUID",
+      "PGID",
+      "TZ",
+      "LC_ALL"
+    ]
+  }
+}

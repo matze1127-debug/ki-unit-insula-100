@@ -1,0 +1,101 @@
+{
+  "name": "Ntfy",
+  "code": "kiunit-ntfy",
+  "type": "application",
+  "version": "2026.12.4",
+  "versionLockMode": "strict",
+  "description": "Push notifications to phone or desktop using HTTP PUT/POST, with Android app, CLI and web app, similar to Pushover and Gotify.",
+  "url": "https://github.com/binwiederhier/ntfy",
+  "documentation": "https://docs.ntfy.sh/",
+  "category": "communication",
+  "tenancy": [
+    "single-tenant"
+  ],
+  "components": [
+    {
+      "name": "ntfy",
+      "type": "deployment",
+      "image": "binwiederhier/ntfy:v2.38.3@sha256:874299b207a9815e7a0cf551b3a094241db7604fa2d274bbd86f569154b6ea51",
+      "ports": [
+        {
+          "port": 80,
+          "protocol": "TCP",
+          "ingress": true
+        }
+      ],
+      "volumes": [
+        "data_cache",
+        "data_config"
+      ],
+      "command": [
+        "ntfy",
+        "serve"
+      ]
+    }
+  ],
+  "networking": {
+    "ingress_ports": [
+      {
+        "port": 443,
+        "protocol": "TCP",
+        "tls": true
+      }
+    ],
+    "host_ports": [],
+    "websocket": true,
+    "notes": "Website und TLS-Zuordnung erfolgen in Insula; interne Komponenten bleiben im Tenant-Netz."
+  },
+  "volumes": [
+    {
+      "local_path": "data_cache",
+      "container_path": "/var/cache/ntfy",
+      "description": "Persistente Anwendungsdaten; Volume-Initialisierung anhand der Quellkonfiguration geprüft."
+    },
+    {
+      "local_path": "data_config",
+      "container_path": "/etc/ntfy",
+      "description": "Persistente Anwendungsdaten; Volume-Initialisierung anhand der Quellkonfiguration geprüft."
+    }
+  ],
+  "resources": {
+    "minimum": {
+      "cpu": "0.5",
+      "memory": "512Mi",
+      "storage": "2Gi"
+    },
+    "recommended": {
+      "cpu": "1",
+      "memory": "1Gi",
+      "storage": "5Gi"
+    }
+  },
+  "health_check": {
+    "initial_delay_seconds": 60,
+    "period_seconds": 30,
+    "port": 80
+  },
+  "parameters": [
+    {
+      "key": "KIUNIT_PUBLIC_HOSTNAME",
+      "label": "Public Hostname",
+      "type": "string",
+      "required": true,
+      "description": "Vollständiger DNS-Name ohne https:// und ohne Pfad. Dieselbe Domain anschließend in Insula dieser Anwendung zuordnen."
+    }
+  ],
+  "tags": [
+    "kiunit",
+    "open-source",
+    "communication"
+  ],
+  "env_vars": {
+    "fixed": {
+      "NTFY_BASE_URL": "https://{{ENV:KIUNIT_PUBLIC_HOSTNAME}}",
+      "NTFY_UPSTREAM_BASE_URL": "https://ntfy.sh"
+    },
+    "generated": [],
+    "configurable": [
+      "KIUNIT_PUBLIC_HOSTNAME"
+    ]
+  }
+}

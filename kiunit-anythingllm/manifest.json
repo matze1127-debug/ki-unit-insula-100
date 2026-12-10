@@ -1,0 +1,116 @@
+{
+  "name": "AnythingLLM",
+  "code": "kiunit-anythingllm",
+  "type": "application",
+  "version": "2026.12.4",
+  "versionLockMode": "strict",
+  "description": "Lokaler Dokumentenchat mit Arbeitsbereichen, integrierter SQLite-/LanceDB-Speicherung und MCP-Client.",
+  "url": "https://github.com/mintplex-labs/anything-llm",
+  "documentation": "https://github.com/mintplex-labs/anything-llm",
+  "category": "productivity",
+  "tenancy": [
+    "single-tenant"
+  ],
+  "components": [
+    {
+      "name": "app",
+      "type": "deployment",
+      "image": "mintplexlabs/anythingllm:latest@sha256:98da7eaf1dcac3bc684556c340eeec69a056dc6d0133795d65c0189a5332e42a",
+      "ports": [
+        {
+          "port": 3001,
+          "protocol": "TCP",
+          "ingress": true
+        }
+      ],
+      "volumes": [
+        "data",
+        "collector"
+      ],
+      "command": [
+        "/bin/sh",
+        "-ec",
+        "set -eu\nmkdir -p /app/server/storage\nif [ ! -f /app/server/storage/kiunit.env ]; then cp /app/server/.env /app/server/storage/kiunit.env; fi\nif [ ! -L /app/server/.env ]; then rm -f /app/server/.env; ln -s /app/server/storage/kiunit.env /app/server/.env; fi\nexec /bin/bash /usr/local/bin/docker-entrypoint.sh\n"
+      ]
+    }
+  ],
+  "networking": {
+    "ingress_ports": [
+      {
+        "port": 443,
+        "protocol": "TCP",
+        "tls": true
+      }
+    ],
+    "host_ports": [],
+    "websocket": true,
+    "notes": "Nur den geschützten app-Service veröffentlichen. Interne Komponenten erhalten keine Ingress-Route. TLS stellt Insula bereit."
+  },
+  "volumes": [
+    {
+      "local_path": "data",
+      "container_path": "/app/server/storage"
+    },
+    {
+      "local_path": "collector",
+      "container_path": "/app/collector/hotdir"
+    }
+  ],
+  "resources": {
+    "minimum": {
+      "cpu": "0.5",
+      "memory": "512Mi",
+      "storage": "30Gi"
+    },
+    "recommended": {
+      "cpu": "2",
+      "memory": "4Gi",
+      "storage": "30Gi"
+    }
+  },
+  "health_check": {
+    "initial_delay_seconds": 60,
+    "period_seconds": 30,
+    "port": 3001
+  },
+  "parameters": [
+    {
+      "key": "OLLAMA_BASE_PATH",
+      "label": "Ollama-Basisadresse ohne /v1",
+      "type": "string",
+      "required": true
+    },
+    {
+      "key": "OLLAMA_MODEL_PREF",
+      "label": "Bereits installiertes Ollama-Modell",
+      "type": "string",
+      "required": true
+    }
+  ],
+  "tags": [
+    "kiunit",
+    "open-source",
+    "productivity",
+    "ai-wissen"
+  ],
+  "env_vars": {
+    "fixed": {
+      "SERVER_PORT": "3001",
+      "STORAGE_DIR": "/app/server/storage",
+      "DISABLE_TELEMETRY": "true",
+      "LLM_PROVIDER": "ollama",
+      "EMBEDDING_ENGINE": "native",
+      "VECTOR_DB": "lancedb"
+    },
+    "generated": [
+      "AUTH_TOKEN",
+      "JWT_SECRET",
+      "SIG_KEY",
+      "SIG_SALT"
+    ],
+    "configurable": [
+      "OLLAMA_BASE_PATH",
+      "OLLAMA_MODEL_PREF"
+    ]
+  }
+}

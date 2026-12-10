@@ -1,0 +1,121 @@
+{
+  "name": "n8n - Workflow-Automatisierung (Fair-Code; Lizenzpruefung erforderlich)",
+  "code": "kiunit-n8n",
+  "type": "application",
+  "version": "3.5.5",
+  "versionLockMode": "advisory",
+  "description": "Self-hosted Automatisierungs-Editor mit Workflows und Webhooks. Achtung: n8n Sustainable Use License ist keine OSI Open-Source-Lizenz. Kundenbetrieb als SaaS mit eigenem Workflow-Editor erfordert eine kommerzielle Lizenz.",
+  "url": "https://github.com/n8n-io/n8n",
+  "documentation": "https://docs.n8n.io/hosting/installation/docker/",
+  "category": "automation",
+  "tenancy": [
+    "single-tenant"
+  ],
+  "components": [
+    {
+      "name": "n8n",
+      "type": "deployment",
+      "image": "n8nio/n8n:3.5.5",
+      "ports": [
+        {
+          "port": 5678,
+          "protocol": "TCP",
+          "ingress": true
+        }
+      ],
+      "volumes": [
+        "n8n_data"
+      ],
+      "resourceShare": {
+        "weight": 1,
+        "minCpu": "250m",
+        "minMemory": "512Mi"
+      }
+    }
+  ],
+  "networking": {
+    "ingress_ports": [
+      {
+        "port": 443,
+        "protocol": "TCP",
+        "tls": true
+      }
+    ],
+    "host_ports": [],
+    "websocket": true,
+    "notes": "TLS und Domain im Insula-Panel. N8N_PUBLIC_DOMAIN muss exakt zur gewaehlten Domain passen. Einzel-Pod, SQLite."
+  },
+  "volumes": [
+    {
+      "local_path": "n8n_data",
+      "container_path": "/home/node/.n8n",
+      "description": "Persistente Workflows, Zugangsdaten und SQLite-Datenbank. Sicherungen notwendig."
+    }
+  ],
+  "resources": {
+    "minimum": {
+      "cpu": "0.5",
+      "memory": "768Mi",
+      "storage": "5Gi"
+    },
+    "recommended": {
+      "cpu": "2",
+      "memory": "2Gi",
+      "storage": "20Gi"
+    }
+  },
+  "health_check": {
+    "initial_delay_seconds": 60,
+    "period_seconds": 30,
+    "port": 5678
+  },
+  "parameters": [
+    {
+      "key": "N8N_PUBLIC_DOMAIN",
+      "label": "n8n-Domain (ohne https://)",
+      "type": "string",
+      "required": true
+    },
+    {
+      "key": "TZ",
+      "label": "Zeitzone",
+      "type": "string",
+      "required": false,
+      "default": "Europe/Berlin"
+    }
+  ],
+  "tags": [
+    "kiunit",
+    "workflow",
+    "automation",
+    "fair-code",
+    "license-review-required",
+    "one-click-prepared"
+  ],
+  "env_vars": {
+    "fixed": {
+      "N8N_HOST": "{{ENV:N8N_PUBLIC_DOMAIN}}",
+      "N8N_PROTOCOL": "https",
+      "N8N_PORT": "5678",
+      "N8N_EDITOR_BASE_URL": "https://{{ENV:N8N_PUBLIC_DOMAIN}}",
+      "WEBHOOK_URL": "https://{{ENV:N8N_PUBLIC_DOMAIN}}/",
+      "N8N_PROXY_HOPS": "1",
+      "N8N_ENFORCE_SETTINGS_FILE_PERMISSIONS": "true",
+      "N8N_SECURE_COOKIE": "true",
+      "N8N_DIAGNOSTICS_ENABLED": "false",
+      "N8N_PERSONALIZATION_ENABLED": "false",
+      "EXECUTIONS_DATA_PRUNE": "true",
+      "EXECUTIONS_DATA_MAX_AGE": "336",
+      "GENERIC_TIMEZONE": "Europe/Berlin",
+      "TZ": "Europe/Berlin",
+      "DB_TYPE": "sqlite"
+    },
+    "generated": [
+      "N8N_ENCRYPTION_KEY"
+    ],
+    "configurable": [
+      "N8N_PUBLIC_DOMAIN",
+      "TZ"
+    ]
+  }
+}

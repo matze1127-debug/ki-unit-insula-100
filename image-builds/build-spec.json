@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "as_of": "2026-12-10",
+  "images": [
+    {
+      "slug": "kiunit-bonsai-bim",
+      "image_name": "kiunit-bonsai-bim",
+      "strategy": "local-dockerfile",
+      "context": "image-builds/bonsai-bim",
+      "source": "https://extensions.blender.org/add-ons/bonsai/",
+      "source_ref": "Bonsai 0.9.0-post1; Blender 5.3 browser base",
+      "smoke": "HTTP 3000 + extension list contains bonsai"
+    },
+    {
+      "slug": "kiunit-openheatloss",
+      "image_name": "kiunit-openheatloss",
+      "strategy": "upstream-root-dockerfile",
+      "repo": "https://github.com/OpenHeatLoss/OpenHeatLoss.git",
+      "ref": "main",
+      "source": "https://github.com/OpenHeatLoss/OpenHeatLoss",
+      "smoke": "container startup with disposable PostgreSQL; HTTP 3000"
+    },
+    {
+      "slug": "kiunit-erp-handwerk",
+      "image_name": "kiunit-erp-handwerk",
+      "strategy": "upstream-root-dockerfile",
+      "repo": "https://github.com/Winfo2024Kuhn/ERP-System-fuer-Handwerksbetriebe.git",
+      "ref": "main",
+      "source": "https://github.com/Winfo2024Kuhn/ERP-System-fuer-Handwerksbetriebe",
+      "smoke": "image build; runtime DB variables must be checked on Insula"
+    },
+    {
+      "slug": "kiunit-opengewerk",
+      "image_name": "kiunit-opengewerk",
+      "strategy": "upstream-root-dockerfile",
+      "repo": "https://github.com/opengewerk/opengewerk.git",
+      "ref": "main",
+      "recurse_submodules": true,
+      "source": "https://github.com/opengewerk/opengewerk",
+      "smoke": "HTTP 23700 and /health after database migration"
+    },
+    {
+      "slug": "kiunit-carstio",
+      "image_name": "kiunit-carstio-web",
+      "strategy": "overlay-dockerfile",
+      "repo": "https://github.com/carstio/carstio.git",
+      "ref": "main",
+      "overlay": "image-builds/carstio",
+      "source": "https://github.com/carstio/carstio",
+      "smoke": "MariaDB migration + HTTP 8080; no fixtures"
+    },
+    {
+      "slug": "kiunit-openfront-dealership",
+      "image_name": "kiunit-openfront-dealership",
+      "strategy": "overlay-dockerfile",
+      "repo": "https://github.com/openshiporg/openfront-dealership.git",
+      "ref": "main",
+      "overlay": "image-builds/openfront-dealership",
+      "source": "https://github.com/openshiporg/openfront-dealership",
+      "smoke": "PostgreSQL migration + HTTP 3000; production requires five S3 values"
+    },
+    {
+      "slug": "kiunit-ark-core",
+      "image_name": "kiunit-ark-core",
+      "strategy": "upstream-root-dockerfile",
+      "repo": "https://github.com/EdwardSoaresJr/ark-core.git",
+      "ref": "main",
+      "source": "https://github.com/EdwardSoaresJr/ark-core",
+      "smoke": "MySQL + Redis + HTTP 8088 /setup"
+    }
+  ]
+}

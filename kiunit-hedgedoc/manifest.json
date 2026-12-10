@@ -1,0 +1,157 @@
+{
+  "name": "HedgeDoc Team-Notizen",
+  "code": "kiunit-hedgedoc",
+  "type": "application",
+  "version": "1.12.3",
+  "description": "Gemeinsame Markdown-Notizen, Protokolle, Dokumentation und Präsentationen mit lokalem Datenbestand und automatisch angelegtem Erstkonto.",
+  "url": "https://hedgedoc.org/",
+  "documentation": "https://hedgedoc.org/",
+  "category": "productivity",
+  "tenancy": [
+    "single-tenant"
+  ],
+  "components": [
+    {
+      "name": "web",
+      "type": "deployment",
+      "image": "quay.io/hedgedoc/hedgedoc:1.12.3@sha256:9e5b57ef05b476d2e849042d7915872410a667380c1c29231ff17456e78897a2",
+      "ports": [
+        {
+          "port": 3000,
+          "protocol": "TCP",
+          "ingress": true
+        }
+      ],
+      "volumes": [
+        "uploads"
+      ],
+      "resourceShare": {
+        "weight": 70,
+        "minCpu": "150m",
+        "minMemory": "256Mi"
+      },
+      "command": [
+        "/bin/sh",
+        "-ec",
+        "set -eu\ncd /hedgedoc\n/usr/local/bin/docker-entrypoint.sh node app.js &\napp_pid=$!\ntrap 'kill -TERM \"$app_pid\" 2>/dev/null || true' EXIT INT TERM\nnode <<'KIUNIT_BOOTSTRAP'\nconst models = require('/hedgedoc/lib/models/');\nconst email = process.env.KIUNIT_OWNER_EMAIL;\nconst password = process.env.KIUNIT_OWNER_PASSWORD;\nconst delay = ms => new Promise(resolve => setTimeout(resolve, ms));\n(async () => {\n  if (!email || !password) throw new Error('Missing first-account configuration');\n  const deadline = Date.now() + 1200000;\n  let existing;\n  while (true) {\n    try {\n      existing = await models.User.findOne({where: {email, profileProvider: 'email'}});\n      break;\n    } catch (error) {\n      if (Date.now() >= deadline) throw new Error('Database or migrations did not become ready');\n      await delay(3000);\n    }\n  }\n  if (existing) {\n    console.log('Existing HedgeDoc account preserved');\n  } else {\n    await models.User.create({email, password, profileProvider: 'email'});\n    console.log('First HedgeDoc account created with the generated credential');\n  }\n  await models.sequelize.close();\n})().catch(error => { console.error('First-account bootstrap failed: ' + error.name); process.exit(1); });\nKIUNIT_BOOTSTRAP\nwait \"$app_pid\"\n"
+      ]
+    },
+    {
+      "name": "postgresql",
+      "type": "deployment",
+      "image": "postgres:17-alpine@sha256:f9cf3e1f0066f0eb0c48707d864f0ac5941e9ff454a072077d97a4d278d07d73",
+      "ports": [
+        {
+          "port": 5432,
+          "protocol": "TCP"
+        }
+      ],
+      "volumes": [
+        "database"
+      ],
+      "resourceShare": {
+        "weight": 30,
+        "minCpu": "100m",
+        "minMemory": "256Mi"
+      },
+      "database": "postgresql"
+    }
+  ],
+  "networking": {
+    "ingress_ports": [
+      {
+        "port": 3000,
+        "protocol": "TCP",
+        "tls": true,
+        "description": "HedgeDoc Team-Notizen Weboberfläche"
+      }
+    ],
+    "websocket": true
+  },
+  "volumes": [
+    {
+      "local_path": "uploads",
+      "container_path": "/hedgedoc/public/uploads",
+      "description": "Hochgeladene Bilder und Dateien"
+    },
+    {
+      "local_path": "database",
+      "container_path": "/var/lib/postgresql/data",
+      "description": "PostgreSQL-Notizen, Konten und Berechtigungen"
+    }
+  ],
+  "resources": {
+    "minimum": {
+      "cpu": "1",
+      "memory": "1Gi",
+      "storage": "5Gi"
+    },
+    "recommended": {
+      "cpu": "2",
+      "memory": "2Gi",
+      "storage": "15Gi"
+    }
+  },
+  "health_check": {
+    "path": "/",
+    "port": 3000,
+    "initial_delay_seconds": 60,
+    "period_seconds": 15
+  },
+  "parameters": [
+    {
+      "key": "CMD_DOMAIN",
+      "label": "HTTPS-Domain",
+      "type": "string",
+      "required": true,
+      "description": "DNS-Name der Insula-Domain ohne Protokoll, Port oder Pfad"
+    },
+    {
+      "key": "KIUNIT_OWNER_EMAIL",
+      "label": "Erstkonto: E-Mail",
+      "type": "string",
+      "required": true,
+      "description": ""
+    }
+  ],
+  "tags": [
+    "ki-unit",
+    "open-source",
+    "markdown",
+    "wiki",
+    "notes",
+    "collaboration"
+  ],
+  "env_vars": {
+    "generated": [
+      "POSTGRES_PASSWORD",
+      "CMD_SESSION_SECRET",
+      "KIUNIT_OWNER_PASSWORD"
+    ],
+    "fixed": {
+      "POSTGRES_DB": "hedgedoc",
+      "POSTGRES_USER": "hedgedoc",
+      "PGDATA": "/var/lib/postgresql/data/pgdata",
+      "NODE_ENV": "production",
+      "CMD_DB_URL": "postgres://hedgedoc:{{ENV_URLSAFE:POSTGRES_PASSWORD}}@{{SERVICE:postgresql}}:5432/hedgedoc",
+      "CMD_PORT": "3000",
+      "CMD_PROTOCOL_USESSL": "true",
+      "CMD_URL_ADDPORT": "false",
+      "CMD_IMAGE_UPLOAD_TYPE": "filesystem",
+      "CMD_EMAIL": "true",
+      "CMD_ALLOW_EMAIL_REGISTER": "false",
+      "CMD_ALLOW_ANONYMOUS": "false",
+      "CMD_ALLOW_ANONYMOUS_EDITS": "false",
+      "CMD_DEFAULT_PERMISSION": "private",
+      "CMD_ALLOW_FREEURL": "false",
+      "CMD_USECDN": "false"
+    },
+    "configurable": [
+      "CMD_DOMAIN",
+      "KIUNIT_OWNER_EMAIL",
+      "POSTGRES_PASSWORD",
+      "CMD_SESSION_SECRET",
+      "KIUNIT_OWNER_PASSWORD"
+    ]
+  }
+}

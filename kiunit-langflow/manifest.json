@@ -1,0 +1,133 @@
+{
+  "name": "Langflow",
+  "code": "kiunit-langflow",
+  "type": "application",
+  "version": "2026.12.4",
+  "versionLockMode": "strict",
+  "description": "Visuelle Agenten- und KI-Workflows mit lokalem Modellanschluss, API und flowbezogenem MCP.",
+  "url": "https://github.com/langflow-ai/langflow",
+  "documentation": "https://github.com/langflow-ai/langflow",
+  "category": "productivity",
+  "tenancy": [
+    "single-tenant"
+  ],
+  "components": [
+    {
+      "name": "app",
+      "type": "deployment",
+      "image": "langflowai/langflow:latest@sha256:9d27b8a0020b9220185abf1d521213616d0aef8fae6cc79dafbcd0fa93fead9e",
+      "ports": [
+        {
+          "port": 7860,
+          "protocol": "TCP",
+          "ingress": true
+        }
+      ],
+      "volumes": [
+        "data"
+      ],
+      "resourceShare": {
+        "weight": 4,
+        "minCpu": "0.05",
+        "minMemory": "64Mi"
+      }
+    },
+    {
+      "name": "database",
+      "type": "deployment",
+      "image": "postgres:16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d",
+      "ports": [
+        {
+          "port": 5432,
+          "protocol": "TCP",
+          "ingress": false
+        }
+      ],
+      "volumes": [
+        "database"
+      ],
+      "database": "postgresql",
+      "resourceShare": {
+        "weight": 4,
+        "minCpu": "0.05",
+        "minMemory": "64Mi"
+      }
+    }
+  ],
+  "networking": {
+    "ingress_ports": [
+      {
+        "port": 443,
+        "protocol": "TCP",
+        "tls": true
+      }
+    ],
+    "host_ports": [],
+    "websocket": true,
+    "notes": "Nur den geschützten app-Service veröffentlichen. Interne Komponenten erhalten keine Ingress-Route. TLS stellt Insula bereit."
+  },
+  "volumes": [
+    {
+      "local_path": "data",
+      "container_path": "/app/langflow"
+    },
+    {
+      "local_path": "database",
+      "container_path": "/var/lib/postgresql/data"
+    }
+  ],
+  "resources": {
+    "minimum": {
+      "cpu": "0.5",
+      "memory": "512Mi",
+      "storage": "20Gi"
+    },
+    "recommended": {
+      "cpu": "2",
+      "memory": "4Gi",
+      "storage": "20Gi"
+    }
+  },
+  "health_check": {
+    "initial_delay_seconds": 60,
+    "period_seconds": 30,
+    "port": 7860
+  },
+  "parameters": [
+    {
+      "key": "LANGFLOW_SUPERUSER",
+      "label": "Administrator",
+      "type": "string",
+      "required": false,
+      "default": "operator"
+    }
+  ],
+  "tags": [
+    "kiunit",
+    "open-source",
+    "productivity",
+    "ai-wissen"
+  ],
+  "env_vars": {
+    "fixed": {
+      "POSTGRES_USER": "langflow",
+      "POSTGRES_DB": "langflow",
+      "PGDATA": "/var/lib/postgresql/data/pgdata",
+      "LANGFLOW_DATABASE_URL": "postgresql://langflow:{{ENV_URLSAFE:POSTGRES_PASSWORD}}@{{SERVICE:database}}:5432/langflow",
+      "LANGFLOW_CONFIG_DIR": "/app/langflow",
+      "LANGFLOW_AUTO_LOGIN": "false",
+      "LANGFLOW_HOST": "0.0.0.0",
+      "LANGFLOW_PORT": "7860",
+      "DO_NOT_TRACK": "true",
+      "LANGFLOW_SUPERUSER": "operator"
+    },
+    "generated": [
+      "POSTGRES_PASSWORD",
+      "LANGFLOW_SUPERUSER_PASSWORD",
+      "LANGFLOW_SECRET_KEY"
+    ],
+    "configurable": [
+      "LANGFLOW_SUPERUSER"
+    ]
+  }
+}

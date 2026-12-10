@@ -1,0 +1,118 @@
+{
+  "name": "Apprise API",
+  "code": "kiunit-apprise-api",
+  "type": "application",
+  "version": "v2.2.0-ls273",
+  "versionLockMode": "strict",
+  "description": "Einheitlicher Benachrichtigungsdienst für eigene Anwendungen und konfigurierte Zustellziele.",
+  "url": "https://github.com/caronc/apprise-api",
+  "documentation": "https://docs.linuxserver.io/images/docker-apprise-api/",
+  "category": "communication",
+  "tenancy": [
+    "single-tenant"
+  ],
+  "components": [
+    {
+      "name": "app",
+      "type": "deployment",
+      "image": "lscr.io/linuxserver/apprise-api:latest@sha256:c8441cc02c95b74819ddcda53c62b3a7f1d6a3a4a6d215761d9bcd53355d07c3",
+      "ports": [
+        {
+          "port": 8000,
+          "protocol": "TCP",
+          "ingress": false
+        }
+      ],
+      "volumes": [
+        "config",
+        "attachments"
+      ],
+      "resourceShare": {
+        "weight": 4,
+        "minCpu": "0.05",
+        "minMemory": "64Mi"
+      }
+    },
+    {
+      "name": "access",
+      "type": "deployment",
+      "image": "caddy:2-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0",
+      "ports": [
+        {
+          "port": 8080,
+          "protocol": "TCP",
+          "ingress": true
+        }
+      ],
+      "volumes": [],
+      "command": [
+        "/bin/sh",
+        "-c",
+        "set -eu\ntest -n \"$KI_WEB_PASSWORD\"\nHASH=\"$(caddy hash-password --plaintext \"$KI_WEB_PASSWORD\")\"\ncat > /tmp/Caddyfile <<EOF\n:8080 {\n  basic_auth {\n    admin $HASH\n  }\n  reverse_proxy $KI_PROXY_UPSTREAM\n}\nEOF\nexec caddy run --config /tmp/Caddyfile --adapter caddyfile\n"
+      ],
+      "resourceShare": {
+        "weight": 1,
+        "minCpu": "0.05",
+        "minMemory": "64Mi"
+      }
+    }
+  ],
+  "networking": {
+    "ingress_ports": [
+      {
+        "port": 443,
+        "protocol": "TCP",
+        "tls": true
+      }
+    ],
+    "host_ports": [],
+    "websocket": true,
+    "notes": "TLS und Website-Zuordnung erfolgen durch Insula. Eine Installation je Kunde."
+  },
+  "volumes": [
+    {
+      "local_path": "config",
+      "container_path": "/config"
+    },
+    {
+      "local_path": "attachments",
+      "container_path": "/attachments"
+    }
+  ],
+  "resources": {
+    "minimum": {
+      "cpu": "0.5",
+      "memory": "512Mi",
+      "storage": "10Gi"
+    },
+    "recommended": {
+      "cpu": "1",
+      "memory": "2Gi",
+      "storage": "10Gi"
+    }
+  },
+  "health_check": {
+    "initial_delay_seconds": 30,
+    "period_seconds": 30,
+    "port": 8080
+  },
+  "parameters": [],
+  "tags": [
+    "kiunit",
+    "open-source",
+    "communication"
+  ],
+  "env_vars": {
+    "fixed": {
+      "PUID": "1000",
+      "PGID": "1000",
+      "TZ": "Europe/Berlin",
+      "APPRISE_ATTACH_SIZE": "0",
+      "KI_PROXY_UPSTREAM": "{{SERVICE:app}}:8000"
+    },
+    "generated": [
+      "KI_WEB_PASSWORD"
+    ],
+    "configurable": []
+  }
+}

@@ -1,0 +1,227 @@
+{
+  "name": "Snipe-IT Asset-Verwaltung",
+  "code": "kiunit-snipe-it",
+  "type": "application",
+  "version": "8.8.6",
+  "description": "IT-Geräte, Lizenzen, Zubehör, Ausgaben, Rücknahmen und Inventar mit automatisch eingerichtetem Administrator verwalten.",
+  "url": "https://snipeitapp.com/",
+  "documentation": "https://snipeitapp.com/",
+  "category": "productivity",
+  "tenancy": [
+    "single-tenant"
+  ],
+  "components": [
+    {
+      "name": "web",
+      "type": "deployment",
+      "image": "snipe/snipe-it:v8.8.6@sha256:9a97631866cf9afb08c041a50d9ec3b6e3fd9f369959a9f6bba3cf08931de889",
+      "ports": [
+        {
+          "port": 80,
+          "protocol": "TCP",
+          "ingress": true
+        }
+      ],
+      "volumes": [
+        "storage"
+      ],
+      "resourceShare": {
+        "weight": 70,
+        "minCpu": "200m",
+        "minMemory": "512Mi"
+      },
+      "command": [
+        "/bin/bash",
+        "-ec",
+        "set -eu\ncd /var/www/html\nexport APP_KEY=\"$(php -r 'echo \"base64:\".base64_encode(hash(\"sha256\",getenv(\"KIUNIT_APP_KEY_SEED\"),true));')\"\nphp <<'KIUNIT_WAIT'\n<?php\n$deadline=time()+900;\nwhile (true) {\n    try {\n        $name=getenv('DB_DATABASE') ?: getenv('DB_NAME');\n        $pdo=new PDO('mysql:host='.getenv('DB_HOST').';port=3306;dbname='.$name.';charset=utf8mb4',getenv('DB_USERNAME'),getenv('DB_PASSWORD'),[PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION,PDO::ATTR_TIMEOUT=>5]);\n        $pdo->query('SELECT 1');\n        break;\n    } catch (Throwable $e) {\n        if (time()>=$deadline) {fwrite(STDERR,\"Database did not become ready; inspect database credentials and readiness.\\n\");exit(1);}\n        sleep(5);\n    }\n}\nKIUNIT_WAIT\nphp artisan config:clear\nphp artisan migrate --force\ncat > /tmp/kiunit-first-run.php <<'KIUNIT_BOOTSTRAP'\n<?php\nrequire '/var/www/html/vendor/autoload.php';\n$app=require '/var/www/html/bootstrap/app.php';\n$app->make(Illuminate\\Contracts\\Console\\Kernel::class)->bootstrap();\n$users=App\\Models\\User::count();\n$settings=App\\Models\\Setting::count();\nif ($users>0 && $settings>0) {echo \"Existing Snipe-IT installation preserved.\\n\";exit(0);}\nif ($users>0 || $settings>0) {fwrite(STDERR,\"Partial Snipe-IT setup found; refusing to replace existing data.\\n\");exit(1);}\nif (!filter_var(getenv('KIUNIT_ADMIN_EMAIL'),FILTER_VALIDATE_EMAIL) || !getenv('KIUNIT_ADMIN_PASSWORD')) {fwrite(STDERR,\"First administrator email or generated credential is missing.\\n\");exit(1);}\nIlluminate\\Support\\Facades\\DB::transaction(function () {\n    $user=new App\\Models\\User;\n    $user->first_name=getenv('KIUNIT_ADMIN_FIRST_NAME');\n    $user->last_name=getenv('KIUNIT_ADMIN_LAST_NAME');\n    $user->username=getenv('KIUNIT_ADMIN_USERNAME');\n    $user->email=getenv('KIUNIT_ADMIN_EMAIL');\n    $user->password=bcrypt(getenv('KIUNIT_ADMIN_PASSWORD'));\n    $user->activated=1;\n    $user->permissions=json_encode(['superuser'=>1]);\n    $setting=new App\\Models\\Setting;\n    $setting->site_name=getenv('KIUNIT_SITE_NAME');\n    $setting->alert_email=getenv('KIUNIT_ADMIN_EMAIL');\n    $setting->alerts_enabled=1;\n    $setting->brand=1;\n    $setting->pwd_secure_min=12;\n    $setting->locale=getenv('APP_LOCALE');\n    $setting->default_currency='EUR';\n    $setting->full_multiple_companies_support=0;\n    $setting->link_light_color='#296282';\n    $setting->link_dark_color='#296282';\n    $setting->nav_link_color='#FFFFFF';\n    $setting->next_auto_tag_base=1;\n    $setting->auto_increment_assets=0;\n    $setting->zerofill_count=0;\n    if (!$user->isValid() || !$setting->isValid()) {throw new RuntimeException('Invalid first-user or site settings; correct the configured names, email and username.');}\n    if (!$user->save()) {throw new RuntimeException('Could not save first administrator.');}\n    $setting->created_by=$user->id;\n    if (!$setting->save()) {throw new RuntimeException('Could not save initial settings.');}\n});\necho \"Snipe-IT first administrator and settings created.\\n\";\nKIUNIT_BOOTSTRAP\nphp /tmp/kiunit-first-run.php\nrm /tmp/kiunit-first-run.php\nexec /startup.sh\n"
+      ]
+    },
+    {
+      "name": "mariadb",
+      "type": "deployment",
+      "image": "mariadb:11.4@sha256:221c31c85c2243416cd7067326bc803694243bcf1d1edd3e655bee3e3124a476",
+      "ports": [
+        {
+          "port": 3306,
+          "protocol": "TCP"
+        }
+      ],
+      "volumes": [
+        "database"
+      ],
+      "resourceShare": {
+        "weight": 30,
+        "minCpu": "100m",
+        "minMemory": "256Mi"
+      },
+      "database": "mariadb"
+    }
+  ],
+  "networking": {
+    "ingress_ports": [
+      {
+        "port": 80,
+        "protocol": "TCP",
+        "tls": true,
+        "description": "Snipe-IT Asset-Verwaltung Weboberfläche"
+      }
+    ]
+  },
+  "volumes": [
+    {
+      "local_path": "storage",
+      "container_path": "/var/lib/snipeit",
+      "description": "Uploads, private Dokumente, Schlüssel und anwendungsinterne Backups"
+    },
+    {
+      "local_path": "database",
+      "container_path": "/var/lib/mysql",
+      "description": "MariaDB-Inventardaten"
+    }
+  ],
+  "resources": {
+    "minimum": {
+      "cpu": "1",
+      "memory": "2Gi",
+      "storage": "10Gi"
+    },
+    "recommended": {
+      "cpu": "2",
+      "memory": "4Gi",
+      "storage": "30Gi"
+    }
+  },
+  "health_check": {
+    "path": "/login",
+    "port": 80,
+    "initial_delay_seconds": 180,
+    "period_seconds": 20
+  },
+  "parameters": [
+    {
+      "key": "APP_URL",
+      "label": "Öffentliche HTTPS-URL",
+      "type": "string",
+      "required": true,
+      "description": ""
+    },
+    {
+      "key": "KIUNIT_ADMIN_EMAIL",
+      "label": "Erster Administrator: E-Mail",
+      "type": "string",
+      "required": true,
+      "description": ""
+    },
+    {
+      "key": "KIUNIT_ADMIN_USERNAME",
+      "label": "Administratorname",
+      "type": "string",
+      "required": true,
+      "description": "",
+      "default": "admin"
+    },
+    {
+      "key": "KIUNIT_ADMIN_FIRST_NAME",
+      "label": "Vorname",
+      "type": "string",
+      "required": false,
+      "description": "",
+      "default": "System"
+    },
+    {
+      "key": "KIUNIT_ADMIN_LAST_NAME",
+      "label": "Nachname",
+      "type": "string",
+      "required": false,
+      "description": "",
+      "default": "Administrator"
+    },
+    {
+      "key": "KIUNIT_SITE_NAME",
+      "label": "Name der Inventarverwaltung",
+      "type": "string",
+      "required": false,
+      "description": "",
+      "default": "Firmeninventar"
+    },
+    {
+      "key": "APP_TIMEZONE",
+      "label": "Zeitzone",
+      "type": "string",
+      "required": false,
+      "description": "",
+      "default": "Europe/Berlin"
+    },
+    {
+      "key": "APP_LOCALE",
+      "label": "Sprache",
+      "type": "string",
+      "required": false,
+      "description": "",
+      "default": "de-DE"
+    }
+  ],
+  "tags": [
+    "ki-unit",
+    "open-source",
+    "assets",
+    "inventory",
+    "it-management"
+  ],
+  "env_vars": {
+    "generated": [
+      "MYSQL_ROOT_PASSWORD",
+      "MYSQL_PASSWORD",
+      "KIUNIT_APP_KEY_SEED",
+      "KIUNIT_ADMIN_PASSWORD"
+    ],
+    "fixed": {
+      "MYSQL_DATABASE": "snipeit",
+      "MYSQL_USER": "snipeit",
+      "DB_CONNECTION": "mysql",
+      "DB_HOST": "{{SERVICE:mariadb}}",
+      "DB_PORT": "3306",
+      "DB_DATABASE": "snipeit",
+      "DB_USERNAME": "snipeit",
+      "DB_PASSWORD": "{{ENV:MYSQL_PASSWORD}}",
+      "DB_CHARSET": "utf8mb4",
+      "DB_COLLATION": "utf8mb4_unicode_ci",
+      "APP_ENV": "production",
+      "APP_DEBUG": "false",
+      "APP_FORCE_TLS": "true",
+      "SECURE_COOKIES": "true",
+      "APP_TIMEZONE": "Europe/Berlin",
+      "APP_LOCALE": "de-DE",
+      "PRIVATE_FILESYSTEM_DISK": "local",
+      "PUBLIC_FILESYSTEM_DISK": "local_public",
+      "MAIL_MAILER": "log",
+      "MAIL_FROM_ADDR": "{{ENV:KIUNIT_ADMIN_EMAIL}}",
+      "MAIL_FROM_NAME": "Snipe-IT",
+      "LOG_CHANNEL": "stderr",
+      "CACHE_DRIVER": "file",
+      "SESSION_DRIVER": "file",
+      "QUEUE_DRIVER": "sync",
+      "IMAGE_LIB": "gd",
+      "ALLOW_BACKUP_DELETE": "false",
+      "ALLOW_DATA_PURGE": "false",
+      "KIUNIT_ADMIN_USERNAME": "admin",
+      "KIUNIT_ADMIN_FIRST_NAME": "System",
+      "KIUNIT_ADMIN_LAST_NAME": "Administrator",
+      "KIUNIT_SITE_NAME": "Firmeninventar"
+    },
+    "configurable": [
+      "APP_URL",
+      "KIUNIT_ADMIN_EMAIL",
+      "KIUNIT_ADMIN_USERNAME",
+      "KIUNIT_ADMIN_FIRST_NAME",
+      "KIUNIT_ADMIN_LAST_NAME",
+      "KIUNIT_SITE_NAME",
+      "APP_TIMEZONE",
+      "APP_LOCALE",
+      "MYSQL_ROOT_PASSWORD",
+      "MYSQL_PASSWORD",
+      "KIUNIT_APP_KEY_SEED",
+      "KIUNIT_ADMIN_PASSWORD"
+    ]
+  }
+}

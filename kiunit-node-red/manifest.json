@@ -1,0 +1,114 @@
+{
+  "name": "Node-RED Automatisierung",
+  "code": "kiunit-node-red",
+  "type": "application",
+  "version": "5.0.10",
+  "versionLockMode": "advisory",
+  "description": "Open-Source-Workfloweditor für HTTP, MQTT, Geräte- und Unternehmensschnittstellen mit abgesichertem Editor und HTTP-Endpunkten.",
+  "url": "https://nodered.org",
+  "documentation": "https://nodered.org/docs/",
+  "category": "automation",
+  "tenancy": [
+    "single-tenant"
+  ],
+  "components": [
+    {
+      "name": "node-red",
+      "type": "deployment",
+      "image": "nodered/node-red:5.0.10@sha256:3622786c15b6f57f61bf1d0ece59d06a18b742c5c8955f588d189b6bee8dc97d",
+      "ports": [
+        {
+          "port": 1880,
+          "protocol": "TCP",
+          "ingress": true
+        }
+      ],
+      "volumes": [
+        "data"
+      ],
+      "command": [
+        "/bin/sh",
+        "-ec",
+        "set -eu\numask 077\ncat > /data/kiunit-settings.js <<'JS'\nconst bcrypt = require(require.resolve('bcryptjs', {paths: ['/usr/src/node-red']}));\nconst username = process.env.NODE_RED_ADMIN_USER;\nconst password = process.env.NODE_RED_ADMIN_PASSWORD;\nconst credentialSecret = process.env.NODE_RED_CREDENTIAL_SECRET;\nif (!username || !password || !credentialSecret) throw new Error('Node-RED authentication secrets are required');\nconst passwordHash = bcrypt.hashSync(password, 12);\nmodule.exports = {\n  uiPort: 1880,\n  uiHost: '0.0.0.0',\n  credentialSecret,\n  adminAuth: { type: 'credentials', users: [{ username, password: passwordHash, permissions: '*' }] },\n  httpNodeAuth: { user: username, pass: passwordHash },\n  httpStaticAuth: { user: username, pass: passwordHash },\n  logging: { console: { level: 'info', metrics: false, audit: false } }\n};\nJS\nexec /usr/src/node-red/entrypoint.sh --settings /data/kiunit-settings.js\n"
+      ]
+    }
+  ],
+  "networking": {
+    "ingress_ports": [
+      {
+        "port": 443,
+        "protocol": "TCP",
+        "tls": true,
+        "description": "Weboberfläche über HTTPS"
+      }
+    ],
+    "host_ports": [],
+    "websocket": true
+  },
+  "volumes": [
+    {
+      "local_path": "data",
+      "container_path": "/data",
+      "description": "Flows, Credentials, Node-Pakete und verwaltete Sicherheitseinstellungen"
+    }
+  ],
+  "resources": {
+    "minimum": {
+      "cpu": "0.25",
+      "memory": "256Mi",
+      "storage": "5Gi"
+    },
+    "recommended": {
+      "cpu": "1",
+      "memory": "1Gi",
+      "storage": "10Gi"
+    }
+  },
+  "health_check": {
+    "port": 1880,
+    "initial_delay_seconds": 60,
+    "period_seconds": 30,
+    "command": [
+      "node",
+      "-e",
+      "const n=require('net');const s=n.connect(1880,'127.0.0.1',()=>{s.end();process.exit(0)});s.on('error',()=>process.exit(1));setTimeout(()=>process.exit(1),5000);"
+    ]
+  },
+  "parameters": [
+    {
+      "key": "NODE_RED_ADMIN_USER",
+      "label": "Administratorname",
+      "type": "string",
+      "required": false,
+      "default": "operator"
+    },
+    {
+      "key": "TZ",
+      "label": "Zeitzone",
+      "type": "string",
+      "required": false,
+      "default": "Europe/Berlin"
+    }
+  ],
+  "tags": [
+    "ki-unit",
+    "automation",
+    "node-red",
+    "mqtt",
+    "workflow"
+  ],
+  "env_vars": {
+    "fixed": {
+      "NODE_RED_ADMIN_USER": "operator",
+      "TZ": "Europe/Berlin"
+    },
+    "generated": [
+      "NODE_RED_ADMIN_PASSWORD",
+      "NODE_RED_CREDENTIAL_SECRET"
+    ],
+    "configurable": [
+      "NODE_RED_ADMIN_USER",
+      "TZ"
+    ]
+  }
+}

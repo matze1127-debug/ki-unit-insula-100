@@ -1,0 +1,131 @@
+{
+  "name": "BookStack",
+  "code": "kiunit-bookstack",
+  "type": "application",
+  "version": "2026.12.4",
+  "versionLockMode": "strict",
+  "description": "Strukturiertes Firmenhandbuch und Wissensdatenbank mit Büchern, Kapiteln und Seiten.",
+  "url": "https://www.bookstackapp.com/",
+  "documentation": "https://docs.linuxserver.io/images/docker-bookstack/",
+  "category": "productivity",
+  "tenancy": [
+    "single-tenant"
+  ],
+  "components": [
+    {
+      "name": "app",
+      "type": "deployment",
+      "image": "lscr.io/linuxserver/bookstack:latest@sha256:b78cfdc9035b4edc0195901fdf655591ddfce7245ebd5e282af5fdbef2fe1220",
+      "ports": [
+        {
+          "port": 80,
+          "protocol": "TCP",
+          "ingress": true
+        }
+      ],
+      "volumes": [
+        "config"
+      ],
+      "resourceShare": {
+        "weight": 4,
+        "minCpu": "0.05",
+        "minMemory": "64Mi"
+      }
+    },
+    {
+      "name": "database",
+      "type": "deployment",
+      "image": "mariadb:11.4@sha256:221c31c85c2243416cd7067326bc803694243bcf1d1edd3e655bee3e3124a476",
+      "ports": [
+        {
+          "port": 3306,
+          "protocol": "TCP",
+          "ingress": false
+        }
+      ],
+      "volumes": [
+        "database"
+      ],
+      "database": "mariadb",
+      "resourceShare": {
+        "weight": 1,
+        "minCpu": "0.05",
+        "minMemory": "64Mi"
+      }
+    }
+  ],
+  "networking": {
+    "ingress_ports": [
+      {
+        "port": 443,
+        "protocol": "TCP",
+        "tls": true
+      }
+    ],
+    "host_ports": [],
+    "websocket": true,
+    "notes": "TLS und Website-Zuordnung erfolgen durch Insula. Eine Installation je Kunde."
+  },
+  "volumes": [
+    {
+      "local_path": "config",
+      "container_path": "/config"
+    },
+    {
+      "local_path": "database",
+      "container_path": "/var/lib/mysql"
+    }
+  ],
+  "resources": {
+    "minimum": {
+      "cpu": "0.5",
+      "memory": "512Mi",
+      "storage": "10Gi"
+    },
+    "recommended": {
+      "cpu": "1",
+      "memory": "2Gi",
+      "storage": "10Gi"
+    }
+  },
+  "health_check": {
+    "initial_delay_seconds": 60,
+    "period_seconds": 30,
+    "port": 80
+  },
+  "parameters": [
+    {
+      "key": "APP_URL",
+      "label": "Öffentliche HTTPS-Adresse",
+      "type": "string",
+      "required": true,
+      "description": "Vollständige HTTPS-URL der Website, die dieser Installation in Insula zugeordnet wird."
+    }
+  ],
+  "tags": [
+    "kiunit",
+    "open-source",
+    "productivity"
+  ],
+  "env_vars": {
+    "fixed": {
+      "MARIADB_DATABASE": "bookstack",
+      "MARIADB_USER": "bookstack",
+      "DB_HOST": "{{SERVICE:database}}",
+      "DB_DATABASE": "bookstack",
+      "DB_USERNAME": "bookstack",
+      "DB_PASSWORD": "{{ENV:MARIADB_PASSWORD}}",
+      "PUID": "1000",
+      "PGID": "1000",
+      "TZ": "Europe/Berlin"
+    },
+    "generated": [
+      "MARIADB_PASSWORD",
+      "MARIADB_ROOT_PASSWORD",
+      "APP_KEY"
+    ],
+    "configurable": [
+      "APP_URL"
+    ]
+  }
+}

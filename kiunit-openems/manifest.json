@@ -1,0 +1,125 @@
+{
+  "name": "OpenEMS Energiemanagement",
+  "code": "kiunit-openems",
+  "type": "application",
+  "version": "2026.12.10",
+  "description": "OpenEMS Edge und Web-UI fuer PV, Speicher, Waermepumpen und Energie. Hardware-Anbindung muss am Standort eingerichtet werden.",
+  "url": "https://openems.github.io/openems.io/openems/latest/edge/deploy/docker.html",
+  "documentation": "https://openems.github.io/openems.io/openems/latest/edge/deploy/docker.html",
+  "category": "monitoring",
+  "tenancy": [
+    "single-tenant"
+  ],
+  "components": [
+    {
+      "name": "ui",
+      "type": "deployment",
+      "image": "openems/ui-edge:2026.11.0",
+      "ports": [
+        {
+          "port": 80,
+          "protocol": "TCP",
+          "ingress": true
+        }
+      ],
+      "volumes": [
+        "ui-config",
+        "ui-log"
+      ],
+      "resourceShare": {
+        "weight": 1,
+        "minCpu": "100m",
+        "minMemory": "128Mi"
+      }
+    },
+    {
+      "name": "edge",
+      "type": "deployment",
+      "image": "openems/edge:2026.11.0",
+      "ports": [
+        {
+          "port": 8085,
+          "protocol": "TCP",
+          "ingress": false
+        }
+      ],
+      "volumes": [
+        "edge-config",
+        "edge-data"
+      ],
+      "resourceShare": {
+        "weight": 1,
+        "minCpu": "100m",
+        "minMemory": "128Mi"
+      }
+    }
+  ],
+  "networking": {
+    "ingress_ports": [
+      {
+        "port": 443,
+        "protocol": "TCP",
+        "tls": true
+      }
+    ],
+    "host_ports": [],
+    "websocket": true,
+    "notes": "Default-Anmeldedaten unbedingt aendern, Anlagenkopplung, Leitstand, Broker und Berechtigungen pruefen."
+  },
+  "volumes": [
+    {
+      "local_path": "edge-config",
+      "container_path": "/var/opt/openems/config",
+      "description": "OpenEMS OSGi-Konfiguration"
+    },
+    {
+      "local_path": "edge-data",
+      "container_path": "/var/opt/openems/data",
+      "description": "Messdaten und Edge-Daten"
+    },
+    {
+      "local_path": "ui-config",
+      "container_path": "/etc/nginx",
+      "description": "UI-Nginx-Konfiguration"
+    },
+    {
+      "local_path": "ui-log",
+      "container_path": "/var/log/nginx",
+      "description": "UI-Protokolle"
+    }
+  ],
+  "resources": {
+    "minimum": {
+      "cpu": "1",
+      "memory": "1Gi",
+      "storage": "5Gi"
+    },
+    "recommended": {
+      "cpu": "4",
+      "memory": "8Gi",
+      "storage": "30Gi"
+    }
+  },
+  "health_check": {
+    "port": 80,
+    "initial_delay_seconds": 90,
+    "period_seconds": 30
+  },
+  "parameters": [],
+  "tags": [
+    "kiunit",
+    "source-verified",
+    "new-manifest",
+    "not-live-tested",
+    "requires-hardware-setup"
+  ],
+  "env_vars": {
+    "fixed": {
+      "WEBSOCKET_HOST": "{{SERVICE:edge}}",
+      "WEBSOCKET_PORT": "8085",
+      "TZ": "Europe/Berlin"
+    },
+    "generated": [],
+    "configurable": []
+  }
+}

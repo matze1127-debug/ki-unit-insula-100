@@ -1,0 +1,269 @@
+{
+  "name": "Easy!Appointments Terminbuchung",
+  "code": "kiunit-easyappointments",
+  "type": "application",
+  "version": "1.6.1",
+  "description": "Online-Termine, Leistungen, Anbieter, Arbeitszeiten und Kunden lokal verwalten; Administrator wird automatisch ohne Demo-Kontakte angelegt.",
+  "url": "https://easyappointments.org/",
+  "documentation": "https://easyappointments.org/",
+  "category": "productivity",
+  "tenancy": [
+    "single-tenant"
+  ],
+  "components": [
+    {
+      "name": "web",
+      "type": "deployment",
+      "image": "alextselegidis/easyappointments:1.6.1@sha256:6d3a927dc16db11827018bcbc708e6ee7d4be7f577e5d0967e90a1b08b71e2e0",
+      "ports": [
+        {
+          "port": 80,
+          "protocol": "TCP",
+          "ingress": true
+        }
+      ],
+      "volumes": [
+        "storage"
+      ],
+      "resourceShare": {
+        "weight": 70,
+        "minCpu": "150m",
+        "minMemory": "256Mi"
+      },
+      "command": [
+        "/bin/bash",
+        "-ec",
+        "set -eu\ncd /var/www/html\nmkdir -p storage/backups storage/cache storage/logs storage/sessions storage/uploads\nchown -R www-data:www-data storage\nphp <<'KIUNIT_CONFIG'\n<?php\n$values=[\n 'BASE_URL'=>getenv('BASE_URL'),'LANGUAGE'=>getenv('LANGUAGE') ?: 'german','DEBUG_MODE'=>false,\n 'DB_HOST'=>getenv('DB_HOST'),'DB_NAME'=>getenv('DB_NAME'),'DB_USERNAME'=>getenv('DB_USERNAME'),'DB_PASSWORD'=>getenv('DB_PASSWORD'),\n 'GOOGLE_SYNC_FEATURE'=>false,'GOOGLE_CLIENT_ID'=>'','GOOGLE_CLIENT_SECRET'=>'',\n];\nif (!filter_var($values['BASE_URL'],FILTER_VALIDATE_URL) || !str_starts_with($values['BASE_URL'],'https://')) {fwrite(STDERR,\"BASE_URL must be the complete HTTPS URL.\\n\");exit(1);}\n$text=\"<?php\\nclass Config {\\n\";\nforeach ($values as $key=>$value) {$text.='    const '.$key.' = '.var_export($value,true).\";\\n\";}\nfile_put_contents('/var/www/html/config.php',$text.\"}\\n\");\n$email=['useragent'=>'Easy!Appointments','protocol'=>getenv('MAIL_PROTOCOL') ?: 'smtp','mailtype'=>'html','smtp_debug'=>'0','smtp_auth'=>filter_var(getenv('MAIL_SMTP_AUTH') ?: 'false',FILTER_VALIDATE_BOOLEAN),'smtp_host'=>getenv('MAIL_SMTP_HOST') ?: '','smtp_user'=>getenv('MAIL_SMTP_USER') ?: '','smtp_pass'=>getenv('MAIL_SMTP_PASS') ?: '','smtp_crypto'=>getenv('MAIL_SMTP_CRYPTO') ?: 'tls','smtp_port'=>(int)(getenv('MAIL_SMTP_PORT') ?: '587'),'from_name'=>getenv('KIUNIT_COMPANY_NAME'),'from_address'=>getenv('KIUNIT_ADMIN_EMAIL'),'reply_to'=>getenv('KIUNIT_ADMIN_EMAIL'),'crlf'=>\"\\r\\n\",'newline'=>\"\\r\\n\"];\nfile_put_contents('/var/www/html/application/config/email.php',\"<?php defined('BASEPATH') or exit('No direct script access allowed');\\n\".'$config = '.var_export($email,true).\";\\n\");\n// Pin the public URL behind the TLS ingress, rather than deriving it from the internal HTTP hop.\nfile_put_contents('/var/www/html/application/config/config.php',\"\\n\".'$config[\\'base_url\\'] = Config::BASE_URL;' . \"\\n\".'$config[\\'cookie_secure\\'] = true;' . \"\\n\",FILE_APPEND);\nKIUNIT_CONFIG\nphp <<'KIUNIT_WAIT'\n<?php\n$deadline=time()+900;\nwhile (true) {\n    try {\n        $name=getenv('DB_DATABASE') ?: getenv('DB_NAME');\n        $pdo=new PDO('mysql:host='.getenv('DB_HOST').';port=3306;dbname='.$name.';charset=utf8mb4',getenv('DB_USERNAME'),getenv('DB_PASSWORD'),[PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION,PDO::ATTR_TIMEOUT=>5]);\n        $pdo->query('SELECT 1');\n        break;\n    } catch (Throwable $e) {\n        if (time()>=$deadline) {fwrite(STDERR,\"Database did not become ready; inspect database credentials and readiness.\\n\");exit(1);}\n        sleep(5);\n    }\n}\nKIUNIT_WAIT\ncat > application/controllers/Kiunitbootstrap.php <<'KIUNIT_CONTROLLER'\n<?php defined('BASEPATH') or exit('No direct script access allowed');\n/** KI-Unit CLI-only setup. Removed before Apache starts. */\nclass Kiunitbootstrap extends EA_Controller\n{\n    public function __construct()\n    {\n        if (!is_cli()) {exit('CLI only');}\n        parent::__construct();\n        $this->load->library('instance');\n        $this->load->model('admins_model');\n        $this->load->model('settings_model');\n    }\n    public function index(): void\n    {\n        if ($this->db->table_exists('users') && $this->db->count_all('users')>0) {\n            echo \"Existing Easy!Appointments users and settings preserved.\\n\";\n            return;\n        }\n        if (!filter_var(getenv('KIUNIT_ADMIN_EMAIL'),FILTER_VALIDATE_EMAIL) || !getenv('KIUNIT_ADMIN_PASSWORD')) {throw new RuntimeException('First administrator configuration missing.');}\n        $this->instance->migrate();\n        $this->db->trans_begin();\n        try {\n            $this->admins_model->save([\n                'first_name'=>getenv('KIUNIT_ADMIN_FIRST_NAME'),'last_name'=>getenv('KIUNIT_ADMIN_LAST_NAME'),\n                'email'=>getenv('KIUNIT_ADMIN_EMAIL'),'phone_number'=>'',\n                'language'=>getenv('LANGUAGE'),'timezone'=>getenv('TZ'),\n                'settings'=>['username'=>getenv('KIUNIT_ADMIN_USERNAME'),'password'=>getenv('KIUNIT_ADMIN_PASSWORD'),'notifications'=>false,'calendar_view'=>CALENDAR_VIEW_DEFAULT],\n            ]);\n            setting(['company_name'=>getenv('KIUNIT_COMPANY_NAME'),'company_email'=>getenv('KIUNIT_ADMIN_EMAIL'),'company_link'=>getenv('BASE_URL'),'default_timezone'=>getenv('TZ')]);\n            if ($this->db->trans_status()===false) {throw new RuntimeException('Could not commit initial configuration.');}\n            $this->db->trans_commit();\n            echo \"Easy!Appointments first administrator created; no demo contacts or providers seeded.\\n\";\n        } catch (Throwable $e) {$this->db->trans_rollback();throw $e;}\n    }\n}\nKIUNIT_CONTROLLER\nphp index.php kiunitbootstrap index\nphp <<'KIUNIT_CHECK'\n<?php\n$pdo=new PDO('mysql:host='.getenv('DB_HOST').';dbname='.getenv('DB_NAME').';charset=utf8mb4',getenv('DB_USERNAME'),getenv('DB_PASSWORD'),[PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION]);\n// The image uses the documented ea_ table prefix. Fail closed if first setup did not persist an administrator.\nif ((int)$pdo->query(\"SELECT COUNT(*) FROM ea_users u JOIN ea_roles r ON u.id_roles=r.id WHERE r.slug='admin'\")->fetchColumn()<1) {fwrite(STDERR,\"Initial administrator was not created.\n\");exit(1);}\nKIUNIT_CHECK\nrm application/controllers/Kiunitbootstrap.php\nchown -R www-data:www-data storage\nexec apache2-foreground\n"
+      ]
+    },
+    {
+      "name": "mariadb",
+      "type": "deployment",
+      "image": "mariadb:11.4@sha256:221c31c85c2243416cd7067326bc803694243bcf1d1edd3e655bee3e3124a476",
+      "ports": [
+        {
+          "port": 3306,
+          "protocol": "TCP"
+        }
+      ],
+      "volumes": [
+        "database"
+      ],
+      "resourceShare": {
+        "weight": 30,
+        "minCpu": "100m",
+        "minMemory": "256Mi"
+      },
+      "database": "mariadb"
+    }
+  ],
+  "networking": {
+    "ingress_ports": [
+      {
+        "port": 80,
+        "protocol": "TCP",
+        "tls": true,
+        "description": "Easy!Appointments Terminbuchung Weboberfläche"
+      }
+    ]
+  },
+  "volumes": [
+    {
+      "local_path": "storage",
+      "container_path": "/var/www/html/storage",
+      "description": "Uploads, lokale Sicherungen, Sitzungen, Cache und Logs"
+    },
+    {
+      "local_path": "database",
+      "container_path": "/var/lib/mysql",
+      "description": "MariaDB-Termine, Kontakte und Einstellungen"
+    }
+  ],
+  "resources": {
+    "minimum": {
+      "cpu": "1",
+      "memory": "1Gi",
+      "storage": "5Gi"
+    },
+    "recommended": {
+      "cpu": "2",
+      "memory": "2Gi",
+      "storage": "15Gi"
+    }
+  },
+  "health_check": {
+    "path": "/",
+    "port": 80,
+    "initial_delay_seconds": 60,
+    "period_seconds": 15
+  },
+  "parameters": [
+    {
+      "key": "BASE_URL",
+      "label": "Öffentliche HTTPS-URL",
+      "type": "string",
+      "required": true,
+      "description": ""
+    },
+    {
+      "key": "KIUNIT_ADMIN_EMAIL",
+      "label": "Administrator-/Firmen-E-Mail",
+      "type": "string",
+      "required": true,
+      "description": ""
+    },
+    {
+      "key": "KIUNIT_ADMIN_USERNAME",
+      "label": "Administratorname",
+      "type": "string",
+      "required": false,
+      "description": "",
+      "default": "admin"
+    },
+    {
+      "key": "KIUNIT_ADMIN_FIRST_NAME",
+      "label": "Vorname",
+      "type": "string",
+      "required": false,
+      "description": "",
+      "default": "System"
+    },
+    {
+      "key": "KIUNIT_ADMIN_LAST_NAME",
+      "label": "Nachname",
+      "type": "string",
+      "required": false,
+      "description": "",
+      "default": "Administrator"
+    },
+    {
+      "key": "KIUNIT_COMPANY_NAME",
+      "label": "Firmenname",
+      "type": "string",
+      "required": false,
+      "description": "",
+      "default": "Meine Firma"
+    },
+    {
+      "key": "LANGUAGE",
+      "label": "Anwendungssprache",
+      "type": "string",
+      "required": false,
+      "description": "",
+      "default": "german"
+    },
+    {
+      "key": "TZ",
+      "label": "Zeitzone",
+      "type": "string",
+      "required": false,
+      "description": "",
+      "default": "Europe/Berlin"
+    },
+    {
+      "key": "MAIL_SMTP_HOST",
+      "label": "SMTP-Host",
+      "type": "string",
+      "required": false,
+      "description": "",
+      "advanced": true
+    },
+    {
+      "key": "MAIL_SMTP_PORT",
+      "label": "SMTP-Port",
+      "type": "integer",
+      "required": false,
+      "description": "",
+      "default": 587,
+      "advanced": true
+    },
+    {
+      "key": "MAIL_SMTP_AUTH",
+      "label": "SMTP-Authentifizierung",
+      "type": "boolean",
+      "required": false,
+      "description": "",
+      "default": false,
+      "advanced": true
+    },
+    {
+      "key": "MAIL_SMTP_USER",
+      "label": "SMTP-Benutzer",
+      "type": "string",
+      "required": false,
+      "description": "",
+      "advanced": true
+    },
+    {
+      "key": "MAIL_SMTP_PASS",
+      "label": "SMTP-Kennwort",
+      "type": "secret",
+      "required": false,
+      "description": "",
+      "advanced": true
+    },
+    {
+      "key": "MAIL_SMTP_CRYPTO",
+      "label": "SMTP-Verschlüsselung",
+      "type": "string",
+      "required": false,
+      "description": "",
+      "default": "tls",
+      "advanced": true
+    }
+  ],
+  "tags": [
+    "ki-unit",
+    "open-source",
+    "appointments",
+    "booking",
+    "customers"
+  ],
+  "env_vars": {
+    "generated": [
+      "MYSQL_ROOT_PASSWORD",
+      "MYSQL_PASSWORD",
+      "KIUNIT_ADMIN_PASSWORD"
+    ],
+    "fixed": {
+      "MYSQL_DATABASE": "easyappointments",
+      "MYSQL_USER": "easyappointments",
+      "DB_HOST": "{{SERVICE:mariadb}}",
+      "DB_NAME": "easyappointments",
+      "DB_USERNAME": "easyappointments",
+      "DB_PASSWORD": "{{ENV:MYSQL_PASSWORD}}",
+      "DEBUG_MODE": "FALSE",
+      "GOOGLE_SYNC_FEATURE": "FALSE",
+      "XDEBUG_MODE": "off",
+      "KIUNIT_ADMIN_USERNAME": "admin",
+      "KIUNIT_ADMIN_FIRST_NAME": "System",
+      "KIUNIT_ADMIN_LAST_NAME": "Administrator",
+      "KIUNIT_COMPANY_NAME": "Meine Firma",
+      "LANGUAGE": "german",
+      "TZ": "Europe/Berlin",
+      "MAIL_PROTOCOL": "smtp",
+      "MAIL_SMTP_PORT": "587",
+      "MAIL_SMTP_AUTH": "false",
+      "MAIL_SMTP_CRYPTO": "tls"
+    },
+    "configurable": [
+      "BASE_URL",
+      "KIUNIT_ADMIN_EMAIL",
+      "KIUNIT_ADMIN_USERNAME",
+      "KIUNIT_ADMIN_FIRST_NAME",
+      "KIUNIT_ADMIN_LAST_NAME",
+      "KIUNIT_COMPANY_NAME",
+      "LANGUAGE",
+      "TZ",
+      "MAIL_SMTP_HOST",
+      "MAIL_SMTP_PORT",
+      "MAIL_SMTP_AUTH",
+      "MAIL_SMTP_USER",
+      "MAIL_SMTP_PASS",
+      "MAIL_SMTP_CRYPTO",
+      "MYSQL_ROOT_PASSWORD",
+      "MYSQL_PASSWORD",
+      "KIUNIT_ADMIN_PASSWORD"
+    ]
+  }
+}

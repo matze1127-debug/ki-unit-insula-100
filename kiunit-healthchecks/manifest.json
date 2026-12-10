@@ -1,0 +1,114 @@
+{
+  "name": "Healthchecks",
+  "code": "kiunit-healthchecks",
+  "type": "application",
+  "version": "v5.0.3-ls374",
+  "versionLockMode": "strict",
+  "description": "Fehlende Cronjobs, Backups und wiederkehrende Arbeitsläufe erkennen.",
+  "url": "https://github.com/healthchecks/healthchecks",
+  "documentation": "https://docs.linuxserver.io/images/docker-healthchecks/",
+  "category": "monitoring",
+  "tenancy": [
+    "single-tenant"
+  ],
+  "components": [
+    {
+      "name": "app",
+      "type": "deployment",
+      "image": "lscr.io/linuxserver/healthchecks:latest@sha256:c15e4adf1f80a055c30dc0a32265f58e80d5de84dbdee7a98293d7e25436024a",
+      "ports": [
+        {
+          "port": 8000,
+          "protocol": "TCP",
+          "ingress": true
+        }
+      ],
+      "volumes": [
+        "config"
+      ]
+    }
+  ],
+  "networking": {
+    "ingress_ports": [
+      {
+        "port": 443,
+        "protocol": "TCP",
+        "tls": true
+      }
+    ],
+    "host_ports": [],
+    "websocket": true,
+    "notes": "TLS und Website-Zuordnung erfolgen durch Insula. Eine Installation je Kunde."
+  },
+  "volumes": [
+    {
+      "local_path": "config",
+      "container_path": "/config"
+    }
+  ],
+  "resources": {
+    "minimum": {
+      "cpu": "0.5",
+      "memory": "512Mi",
+      "storage": "10Gi"
+    },
+    "recommended": {
+      "cpu": "1",
+      "memory": "2Gi",
+      "storage": "10Gi"
+    }
+  },
+  "health_check": {
+    "initial_delay_seconds": 60,
+    "period_seconds": 30,
+    "port": 8000
+  },
+  "parameters": [
+    {
+      "key": "SITE_ROOT",
+      "label": "Öffentliche HTTPS-Adresse",
+      "type": "string",
+      "required": true,
+      "description": "Vollständige HTTPS-URL der Website, die dieser Installation in Insula zugeordnet wird."
+    },
+    {
+      "key": "SUPERUSER_EMAIL",
+      "label": "Administrator-E-Mail",
+      "type": "string",
+      "required": true
+    },
+    {
+      "key": "SITE_NAME",
+      "label": "Name",
+      "type": "string",
+      "required": false,
+      "default": "Healthchecks"
+    }
+  ],
+  "tags": [
+    "kiunit",
+    "open-source",
+    "monitoring"
+  ],
+  "env_vars": {
+    "fixed": {
+      "PUID": "1000",
+      "PGID": "1000",
+      "TZ": "Europe/Berlin",
+      "DEBUG": "False",
+      "APPRISE_ENABLED": "True",
+      "DB": "sqlite",
+      "DB_NAME": "/config/hc.sqlite",
+      "SITE_NAME": "Healthchecks"
+    },
+    "generated": [
+      "SECRET_KEY",
+      "SUPERUSER_PASSWORD"
+    ],
+    "configurable": [
+      "SITE_ROOT",
+      "SUPERUSER_EMAIL",
+      "SITE_NAME"
+    ]
+  }
+}

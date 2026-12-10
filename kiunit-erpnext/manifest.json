@@ -1,0 +1,433 @@
+{
+  "name": "ERPNext Komplett – ERP mit Finanz- und Anlagenbuchhaltung",
+  "code": "kiunit-erpnext",
+  "type": "application",
+  "version": "16.62.0",
+  "description": "Integriertes ERP mit Hauptbuch, Debitoren, Kreditoren, Rechnungsein- und -ausgang, Zahlungen, Bankabgleich, Kontenplan, Anlagen, Einkauf, Verkauf, Lager, Stücklisten und Fertigung. Frappe HR erfordert ein gesondert gebautes kombiniertes Image und ist in diesem Standardimage noch nicht enthalten.",
+  "url": "https://erpnext.com/",
+  "documentation": "https://erpnext.com/",
+  "category": "productivity",
+  "tenancy": [
+    "single-tenant"
+  ],
+  "components": [
+    {
+      "name": "frontend",
+      "type": "deployment",
+      "image": "frappe/erpnext:v16.62.0@sha256:419d63c0d5f1b48fe748b4ba4e135b6255e458729dd17de16546e3c6743e741e",
+      "ports": [
+        {
+          "port": 8080,
+          "protocol": "TCP",
+          "ingress": true
+        }
+      ],
+      "volumes": [
+        "sites",
+        "logs"
+      ],
+      "resourceShare": {
+        "weight": 5,
+        "minCpu": "100m",
+        "minMemory": "128Mi"
+      },
+      "command": [
+        "/home/frappe/frappe-bench/env/bin/python",
+        "-u",
+        "-c",
+        "\"\"\"Delay each ERPNext service until the bootstrap job confirmed the site.\"\"\"\nimport json\nimport os\nimport re\nimport sys\nimport time\nfrom pathlib import Path\n\nsite = os.environ.get('FRAPPE_SITE_NAME', '')\nif len(site) > 253 or not site or any(\n    not re.fullmatch(r'[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?', label)\n    for label in site.split('.')\n):\n    raise SystemExit('Invalid FRAPPE_SITE_NAME; use the assigned lowercase DNS name.')\nbase = Path('/home/frappe/frappe-bench')\nos.chdir(base)\nmarker = base / 'sites' / site / '.kiunit-ready.json'\ndeadline = time.monotonic() + 2400\nwhile True:\n    try:\n        ready = json.loads(marker.read_text(encoding='utf-8'))\n        if ready.get('site') == site and ready.get('imageVersion') == 'v16.62.0' and ready.get('erpnextInstalled') is True:\n            break\n    except (OSError, ValueError):\n        pass\n    if time.monotonic() >= deadline:\n        raise SystemExit('ERPNext bootstrap has not completed; inspect the bootstrap Job. The service will retry on restart.')\n    time.sleep(3)\n# The bootstrap executed the official asset-link entrypoint once. All roles use\n# the shared symlink and their own immutable image assets, avoiding concurrent rm/ln.\nos.umask(0o002)\nif len(sys.argv) < 2:\n    raise SystemExit('Missing ERPNext service command')\nos.execvp(sys.argv[1], sys.argv[1:])\n",
+        "/usr/local/bin/nginx-entrypoint.sh"
+      ]
+    },
+    {
+      "name": "backend",
+      "type": "deployment",
+      "image": "frappe/erpnext:v16.62.0@sha256:419d63c0d5f1b48fe748b4ba4e135b6255e458729dd17de16546e3c6743e741e",
+      "ports": [
+        {
+          "port": 8000,
+          "protocol": "TCP"
+        }
+      ],
+      "volumes": [
+        "sites",
+        "logs"
+      ],
+      "resourceShare": {
+        "weight": 20,
+        "minCpu": "300m",
+        "minMemory": "1Gi"
+      },
+      "command": [
+        "/home/frappe/frappe-bench/env/bin/python",
+        "-u",
+        "-c",
+        "\"\"\"Delay each ERPNext service until the bootstrap job confirmed the site.\"\"\"\nimport json\nimport os\nimport re\nimport sys\nimport time\nfrom pathlib import Path\n\nsite = os.environ.get('FRAPPE_SITE_NAME', '')\nif len(site) > 253 or not site or any(\n    not re.fullmatch(r'[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?', label)\n    for label in site.split('.')\n):\n    raise SystemExit('Invalid FRAPPE_SITE_NAME; use the assigned lowercase DNS name.')\nbase = Path('/home/frappe/frappe-bench')\nos.chdir(base)\nmarker = base / 'sites' / site / '.kiunit-ready.json'\ndeadline = time.monotonic() + 2400\nwhile True:\n    try:\n        ready = json.loads(marker.read_text(encoding='utf-8'))\n        if ready.get('site') == site and ready.get('imageVersion') == 'v16.62.0' and ready.get('erpnextInstalled') is True:\n            break\n    except (OSError, ValueError):\n        pass\n    if time.monotonic() >= deadline:\n        raise SystemExit('ERPNext bootstrap has not completed; inspect the bootstrap Job. The service will retry on restart.')\n    time.sleep(3)\n# The bootstrap executed the official asset-link entrypoint once. All roles use\n# the shared symlink and their own immutable image assets, avoiding concurrent rm/ln.\nos.umask(0o002)\nif len(sys.argv) < 2:\n    raise SystemExit('Missing ERPNext service command')\nos.execvp(sys.argv[1], sys.argv[1:])\n",
+        "/usr/local/bin/start.sh"
+      ]
+    },
+    {
+      "name": "websocket",
+      "type": "deployment",
+      "image": "frappe/erpnext:v16.62.0@sha256:419d63c0d5f1b48fe748b4ba4e135b6255e458729dd17de16546e3c6743e741e",
+      "ports": [
+        {
+          "port": 9000,
+          "protocol": "TCP"
+        }
+      ],
+      "volumes": [
+        "sites",
+        "logs"
+      ],
+      "resourceShare": {
+        "weight": 5,
+        "minCpu": "100m",
+        "minMemory": "256Mi"
+      },
+      "command": [
+        "/home/frappe/frappe-bench/env/bin/python",
+        "-u",
+        "-c",
+        "\"\"\"Delay each ERPNext service until the bootstrap job confirmed the site.\"\"\"\nimport json\nimport os\nimport re\nimport sys\nimport time\nfrom pathlib import Path\n\nsite = os.environ.get('FRAPPE_SITE_NAME', '')\nif len(site) > 253 or not site or any(\n    not re.fullmatch(r'[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?', label)\n    for label in site.split('.')\n):\n    raise SystemExit('Invalid FRAPPE_SITE_NAME; use the assigned lowercase DNS name.')\nbase = Path('/home/frappe/frappe-bench')\nos.chdir(base)\nmarker = base / 'sites' / site / '.kiunit-ready.json'\ndeadline = time.monotonic() + 2400\nwhile True:\n    try:\n        ready = json.loads(marker.read_text(encoding='utf-8'))\n        if ready.get('site') == site and ready.get('imageVersion') == 'v16.62.0' and ready.get('erpnextInstalled') is True:\n            break\n    except (OSError, ValueError):\n        pass\n    if time.monotonic() >= deadline:\n        raise SystemExit('ERPNext bootstrap has not completed; inspect the bootstrap Job. The service will retry on restart.')\n    time.sleep(3)\n# The bootstrap executed the official asset-link entrypoint once. All roles use\n# the shared symlink and their own immutable image assets, avoiding concurrent rm/ln.\nos.umask(0o002)\nif len(sys.argv) < 2:\n    raise SystemExit('Missing ERPNext service command')\nos.execvp(sys.argv[1], sys.argv[1:])\n",
+        "node",
+        "/home/frappe/frappe-bench/apps/frappe/socketio.js"
+      ]
+    },
+    {
+      "name": "worker-short",
+      "type": "deployment",
+      "image": "frappe/erpnext:v16.62.0@sha256:419d63c0d5f1b48fe748b4ba4e135b6255e458729dd17de16546e3c6743e741e",
+      "ports": [],
+      "volumes": [
+        "sites",
+        "logs"
+      ],
+      "resourceShare": {
+        "weight": 10,
+        "minCpu": "200m",
+        "minMemory": "512Mi"
+      },
+      "command": [
+        "/home/frappe/frappe-bench/env/bin/python",
+        "-u",
+        "-c",
+        "\"\"\"Delay each ERPNext service until the bootstrap job confirmed the site.\"\"\"\nimport json\nimport os\nimport re\nimport sys\nimport time\nfrom pathlib import Path\n\nsite = os.environ.get('FRAPPE_SITE_NAME', '')\nif len(site) > 253 or not site or any(\n    not re.fullmatch(r'[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?', label)\n    for label in site.split('.')\n):\n    raise SystemExit('Invalid FRAPPE_SITE_NAME; use the assigned lowercase DNS name.')\nbase = Path('/home/frappe/frappe-bench')\nos.chdir(base)\nmarker = base / 'sites' / site / '.kiunit-ready.json'\ndeadline = time.monotonic() + 2400\nwhile True:\n    try:\n        ready = json.loads(marker.read_text(encoding='utf-8'))\n        if ready.get('site') == site and ready.get('imageVersion') == 'v16.62.0' and ready.get('erpnextInstalled') is True:\n            break\n    except (OSError, ValueError):\n        pass\n    if time.monotonic() >= deadline:\n        raise SystemExit('ERPNext bootstrap has not completed; inspect the bootstrap Job. The service will retry on restart.')\n    time.sleep(3)\n# The bootstrap executed the official asset-link entrypoint once. All roles use\n# the shared symlink and their own immutable image assets, avoiding concurrent rm/ln.\nos.umask(0o002)\nif len(sys.argv) < 2:\n    raise SystemExit('Missing ERPNext service command')\nos.execvp(sys.argv[1], sys.argv[1:])\n",
+        "bench",
+        "worker",
+        "--queue",
+        "short,default"
+      ]
+    },
+    {
+      "name": "worker-long",
+      "type": "deployment",
+      "image": "frappe/erpnext:v16.62.0@sha256:419d63c0d5f1b48fe748b4ba4e135b6255e458729dd17de16546e3c6743e741e",
+      "ports": [],
+      "volumes": [
+        "sites",
+        "logs"
+      ],
+      "resourceShare": {
+        "weight": 15,
+        "minCpu": "200m",
+        "minMemory": "768Mi"
+      },
+      "command": [
+        "/home/frappe/frappe-bench/env/bin/python",
+        "-u",
+        "-c",
+        "\"\"\"Delay each ERPNext service until the bootstrap job confirmed the site.\"\"\"\nimport json\nimport os\nimport re\nimport sys\nimport time\nfrom pathlib import Path\n\nsite = os.environ.get('FRAPPE_SITE_NAME', '')\nif len(site) > 253 or not site or any(\n    not re.fullmatch(r'[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?', label)\n    for label in site.split('.')\n):\n    raise SystemExit('Invalid FRAPPE_SITE_NAME; use the assigned lowercase DNS name.')\nbase = Path('/home/frappe/frappe-bench')\nos.chdir(base)\nmarker = base / 'sites' / site / '.kiunit-ready.json'\ndeadline = time.monotonic() + 2400\nwhile True:\n    try:\n        ready = json.loads(marker.read_text(encoding='utf-8'))\n        if ready.get('site') == site and ready.get('imageVersion') == 'v16.62.0' and ready.get('erpnextInstalled') is True:\n            break\n    except (OSError, ValueError):\n        pass\n    if time.monotonic() >= deadline:\n        raise SystemExit('ERPNext bootstrap has not completed; inspect the bootstrap Job. The service will retry on restart.')\n    time.sleep(3)\n# The bootstrap executed the official asset-link entrypoint once. All roles use\n# the shared symlink and their own immutable image assets, avoiding concurrent rm/ln.\nos.umask(0o002)\nif len(sys.argv) < 2:\n    raise SystemExit('Missing ERPNext service command')\nos.execvp(sys.argv[1], sys.argv[1:])\n",
+        "bench",
+        "worker",
+        "--queue",
+        "long,default,short"
+      ]
+    },
+    {
+      "name": "scheduler",
+      "type": "deployment",
+      "image": "frappe/erpnext:v16.62.0@sha256:419d63c0d5f1b48fe748b4ba4e135b6255e458729dd17de16546e3c6743e741e",
+      "ports": [],
+      "volumes": [
+        "sites",
+        "logs"
+      ],
+      "resourceShare": {
+        "weight": 5,
+        "minCpu": "50m",
+        "minMemory": "256Mi"
+      },
+      "command": [
+        "/home/frappe/frappe-bench/env/bin/python",
+        "-u",
+        "-c",
+        "\"\"\"Delay each ERPNext service until the bootstrap job confirmed the site.\"\"\"\nimport json\nimport os\nimport re\nimport sys\nimport time\nfrom pathlib import Path\n\nsite = os.environ.get('FRAPPE_SITE_NAME', '')\nif len(site) > 253 or not site or any(\n    not re.fullmatch(r'[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?', label)\n    for label in site.split('.')\n):\n    raise SystemExit('Invalid FRAPPE_SITE_NAME; use the assigned lowercase DNS name.')\nbase = Path('/home/frappe/frappe-bench')\nos.chdir(base)\nmarker = base / 'sites' / site / '.kiunit-ready.json'\ndeadline = time.monotonic() + 2400\nwhile True:\n    try:\n        ready = json.loads(marker.read_text(encoding='utf-8'))\n        if ready.get('site') == site and ready.get('imageVersion') == 'v16.62.0' and ready.get('erpnextInstalled') is True:\n            break\n    except (OSError, ValueError):\n        pass\n    if time.monotonic() >= deadline:\n        raise SystemExit('ERPNext bootstrap has not completed; inspect the bootstrap Job. The service will retry on restart.')\n    time.sleep(3)\n# The bootstrap executed the official asset-link entrypoint once. All roles use\n# the shared symlink and their own immutable image assets, avoiding concurrent rm/ln.\nos.umask(0o002)\nif len(sys.argv) < 2:\n    raise SystemExit('Missing ERPNext service command')\nos.execvp(sys.argv[1], sys.argv[1:])\n",
+        "bench",
+        "schedule"
+      ]
+    },
+    {
+      "name": "bootstrap",
+      "type": "job",
+      "image": "frappe/erpnext:v16.62.0@sha256:419d63c0d5f1b48fe748b4ba4e135b6255e458729dd17de16546e3c6743e741e",
+      "ports": [],
+      "volumes": [
+        "sites",
+        "logs"
+      ],
+      "resourceShare": {
+        "weight": 15,
+        "minCpu": "100m",
+        "minMemory": "1Gi"
+      },
+      "command": [
+        "/usr/local/bin/entrypoint.sh",
+        "/home/frappe/frappe-bench/env/bin/python",
+        "-u",
+        "-c",
+        "\"\"\"One-site bootstrap for a new KI-Unit ERPNext installation.\nRuns as the image's frappe user, after the official asset-link entrypoint.\nNo database/site deletion, --force, password reset, or automatic major migration.\n\"\"\"\nimport fcntl\nimport json\nimport os\nimport re\nimport subprocess\nimport time\nfrom pathlib import Path\n\nimport pymysql\nimport redis\n\nBASE = Path('/home/frappe/frappe-bench')\nos.chdir(BASE)\nsite = os.environ.get('FRAPPE_SITE_NAME', '')\nif len(site) > 253 or not site or any(\n    not re.fullmatch(r'[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?', label)\n    for label in site.split('.')\n):\n    raise SystemExit('FRAPPE_SITE_NAME must be a lowercase DNS name without URL, slash, port or whitespace.')\nfor required in ('MYSQL_ROOT_PASSWORD', 'FRAPPE_ADMIN_PASSWORD', 'FRAPPE_DB_PASSWORD', 'REDIS_PASSWORD'):\n    if not os.environ.get(required):\n        raise SystemExit('Required generated credential missing: ' + required)\n\nsites = BASE / 'sites'\nsite_dir = sites / site\nmarker = site_dir / '.kiunit-ready.json'\nlock = open(sites / '.kiunit-bootstrap.lock', 'a', encoding='utf-8')\nfcntl.flock(lock, fcntl.LOCK_EX)\n\n# Readiness checks authenticate, rather than only testing open TCP sockets.\ndef database_ready():\n    connection = pymysql.connect(\n        host=os.environ['DB_HOST'], port=int(os.environ['DB_PORT']),\n        user='root', password=os.environ['MYSQL_ROOT_PASSWORD'],\n        connect_timeout=5, read_timeout=5, write_timeout=5,\n    )\n    try:\n        connection.ping(reconnect=False)\n    finally:\n        connection.close()\n\n\ndef wait_for(label, check):\n    deadline = time.monotonic() + 1200\n    while True:\n        try:\n            check()\n            print(label + ' ready', flush=True)\n            return\n        except Exception as error:\n            if time.monotonic() >= deadline:\n                # Print only exception type, never a connection string or password.\n                raise SystemExit(label + ' did not become ready: ' + type(error).__name__) from None\n            time.sleep(5)\n\n\nwait_for('MariaDB', database_ready)\nfor label, variable in [('Redis cache', 'REDIS_CACHE_URL'), ('Redis queue', 'REDIS_QUEUE_URL')]:\n    client = redis.Redis.from_url(os.environ[variable], socket_connect_timeout=5, socket_timeout=5)\n    wait_for(label, client.ping)\n    client.close()\n\n\ndef bench(*arguments, capture=False, timeout=1800):\n    # Never echo command lines: new-site arguments contain generated credentials.\n    try:\n        result = subprocess.run(\n            ['bench', *arguments], check=False, stdin=subprocess.DEVNULL,\n            stdout=subprocess.PIPE if capture else None,\n            stderr=None, text=True, timeout=timeout,\n        )\n    except subprocess.TimeoutExpired:\n        raise SystemExit('A bench operation timed out; inspect the application logs. No command arguments are printed.') from None\n    except OSError:\n        raise SystemExit('Could not launch bench; inspect the image and process permissions.') from None\n    if result.returncode:\n        raise SystemExit('bench ' + arguments[0] + ' failed; inspect the preceding application error. No site was deleted or recreated.')\n    return result.stdout if capture else ''\n\n\n(sites / 'apps.txt').write_text(\n    '\\n'.join(sorted(path.name for path in (BASE / 'apps').iterdir() if path.is_dir())) + '\\n',\n    encoding='utf-8',\n)\nbench('set-config', '-g', 'db_host', os.environ['DB_HOST'])\nbench('set-config', '-gp', 'db_port', os.environ['DB_PORT'])\nbench('set-config', '-g', 'redis_cache', os.environ['REDIS_CACHE_URL'])\nbench('set-config', '-g', 'redis_queue', os.environ['REDIS_QUEUE_URL'])\nbench('set-config', '-g', 'redis_socketio', os.environ['REDIS_QUEUE_URL'])\nbench('set-config', '-gp', 'socketio_port', '9000')\nbench('set-config', '-g', 'chromium_path', '/usr/lib/chromium/chromium-headless-shell')\n\nconfig = site_dir / 'site_config.json'\nif not config.exists():\n    if site_dir.exists():\n        raise SystemExit('The site directory already exists without site_config.json. Refusing to overwrite partial or restored data; operator repair required.')\n    print('Creating the new ERPNext site and first Administrator account', flush=True)\n    bench(\n        'new-site', '--db-type', 'mariadb',\n        '--db-root-username', 'root', '--db-root-password', os.environ['MYSQL_ROOT_PASSWORD'],\n        '--db-password', os.environ['FRAPPE_DB_PASSWORD'],\n        '--admin-password', os.environ['FRAPPE_ADMIN_PASSWORD'],\n        '--mariadb-user-host-login-scope', '%', '--install-app', 'erpnext', '--set-default', site,\n    )\nelse:\n    print('Existing site found; preserving its users, passwords and database', flush=True)\n\n# Failure to read an existing database is deliberately not treated as an empty site.\ninstalled = json.loads(bench('--site', site, 'list-apps', '--format', 'json', capture=True))\nif 'erpnext' not in installed.get(site, []):\n    bench('--site', site, 'install-app', 'erpnext')\n    installed = json.loads(bench('--site', site, 'list-apps', '--format', 'json', capture=True))\nif 'erpnext' not in installed.get(site, []):\n    raise SystemExit('ERPNext was not confirmed as installed; startup remains blocked.')\n\nbench('--site', site, 'set-config', 'host_name', os.environ['FRAPPE_PUBLIC_URL'])\nbench('--site', site, 'enable-scheduler')\nbench('use', site)\n# Only a fully installed, reachable site releases the service roles.\nready = {'site': site, 'imageVersion': 'v16.62.0', 'erpnextInstalled': True}\ntemporary = marker.with_suffix('.tmp')\ntemporary.write_text(json.dumps(ready) + '\\n', encoding='utf-8')\nos.replace(temporary, marker)\nprint('ERPNext bootstrap completed. Login name: Administrator. Read the generated password in Insula.', flush=True)\nlock.close()\n"
+      ]
+    },
+    {
+      "name": "mariadb",
+      "type": "deployment",
+      "image": "mariadb:11.8.6@sha256:78a5047d3ba33975f183f183c2464cc7f1eab13ec8667e57cc9a5821d6da7577",
+      "ports": [
+        {
+          "port": 3306,
+          "protocol": "TCP"
+        }
+      ],
+      "volumes": [
+        "database"
+      ],
+      "resourceShare": {
+        "weight": 20,
+        "minCpu": "250m",
+        "minMemory": "1Gi"
+      },
+      "command": [
+        "/usr/local/bin/docker-entrypoint.sh",
+        "mariadbd",
+        "--character-set-server=utf8mb4",
+        "--collation-server=utf8mb4_unicode_ci",
+        "--skip-character-set-client-handshake",
+        "--innodb-snapshot-isolation=OFF"
+      ],
+      "database": "mariadb"
+    },
+    {
+      "name": "redis-cache",
+      "type": "deployment",
+      "image": "redis:8.6-alpine@sha256:91c71f9ea78fa3fe268ff832a985c48e592244f707993773f8b3e1b244ac1137",
+      "ports": [
+        {
+          "port": 6379,
+          "protocol": "TCP"
+        }
+      ],
+      "volumes": [],
+      "resourceShare": {
+        "weight": 2,
+        "minCpu": "50m",
+        "minMemory": "128Mi"
+      },
+      "command": [
+        "/bin/sh",
+        "-ec",
+        "exec /usr/local/bin/docker-entrypoint.sh redis-server --save \"\" --appendonly no --requirepass \"$REDIS_PASSWORD\""
+      ]
+    },
+    {
+      "name": "redis-queue",
+      "type": "deployment",
+      "image": "redis:8.6-alpine@sha256:91c71f9ea78fa3fe268ff832a985c48e592244f707993773f8b3e1b244ac1137",
+      "ports": [
+        {
+          "port": 6379,
+          "protocol": "TCP"
+        }
+      ],
+      "volumes": [
+        "queue"
+      ],
+      "resourceShare": {
+        "weight": 3,
+        "minCpu": "50m",
+        "minMemory": "256Mi"
+      },
+      "command": [
+        "/bin/sh",
+        "-ec",
+        "exec /usr/local/bin/docker-entrypoint.sh redis-server --appendonly yes --requirepass \"$REDIS_PASSWORD\""
+      ]
+    }
+  ],
+  "networking": {
+    "ingress_ports": [
+      {
+        "port": 8080,
+        "protocol": "TCP",
+        "tls": true,
+        "description": "ERPNext ERP und Warenwirtschaft Weboberfläche"
+      }
+    ],
+    "websocket": true,
+    "notes": "Nur Nginx-Frontend8080 per HTTPS freigeben. Alle Frappe-Rollen, MariaDB und beide passwortgeschützten Redis-Dienste bleiben intern. Eine Site pro Deployment; genau ein Replikat je Rolle."
+  },
+  "volumes": [
+    {
+      "local_path": "sites",
+      "container_path": "/home/frappe/frappe-bench/sites",
+      "description": "Site-Konfiguration, private/öffentliche Uploads, Assets-Link und Bootstrap-Marker"
+    },
+    {
+      "local_path": "logs",
+      "container_path": "/home/frappe/frappe-bench/logs",
+      "description": "Frappe-Protokolle der Anwendungsrollen"
+    },
+    {
+      "local_path": "database",
+      "container_path": "/var/lib/mysql",
+      "description": "MariaDB-Daten und standortspezifische Datenbanken"
+    },
+    {
+      "local_path": "queue",
+      "container_path": "/data",
+      "description": "Persistente Redis-Warteschlange mit AOF"
+    }
+  ],
+  "resources": {
+    "minimum": {
+      "cpu": "2",
+      "memory": "6Gi",
+      "storage": "20Gi"
+    },
+    "recommended": {
+      "cpu": "4",
+      "memory": "12Gi",
+      "storage": "60Gi"
+    }
+  },
+  "health_check": {
+    "path": "/api/method/ping",
+    "port": 8080,
+    "initial_delay_seconds": 300,
+    "period_seconds": 20
+  },
+  "parameters": [
+    {
+      "key": "FRAPPE_SITE_NAME",
+      "label": "ERP-Domain / Site-Name",
+      "type": "string",
+      "required": true,
+      "description": "Exakt der für diese Instanz zugewiesene DNS-Name, z. B. erp.firma.example; klein geschrieben, ohne https://, Port oder Pfad. Nach Erstinstallation nicht umbenennen."
+    },
+    {
+      "key": "GUNICORN_WORKERS",
+      "label": "Web-Worker",
+      "type": "integer",
+      "required": false,
+      "description": "",
+      "default": 2,
+      "advanced": true
+    },
+    {
+      "key": "GUNICORN_THREADS",
+      "label": "Threads pro Web-Worker",
+      "type": "integer",
+      "required": false,
+      "description": "",
+      "default": 4,
+      "advanced": true
+    },
+    {
+      "key": "GUNICORN_TIMEOUT",
+      "label": "Web-Timeout in Sekunden",
+      "type": "integer",
+      "required": false,
+      "description": "",
+      "default": 120,
+      "advanced": true
+    },
+    {
+      "key": "CLIENT_MAX_BODY_SIZE",
+      "label": "Maximale Uploadgröße",
+      "type": "string",
+      "required": false,
+      "description": "",
+      "default": "50m",
+      "advanced": true
+    },
+    {
+      "key": "TZ",
+      "label": "System-Zeitzone",
+      "type": "string",
+      "required": false,
+      "description": "",
+      "default": "Europe/Berlin"
+    }
+  ],
+  "tags": [
+    "ki-unit",
+    "open-source",
+    "erp",
+    "crm",
+    "invoices",
+    "inventory",
+    "manufacturing",
+    "projects",
+    "accounting",
+    "financial-accounting",
+    "general-ledger",
+    "accounts-payable",
+    "accounts-receivable",
+    "asset-management",
+    "bank-reconciliation"
+  ],
+  "env_vars": {
+    "generated": [
+      "MYSQL_ROOT_PASSWORD",
+      "FRAPPE_DB_PASSWORD",
+      "FRAPPE_ADMIN_PASSWORD",
+      "REDIS_PASSWORD"
+    ],
+    "fixed": {
+      "DB_HOST": "{{SERVICE:mariadb}}",
+      "DB_PORT": "3306",
+      "MARIADB_ROOT_HOST": "%",
+      "MARIADB_AUTO_UPGRADE": "1",
+      "REDIS_CACHE_URL": "redis://:{{ENV_URLSAFE:REDIS_PASSWORD}}@{{SERVICE:redis-cache}}:6379/0",
+      "REDIS_QUEUE_URL": "redis://:{{ENV_URLSAFE:REDIS_PASSWORD}}@{{SERVICE:redis-queue}}:6379/0",
+      "FRAPPE_PUBLIC_URL": "https://{{ENV:FRAPPE_SITE_NAME}}",
+      "FRAPPE_SITE_NAME_HEADER": "{{ENV:FRAPPE_SITE_NAME}}",
+      "BACKEND": "{{SERVICE:backend}}:8000",
+      "SOCKETIO": "{{SERVICE:websocket}}:9000",
+      "SOCKETIO_PORT": "9000",
+      "NGINX_LISTEN_PORT": "8080",
+      "TRUST_UPSTREAM_FORWARDED_PROTO": "on",
+      "UPSTREAM_REAL_IP_ADDRESS": "127.0.0.1",
+      "UPSTREAM_REAL_IP_HEADER": "X-Forwarded-For",
+      "UPSTREAM_REAL_IP_RECURSIVE": "off",
+      "PROXY_READ_TIMEOUT": "120",
+      "CLIENT_MAX_BODY_SIZE": "50m",
+      "GUNICORN_WORKERS": "2",
+      "GUNICORN_THREADS": "4",
+      "GUNICORN_TIMEOUT": "120",
+      "TZ": "Europe/Berlin"
+    },
+    "configurable": [
+      "FRAPPE_SITE_NAME",
+      "GUNICORN_WORKERS",
+      "GUNICORN_THREADS",
+      "GUNICORN_TIMEOUT",
+      "CLIENT_MAX_BODY_SIZE",
+      "TZ",
+      "MYSQL_ROOT_PASSWORD",
+      "FRAPPE_DB_PASSWORD",
+      "FRAPPE_ADMIN_PASSWORD",
+      "REDIS_PASSWORD"
+    ]
+  }
+}

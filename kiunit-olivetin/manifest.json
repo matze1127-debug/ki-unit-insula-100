@@ -1,0 +1,85 @@
+{
+  "name": "Olivetin",
+  "code": "kiunit-olivetin",
+  "type": "application",
+  "version": "2026.12.4",
+  "versionLockMode": "strict",
+  "description": "Web interface for running Linux shell commands.",
+  "url": "https://github.com/olivetin/olivetin",
+  "documentation": "https://www.olivetin.app/",
+  "category": "automation",
+  "tenancy": [
+    "single-tenant"
+  ],
+  "components": [
+    {
+      "name": "olivetin",
+      "type": "deployment",
+      "image": "jamesread/olivetin:latest@sha256:fc4c6cc4df8875393a66fc44a25eb1eb681f195f13a034fb9c60376a21035652",
+      "ports": [
+        {
+          "port": 1337,
+          "protocol": "TCP",
+          "ingress": true
+        }
+      ],
+      "volumes": [
+        "data"
+      ],
+      "command": [
+        "/bin/sh",
+        "-ec",
+        "set -eu\nif [ ! -e /config/config.yaml ]; then printf %s 'listenAddressSingleHTTPFrontend: 0.0.0.0:1337\nlogLevel: INFO\nactions:\n  - title: Dienststatus\n    shell: echo \"OliveTin ist bereit.\"\n    icon: smile\n' > /config/config.yaml; fi\nexec \"$@\"",
+        "kiunit-bootstrap",
+        "/usr/bin/OliveTin"
+      ]
+    }
+  ],
+  "networking": {
+    "ingress_ports": [
+      {
+        "port": 443,
+        "protocol": "TCP",
+        "tls": true
+      }
+    ],
+    "host_ports": [],
+    "websocket": true,
+    "notes": "Website und TLS-Zuordnung erfolgen in Insula; interne Komponenten bleiben im Tenant-Netz."
+  },
+  "volumes": [
+    {
+      "local_path": "data",
+      "container_path": "/config",
+      "description": "Persistente Anwendungsdaten; Volume-Initialisierung anhand der Quellkonfiguration geprüft."
+    }
+  ],
+  "resources": {
+    "minimum": {
+      "cpu": "0.5",
+      "memory": "512Mi",
+      "storage": "2Gi"
+    },
+    "recommended": {
+      "cpu": "1",
+      "memory": "1Gi",
+      "storage": "5Gi"
+    }
+  },
+  "health_check": {
+    "initial_delay_seconds": 60,
+    "period_seconds": 30,
+    "port": 1337
+  },
+  "parameters": [],
+  "tags": [
+    "kiunit",
+    "open-source",
+    "automation"
+  ],
+  "env_vars": {
+    "fixed": {},
+    "generated": [],
+    "configurable": []
+  }
+}

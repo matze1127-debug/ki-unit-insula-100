@@ -1,0 +1,226 @@
+{
+  "name": "OpenProject Community",
+  "code": "kiunit-openproject",
+  "type": "application",
+  "version": "2026.12.4",
+  "versionLockMode": "strict",
+  "description": "Projektplanung, Arbeitspakete, Gantt-Diagramme, Aufgaben und Teamzusammenarbeit.",
+  "url": "https://github.com/opf/openproject",
+  "documentation": "https://www.openproject.org/docs/installation-and-operations/installation/docker-compose/",
+  "category": "productivity",
+  "tenancy": [
+    "single-tenant"
+  ],
+  "components": [
+    {
+      "name": "database",
+      "type": "deployment",
+      "image": "postgres:17-alpine@sha256:f9cf3e1f0066f0eb0c48707d864f0ac5941e9ff454a072077d97a4d278d07d73",
+      "ports": [
+        {
+          "port": 5432,
+          "protocol": "TCP"
+        }
+      ],
+      "volumes": [
+        "database"
+      ],
+      "resourceShare": {
+        "weight": 30,
+        "minCpu": "100m",
+        "minMemory": "128Mi"
+      },
+      "database": "postgresql"
+    },
+    {
+      "name": "cache",
+      "type": "deployment",
+      "image": "memcached:1.6-alpine@sha256:084fb554292d1447bc2c68b80c2331b98834514f56c866bc21a61be3c2ee376d",
+      "ports": [
+        {
+          "port": 11211,
+          "protocol": "TCP"
+        }
+      ],
+      "volumes": [],
+      "resourceShare": {
+        "weight": 30,
+        "minCpu": "100m",
+        "minMemory": "128Mi"
+      }
+    },
+    {
+      "name": "bootstrap",
+      "type": "job",
+      "image": "openproject/openproject:17-slim@sha256:ab00f7b66207ba98b92f8d02a420e1003bb08c74ca5f698ac5b4e79d9d5910ea",
+      "ports": [],
+      "volumes": [
+        "assets"
+      ],
+      "resourceShare": {
+        "weight": 30,
+        "minCpu": "100m",
+        "minMemory": "128Mi"
+      },
+      "command": [
+        "/bin/bash",
+        "-ec",
+        "set -o pipefail\nruby -rpg -e 'connected=false; 120.times do; begin; PG.connect(ENV.fetch(\"DATABASE_URL\")).close; connected=true; break; rescue PG::Error; sleep 3; end; end; abort \"Database unavailable\" unless connected'\n./docker/prod/entrypoint-slim.sh ./docker/prod/seeder\ntouch /var/openproject/assets/.kiunit-bootstrap-v1"
+      ]
+    },
+    {
+      "name": "web",
+      "type": "deployment",
+      "image": "openproject/openproject:17-slim@sha256:ab00f7b66207ba98b92f8d02a420e1003bb08c74ca5f698ac5b4e79d9d5910ea",
+      "ports": [
+        {
+          "port": 8080,
+          "protocol": "TCP",
+          "ingress": true
+        }
+      ],
+      "volumes": [
+        "assets"
+      ],
+      "resourceShare": {
+        "weight": 100,
+        "minCpu": "100m",
+        "minMemory": "128Mi"
+      },
+      "command": [
+        "/bin/bash",
+        "-ec",
+        "until [ -f /var/openproject/assets/.kiunit-bootstrap-v1 ]; do sleep 3; done\nexec ./docker/prod/entrypoint-slim.sh ./docker/prod/web"
+      ]
+    },
+    {
+      "name": "worker",
+      "type": "deployment",
+      "image": "openproject/openproject:17-slim@sha256:ab00f7b66207ba98b92f8d02a420e1003bb08c74ca5f698ac5b4e79d9d5910ea",
+      "ports": [],
+      "volumes": [
+        "assets"
+      ],
+      "resourceShare": {
+        "weight": 30,
+        "minCpu": "100m",
+        "minMemory": "128Mi"
+      },
+      "command": [
+        "/bin/bash",
+        "-ec",
+        "until [ -f /var/openproject/assets/.kiunit-bootstrap-v1 ]; do sleep 3; done\nexec ./docker/prod/entrypoint-slim.sh ./docker/prod/worker"
+      ]
+    },
+    {
+      "name": "cron",
+      "type": "deployment",
+      "image": "openproject/openproject:17-slim@sha256:ab00f7b66207ba98b92f8d02a420e1003bb08c74ca5f698ac5b4e79d9d5910ea",
+      "ports": [],
+      "volumes": [
+        "assets"
+      ],
+      "resourceShare": {
+        "weight": 30,
+        "minCpu": "100m",
+        "minMemory": "128Mi"
+      },
+      "command": [
+        "/bin/bash",
+        "-ec",
+        "until [ -f /var/openproject/assets/.kiunit-bootstrap-v1 ]; do sleep 3; done\nexec ./docker/prod/entrypoint-slim.sh ./docker/prod/cron"
+      ]
+    }
+  ],
+  "networking": {
+    "ingress_ports": [
+      {
+        "port": 443,
+        "protocol": "TCP",
+        "tls": true
+      }
+    ],
+    "host_ports": [],
+    "websocket": true
+  },
+  "volumes": [
+    {
+      "local_path": "database",
+      "container_path": "/var/lib/postgresql/data",
+      "description": "PostgreSQL-Daten"
+    },
+    {
+      "local_path": "assets",
+      "container_path": "/var/openproject/assets",
+      "description": "Anhänge, Projektdateien und Bootstrap-Marker"
+    }
+  ],
+  "resources": {
+    "minimum": {
+      "cpu": "1",
+      "memory": "4Gi",
+      "storage": "10Gi"
+    },
+    "recommended": {
+      "cpu": "2",
+      "memory": "8Gi",
+      "storage": "30Gi"
+    }
+  },
+  "health_check": {
+    "port": 8080,
+    "path": "/health_checks/default",
+    "initial_delay_seconds": 300,
+    "period_seconds": 30
+  },
+  "parameters": [
+    {
+      "key": "OPENPROJECT_HOST__NAME",
+      "label": "Öffentlicher Hostname",
+      "type": "string",
+      "required": true,
+      "description": "Hostname der Insula-Domain ohne https:// und ohne Pfad."
+    },
+    {
+      "key": "OPENPROJECT_SEED__ADMIN__USER__MAIL",
+      "label": "Administrator: E-Mail",
+      "type": "string",
+      "required": true,
+      "description": ""
+    }
+  ],
+  "env_vars": {
+    "fixed": {
+      "POSTGRES_DB": "openproject",
+      "POSTGRES_USER": "openproject",
+      "PGDATA": "/var/lib/postgresql/data/pgdata",
+      "DATABASE_URL": "postgres://openproject:{{ENV_URLSAFE:POSTGRES_PASSWORD}}@{{SERVICE:database}}:5432/openproject?pool=20&encoding=unicode&reconnect=true",
+      "OPENPROJECT_HTTPS": "true",
+      "OPENPROJECT_HSTS": "true",
+      "OPENPROJECT_RAILS__CACHE__STORE": "memcache",
+      "OPENPROJECT_CACHE__MEMCACHE__SERVER": "{{SERVICE:cache}}:11211",
+      "OPENPROJECT_COLLABORATIVE__EDITING__HOCUSPOCUS__URL": "",
+      "OPENPROJECT_SELF__REGISTRATION": "0",
+      "OPENPROJECT_SEED__ADMIN__USER__PASSWORD__RESET": "true",
+      "OPENPROJECT_SEED_ADMIN_USER_PASSWORD": "{{ENV:OPENPROJECT_SEED__ADMIN__USER__PASSWORD}}",
+      "OPENPROJECT_SEED_ADMIN_USER_MAIL": "{{ENV:OPENPROJECT_SEED__ADMIN__USER__MAIL}}",
+      "RAILS_MIN_THREADS": "2",
+      "RAILS_MAX_THREADS": "8"
+    },
+    "generated": [
+      "POSTGRES_PASSWORD",
+      "SECRET_KEY_BASE",
+      "OPENPROJECT_SEED__ADMIN__USER__PASSWORD"
+    ],
+    "configurable": [
+      "OPENPROJECT_HOST__NAME",
+      "OPENPROJECT_SEED__ADMIN__USER__MAIL"
+    ]
+  },
+  "tags": [
+    "ki-unit",
+    "open-source",
+    "enterprise",
+    "openproject"
+  ]
+}

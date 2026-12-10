@@ -1,0 +1,120 @@
+{
+  "name": "IBM ContextForge",
+  "code": "kiunit-contextforge",
+  "type": "application",
+  "version": "2026.12.4",
+  "versionLockMode": "strict",
+  "description": "Eigener MCP-Gateway mit Verwaltung, Benutzern, verschlüsselten Verbindungsdaten und freigebbaren virtuellen MCP-Servern.",
+  "url": "https://github.com/IBM/mcp-context-forge",
+  "documentation": "https://github.com/IBM/mcp-context-forge",
+  "category": "productivity",
+  "tenancy": [
+    "single-tenant"
+  ],
+  "components": [
+    {
+      "name": "app",
+      "type": "deployment",
+      "image": "ghcr.io/ibm/mcp-context-forge:latest@sha256:63eaf2348f4008ba5427dd2e52da7321dcfb4f89b97ddbfef111deb8f6e41ef2",
+      "ports": [
+        {
+          "port": 4444,
+          "protocol": "TCP",
+          "ingress": true
+        }
+      ],
+      "volumes": [
+        "data"
+      ]
+    }
+  ],
+  "networking": {
+    "ingress_ports": [
+      {
+        "port": 443,
+        "protocol": "TCP",
+        "tls": true
+      }
+    ],
+    "host_ports": [],
+    "websocket": true,
+    "notes": "Nur den geschützten app-Service veröffentlichen. Interne Komponenten erhalten keine Ingress-Route. TLS stellt Insula bereit."
+  },
+  "volumes": [
+    {
+      "local_path": "data",
+      "container_path": "/data"
+    }
+  ],
+  "resources": {
+    "minimum": {
+      "cpu": "0.5",
+      "memory": "512Mi",
+      "storage": "15Gi"
+    },
+    "recommended": {
+      "cpu": "2",
+      "memory": "3Gi",
+      "storage": "15Gi"
+    }
+  },
+  "health_check": {
+    "initial_delay_seconds": 60,
+    "period_seconds": 30,
+    "port": 4444
+  },
+  "parameters": [
+    {
+      "key": "PLATFORM_ADMIN_EMAIL",
+      "label": "Administrator-E-Mail",
+      "type": "string",
+      "required": true
+    },
+    {
+      "key": "APP_DOMAIN",
+      "label": "Vollständige öffentliche HTTPS-Basisadresse",
+      "type": "string",
+      "required": true
+    }
+  ],
+  "tags": [
+    "kiunit",
+    "open-source",
+    "productivity",
+    "ai-wissen"
+  ],
+  "env_vars": {
+    "fixed": {
+      "HOST": "0.0.0.0",
+      "DATABASE_URL": "sqlite:////data/mcp.db",
+      "CACHE_TYPE": "memory",
+      "MCPGATEWAY_UI_ENABLED": "true",
+      "MCPGATEWAY_ADMIN_API_ENABLED": "true",
+      "MCP_CLIENT_AUTH_ENABLED": "true",
+      "EMAIL_AUTH_ENABLED": "true",
+      "AUTH_REQUIRED": "true",
+      "PUBLIC_REGISTRATION_ENABLED": "false",
+      "MCPGATEWAY_SKIP_MIGRATIONS": "false",
+      "SECURE_COOKIES": "true",
+      "CSRF_COOKIE_SECURE": "true",
+      "CSRF_TRUSTED_ORIGINS": "[\"{{ENV:APP_DOMAIN}}\"]",
+      "FORWARDED_ALLOW_IPS": "*",
+      "PASSWORD_REQUIRE_UPPERCASE": "false",
+      "PASSWORD_REQUIRE_LOWERCASE": "false",
+      "PASSWORD_REQUIRE_SPECIAL": "false",
+      "SSRF_ALLOW_PRIVATE_NETWORKS": "true",
+      "SSRF_ALLOW_LOCALHOST": "false"
+    },
+    "generated": [
+      "JWT_SECRET_KEY",
+      "AUTH_ENCRYPTION_SECRET",
+      "PLATFORM_ADMIN_PASSWORD",
+      "DEFAULT_USER_PASSWORD",
+      "CSRF_SECRET_KEY"
+    ],
+    "configurable": [
+      "PLATFORM_ADMIN_EMAIL",
+      "APP_DOMAIN"
+    ]
+  }
+}

@@ -1,0 +1,206 @@
+{
+  "name": "Jitsi Meet Videokonferenzen",
+  "code": "kiunit-jitsi-meet",
+  "type": "application",
+  "version": "stable-11248-3",
+  "description": "Selbst gehostete Videokonferenzen mit vier Jitsi-Diensten. JVB benoetigt echten UDP-10000-Port samt Advertise-IP.",
+  "url": "https://jitsi.github.io/handbook/docs/devops-guide/devops-guide-docker/",
+  "documentation": "https://jitsi.github.io/handbook/docs/devops-guide/devops-guide-docker/",
+  "category": "communication",
+  "tenancy": [
+    "single-tenant"
+  ],
+  "components": [
+    {
+      "name": "web",
+      "type": "deployment",
+      "image": "ghcr.io/jitsi/web:stable-11248-3@sha256:f2b3f749deb9b9d6d5b96cba50dc67f9c23a218af4fa13c63a7f17812ce4e147",
+      "ports": [
+        {
+          "port": 80,
+          "protocol": "TCP",
+          "ingress": true
+        }
+      ],
+      "volumes": [
+        "web-config",
+        "web-transcripts"
+      ],
+      "resourceShare": {
+        "weight": 1,
+        "minCpu": "100m",
+        "minMemory": "128Mi"
+      }
+    },
+    {
+      "name": "prosody",
+      "type": "deployment",
+      "image": "ghcr.io/jitsi/prosody:stable-11248-3@sha256:3f1943334f2c07244d2f2ec582fa7b59e226d461ef97db267f0a92cbba13b968",
+      "ports": [
+        {
+          "port": 5222,
+          "protocol": "TCP",
+          "ingress": false
+        }
+      ],
+      "volumes": [
+        "prosody-config"
+      ],
+      "resourceShare": {
+        "weight": 1,
+        "minCpu": "100m",
+        "minMemory": "128Mi"
+      }
+    },
+    {
+      "name": "jicofo",
+      "type": "deployment",
+      "image": "ghcr.io/jitsi/jicofo:stable-11248-3@sha256:b934149573661e2d8e020e47bd81521263a7289de5fb38ba7da95d5b70933cd2",
+      "ports": [],
+      "volumes": [
+        "jicofo-config"
+      ],
+      "resourceShare": {
+        "weight": 1,
+        "minCpu": "100m",
+        "minMemory": "128Mi"
+      }
+    },
+    {
+      "name": "jvb",
+      "type": "deployment",
+      "image": "ghcr.io/jitsi/jvb:stable-11248-3@sha256:d8e100c3573d0935aaa93b02daaa7f74d172042f2518c5f7e6036125c1d4ba7e",
+      "ports": [
+        {
+          "port": 10000,
+          "protocol": "UDP",
+          "ingress": false
+        }
+      ],
+      "volumes": [
+        "jvb-config"
+      ],
+      "resourceShare": {
+        "weight": 1,
+        "minCpu": "100m",
+        "minMemory": "128Mi"
+      }
+    }
+  ],
+  "networking": {
+    "ingress_ports": [
+      {
+        "port": 443,
+        "protocol": "TCP",
+        "tls": true
+      }
+    ],
+    "host_ports": [
+      {
+        "component": "jvb",
+        "port": 10000,
+        "protocol": "UDP"
+      }
+    ],
+    "websocket": true,
+    "notes": "Jitsi stable-11248-3 ist auf immutable Digests gepinnt. HTTPS ueber Insula; JVB benoetigt zusaetzlich UDP 10000 und eine korrekte advertised IP. Dieser Netzwerkpfad ist live zu testen."
+  },
+  "volumes": [
+    {
+      "local_path": "web-config",
+      "container_path": "/config",
+      "description": "Webkonfiguration"
+    },
+    {
+      "local_path": "web-transcripts",
+      "container_path": "/usr/share/jitsi-meet/transcripts",
+      "description": "Transkripte"
+    },
+    {
+      "local_path": "prosody-config",
+      "container_path": "/config",
+      "description": "XMPP-Konfiguration"
+    },
+    {
+      "local_path": "jicofo-config",
+      "container_path": "/config",
+      "description": "Videokonferenzkoordination"
+    },
+    {
+      "local_path": "jvb-config",
+      "container_path": "/config",
+      "description": "Video-Bridge-Konfiguration"
+    }
+  ],
+  "resources": {
+    "minimum": {
+      "cpu": "1",
+      "memory": "1Gi",
+      "storage": "5Gi"
+    },
+    "recommended": {
+      "cpu": "4",
+      "memory": "8Gi",
+      "storage": "30Gi"
+    }
+  },
+  "health_check": {
+    "port": 80,
+    "initial_delay_seconds": 90,
+    "period_seconds": 30
+  },
+  "parameters": [
+    {
+      "key": "JITSI_DOMAIN",
+      "label": "Jitsi Domain ohne Protokoll",
+      "type": "string",
+      "required": true
+    },
+    {
+      "key": "JVB_PUBLIC_IP",
+      "label": "Oeffentliche IP des UDP-10000-Endpunkts",
+      "type": "string",
+      "required": true
+    }
+  ],
+  "tags": [
+    "kiunit",
+    "source-verified",
+    "new-manifest",
+    "not-live-tested",
+    "udp-10000-required",
+    "integration-test-required"
+  ],
+  "env_vars": {
+    "fixed": {
+      "PUBLIC_URL": "https://{{ENV:JITSI_DOMAIN}}",
+      "TZ": "Europe/Berlin",
+      "XMPP_DOMAIN": "meet.jitsi",
+      "XMPP_AUTH_DOMAIN": "auth.meet.jitsi",
+      "XMPP_MUC_DOMAIN": "muc.meet.jitsi",
+      "XMPP_INTERNAL_MUC_DOMAIN": "internal-muc.meet.jitsi",
+      "XMPP_GUEST_DOMAIN": "guest.meet.jitsi",
+      "XMPP_RECORDER_DOMAIN": "recorder.meet.jitsi",
+      "JICOFO_AUTH_USER": "focus",
+      "JVB_AUTH_USER": "jvb",
+      "JVB_BREWERY_MUC": "jvbbrewery",
+      "JVB_PORT": "10000",
+      "JVB_ADVERTISE_IPS": "{{ENV:JVB_PUBLIC_IP}}",
+      "ENABLE_AUTH": "0",
+      "ENABLE_GUESTS": "1",
+      "ENABLE_XMPP_WEBSOCKET": "1",
+      "ENABLE_COLIBRI_WEBSOCKET": "1",
+      "DISABLE_HTTPS": "1",
+      "ENABLE_LETSENCRYPT": "0"
+    },
+    "generated": [
+      "JICOFO_AUTH_PASSWORD",
+      "JVB_AUTH_PASSWORD",
+      "JICOFO_COMPONENT_SECRET"
+    ],
+    "configurable": [
+      "JITSI_DOMAIN",
+      "JVB_PUBLIC_IP"
+    ]
+  }
+}

@@ -1,0 +1,138 @@
+{
+  "name": "OpenAPI MCP Adapter",
+  "code": "kiunit-openapi-mcp",
+  "type": "application",
+  "version": "2026.12.4",
+  "versionLockMode": "strict",
+  "description": "Ein begrenzter, authentifizierter MCP-Zugang zu einer vorhandenen OpenAPI-3-Schnittstelle pro Kundeninstanz.",
+  "url": "https://insula-unternehmens-katalog.augustinuswe-0114.chatgpt.site/integrations/openapi-mcp/server.py",
+  "documentation": "https://insula-unternehmens-katalog.augustinuswe-0114.chatgpt.site/integrations/openapi-mcp/README.md",
+  "category": "automation",
+  "tenancy": [
+    "single-tenant"
+  ],
+  "components": [
+    {
+      "name": "app",
+      "type": "deployment",
+      "image": "python:3.12-bookworm@sha256:5f0cc9bc924d72614831d2b1575de5d7c4114609a0d42ca60dfc2f0abca10dd6",
+      "ports": [
+        {
+          "port": 8000,
+          "protocol": "TCP",
+          "ingress": true
+        }
+      ],
+      "volumes": [
+        "packages"
+      ],
+      "command": [
+        "python",
+        "-c",
+        "import base64,json,os,subprocess,sys\nfrom pathlib import Path\nroot=Path('/opt/kiunit-openapi');root.mkdir(parents=True,exist_ok=True)\nfiles={'server.py': 'IyEvdXNyL2Jpbi9lbnYgcHl0aG9uMwoiIiJPcmlnaW5hbCBLSSBVbml0IE9wZW5BUEktdG8tTUNQIGFkYXB0ZXIsIE1JVCBsaWNlbnNlZC4KClJ1biBvbmNlIHBlciBhcHAvY3VzdG9tZXIsIHdpdGggYW4gZXhwbGljaXQgT3BlbkFQSSAzIGRvY3VtZW50IGFuZCBhIHNjb3BlZAp1cHN0cmVhbSBjcmVkZW50aWFsLiBUaGlzIGlzIGFuIGludGVncmF0aW9uIHRvb2wsIG5vdCBhIHVuaXZlcnNhbCBhcHAgZHJpdmVyLgoiIiIKaW1wb3J0IGNvcHkKaW1wb3J0IGpzb24KaW1wb3J0IG9zCmZyb20gcGF0aGxpYiBpbXBvcnQgUGF0aApmcm9tIHVybGxpYi5wYXJzZSBpbXBvcnQgdXJscGFyc2UKCmltcG9ydCBodHRweDIKZnJvbSBmYXN0bWNwIGltcG9ydCBGYXN0TUNQCmZyb20gZmFzdG1jcC5zZXJ2ZXIuYXV0aCBpbXBvcnQgU3RhdGljVG9rZW5WZXJpZmllcgoKTUVUSE9EUyA9IHsnZ2V0JywgJ3Bvc3QnLCAncHV0JywgJ3BhdGNoJywgJ2RlbGV0ZScsICdoZWFkJywgJ29wdGlvbnMnLCAndHJhY2UnfQoKZGVmIG9yaWdpbih1cmwpOgogICAgcCA9IHVybHBhcnNlKHVybCkKICAgIGlmIHAuc2NoZW1lIG5vdCBpbiAoJ2h0dHAnLCAnaHR0cHMnKSBvciBub3QgcC5ob3N0bmFtZSBvciBwLnVzZXJuYW1lIG9yIHAucGFzc3dvcmQgb3IgcC5mcmFnbWVudDoKICAgICAgICByYWlzZSBWYWx1ZUVycm9yKCdBUEkgVVJMIG11c3QgYmUgaHR0cChzKSwgd2l0aCBhIGhvc3RuYW1lIGFuZCBubyBjcmVkZW50aWFscyBvciBmcmFnbWVudCcpCiAgICByZXR1cm4gcC5zY2hlbWUsIHAuaG9zdG5hbWUubG93ZXIoKSwgcC5wb3J0IG9yICg0NDMgaWYgcC5zY2hlbWUgPT0gJ2h0dHBzJyBlbHNlIDgwKQoKZGVmIGN1cmF0ZV9zcGVjKHNwZWMsIGFwaV91cmwsIG9wZXJhdGlvbl9pZHM9Tm9uZSwgYWxsb3dfd3JpdGVzPUZhbHNlKToKICAgICIiIktlZXAgdGhlIGV4cGxpY2l0IG9wZXJhdGlvbiBhbGxvd2xpc3Q7IGRpc2FibGUgbXV0YXRpb25zIGJ5IGRlZmF1bHQuIiIiCiAgICBvcmlnaW4oYXBpX3VybCkKICAgIGlmIG5vdCBzdHIoc3BlYy5nZXQoJ29wZW5hcGknLCAnJykpLnN0YXJ0c3dpdGgoJzMuJyk6CiAgICAgICAgcmFpc2UgVmFsdWVFcnJvcignT25seSBPcGVuQVBJIDMgaXMgc3VwcG9ydGVkLiBDb252ZXJ0IFN3YWdnZXIgMiBzZXBhcmF0ZWx5IGFuZCByZXZpZXcgaXQgZmlyc3QuJykKICAgIHJlc3VsdCA9IGNvcHkuZGVlcGNvcHkoc3BlYykKICAgICMgRXh0ZXJuYWwgcmVmZXJlbmNlcyBhbmQgcGVyLW9wZXJhdGlvbiBhbHRlcm5hdGUgc2VydmVycyBtdXN0IG5vdCByZWRpcmVjdAogICAgIyBhbiBhdXRoZW50aWNhdGVkIGNsaWVudCBhd2F5IGZyb20gdGhlIGFkbWluaXN0cmF0aXZlbHkgY29uZmlndXJlZCBhcHAuCiAgICBkZWYgY2xlYW4odmFsdWUpOgogICAgICAgIGlmIGlzaW5zdGFuY2UodmFsdWUsIGRpY3QpOgogICAgICAgICAgICBpZiAnJHJlZicgaW4gdmFsdWUgYW5kIG5vdCBzdHIodmFsdWVbJyRyZWYnXSkuc3RhcnRzd2l0aCgnIy8nKToKICAgICAgICAgICAgICAgIHJhaXNlIFZhbHVlRXJyb3IoJ0V4dGVybmFsIHNjaGVtYSByZWZlcmVuY2VzIGFyZSBub3Qgc3VwcG9ydGVkJykKICAgICAgICAgICAgdmFsdWUucG9wKCdzZXJ2ZXJzJywgTm9uZSkKICAgICAgICAgICAgdmFsdWUucG9wKCdjYWxsYmFja3MnLCBOb25lKQogICAgICAgICAgICBmb3IgdiBpbiB2YWx1ZS52YWx1ZXMoKTogY2xlYW4odikKICAgICAgICBlbGlmIGlzaW5zdGFuY2UodmFsdWUsIGxpc3QpOgogICAgICAgICAgICBmb3IgdiBpbiB2YWx1ZTogY2xlYW4odikKICAgIGNsZWFuKHJlc3VsdCkKICAgIHJlc3VsdC5wb3AoJ3dlYmhvb2tzJywgTm9uZSkKICAgIGtlcHQgPSB7fQogICAgc2VlbiA9IHNldCgpCiAgICBmb3IgcGF0aCwgb3BlcmF0aW9ucyBpbiByZXN1bHQuZ2V0KCdwYXRocycsIHt9KS5pdGVtcygpOgogICAgICAgIGlmIG5vdCBwYXRoLnN0YXJ0c3dpdGgoJy8nKSBvciBwYXRoLnN0YXJ0c3dpdGgoJy8vJykgb3IgJy4uJyBpbiBwYXRoLnNwbGl0KCcvJyk6CiAgICAgICAgICAgIHJhaXNlIFZhbHVlRXJyb3IoJ0ludmFsaWQgQVBJIHBhdGggaW4gc2NoZW1hJykKICAgICAgICBzZWxlY3RlZCA9IHtrOnYgZm9yIGssdiBpbiBvcGVyYXRpb25zLml0ZW1zKCkgaWYgayBub3QgaW4gTUVUSE9EU30KICAgICAgICBmb3IgbWV0aG9kLCBvcGVyYXRpb24gaW4gb3BlcmF0aW9ucy5pdGVtcygpOgogICAgICAgICAgICBpZiBtZXRob2Qgbm90IGluIE1FVEhPRFM6IGNvbnRpbnVlCiAgICAgICAgICAgIG9wX2lkID0gb3BlcmF0aW9uLmdldCgnb3BlcmF0aW9uSWQnKQogICAgICAgICAgICBpZiBub3Qgb3BfaWQ6IGNvbnRpbnVlCiAgICAgICAgICAgIGlmIG9wZXJhdGlvbl9pZHMgaXMgbm90IE5vbmUgYW5kIG9wX2lkIG5vdCBpbiBvcGVyYXRpb25faWRzOiBjb250aW51ZQogICAgICAgICAgICBpZiBub3QgYWxsb3dfd3JpdGVzIGFuZCBtZXRob2Qgbm90IGluICgnZ2V0JywgJ2hlYWQnKTogY29udGludWUKICAgICAgICAgICAgc2VsZWN0ZWRbbWV0aG9kXSA9IG9wZXJhdGlvbgogICAgICAgICAgICBzZWVuLmFkZChvcF9pZCkKICAgICAgICBpZiBhbnkobSBpbiBzZWxlY3RlZCBmb3IgbSBpbiBNRVRIT0RTKToga2VwdFtwYXRoXSA9IHNlbGVjdGVkCiAgICBpZiBub3Qga2VwdDoKICAgICAgICByYWlzZSBWYWx1ZUVycm9yKCdObyBwZXJtaXR0ZWQgb3BlcmF0aW9ucyByZW1haW47IHZlcmlmeSB0aGUgcHJvZmlsZSBhZ2FpbnN0IHRoZSBhY3R1YWwgYXBwIHNjaGVtYScpCiAgICByZXN1bHRbJ3BhdGhzJ10gPSBrZXB0CiAgICByZXN1bHRbJ3NlcnZlcnMnXSA9IFt7J3VybCc6IGFwaV91cmwucnN0cmlwKCcvJyl9XQogICAgcmV0dXJuIHJlc3VsdAoKZGVmIGJ1aWxkX3NlcnZlcihzcGVjLCBhcGlfdXJsLCAqLCBhcGlfdG9rZW49JycsIGF1dGhfaGVhZGVyPSdBdXRob3JpemF0aW9uJywgYXV0aF9wcmVmaXg9J0JlYXJlciAnLAogICAgICAgICAgICAgICAgIG9wZXJhdGlvbl9pZHM9Tm9uZSwgYWxsb3dfd3JpdGVzPUZhbHNlLCBjYWxsZXJfdG9rZW49Tm9uZSwgY2xpZW50PU5vbmUpOgogICAgY3VyYXRlZCA9IGN1cmF0ZV9zcGVjKHNwZWMsIGFwaV91cmwsIG9wZXJhdGlvbl9pZHMsIGFsbG93X3dyaXRlcykKICAgIGlmIGNhbGxlcl90b2tlbiBpcyBub3QgTm9uZSBhbmQgbGVuKGNhbGxlcl90b2tlbik8MzI6CiAgICAgICAgcmFpc2UgVmFsdWVFcnJvcignTUNQX1RPS0VOIG11c3QgY29udGFpbiBhdCBsZWFzdCAzMiBjaGFyYWN0ZXJzJykKICAgIGlmICdccicgaW4gYXV0aF9oZWFkZXIgb3IgJ1xuJyBpbiBhdXRoX2hlYWRlciBvciAnOicgaW4gYXV0aF9oZWFkZXI6CiAgICAgICAgcmFpc2UgVmFsdWVFcnJvcignSW52YWxpZCB1cHN0cmVhbSBhdXRoZW50aWNhdGlvbiBoZWFkZXInKQogICAgaGVhZGVycyA9IHthdXRoX2hlYWRlcjogYXV0aF9wcmVmaXggKyBhcGlfdG9rZW59IGlmIGFwaV90b2tlbiBlbHNlIHt9CiAgICBpZiBjbGllbnQgaXMgTm9uZToKICAgICAgICBjbGllbnQ9aHR0cHgyLkFzeW5jQ2xpZW50KGJhc2VfdXJsPWFwaV91cmwucnN0cmlwKCcvJyksaGVhZGVycz1oZWFkZXJzLHRpbWVvdXQ9NjAsZm9sbG93X3JlZGlyZWN0cz1GYWxzZSkKICAgIGF1dGggPSBOb25lCiAgICBpZiBjYWxsZXJfdG9rZW46CiAgICAgICAgYXV0aD1TdGF0aWNUb2tlblZlcmlmaWVyKHRva2Vucz17Y2FsbGVyX3Rva2VuOnsnY2xpZW50X2lkJzona2ktdW5pdCcsJ3Njb3Blcyc6WydhcHA6YWNjZXNzJ119fSxyZXF1aXJlZF9zY29wZXM9WydhcHA6YWNjZXNzJ10pCiAgICByZXR1cm4gRmFzdE1DUC5mcm9tX29wZW5hcGkoCiAgICAgICAgb3BlbmFwaV9zcGVjPWN1cmF0ZWQsIGNsaWVudD1jbGllbnQsIG5hbWU9b3MuZ2V0ZW52KCdNQ1BfTkFNRScsJ0tJIFVuaXQgQXBwIEFQSScpLAogICAgICAgIGF1dGg9YXV0aCwgZm9yd2FyZF9jbGllbnRfaGVhZGVycz1GYWxzZSwgbWFza19lcnJvcl9kZXRhaWxzPVRydWUsCiAgICApCgpkZWYgbG9hZF9zcGVjKGFwaV91cmwsIGhlYWRlcnMpOgogICAgcGF0aD1vcy5nZXRlbnYoJ09QRU5BUElfRklMRScpCiAgICBpZiBwYXRoOgogICAgICAgIGRhdGE9UGF0aChwYXRoKS5yZWFkX2J5dGVzKCkKICAgIGVsc2U6CiAgICAgICAgdXJsPW9zLmVudmlyb25bJ09QRU5BUElfVVJMJ10KICAgICAgICBpZiBvcmlnaW4odXJsKSE9b3JpZ2luKGFwaV91cmwpOgogICAgICAgICAgICByYWlzZSBWYWx1ZUVycm9yKCdPUEVOQVBJX1VSTCBtdXN0IGhhdmUgdGhlIHNhbWUgb3JpZ2luIGFzIEFQSV9CQVNFX1VSTDsgdXNlIGEgcmV2aWV3ZWQgbG9jYWwgZmlsZSBvdGhlcndpc2UnKQogICAgICAgIHdpdGggaHR0cHgyLkNsaWVudCh0aW1lb3V0PTYwLGZvbGxvd19yZWRpcmVjdHM9RmFsc2UsaGVhZGVycz1oZWFkZXJzKSBhcyBjbGllbnQ6CiAgICAgICAgICAgIHdpdGggY2xpZW50LnN0cmVhbSgnR0VUJyx1cmwpIGFzIHJlc3BvbnNlOgogICAgICAgICAgICAgICAgcmVzcG9uc2UucmFpc2VfZm9yX3N0YXR1cygpCiAgICAgICAgICAgICAgICBwYXJ0cz1bXTsgc2l6ZT0wCiAgICAgICAgICAgICAgICBmb3IgcGFydCBpbiByZXNwb25zZS5pdGVyX2J5dGVzKCk6CiAgICAgICAgICAgICAgICAgICAgc2l6ZSs9bGVuKHBhcnQpCiAgICAgICAgICAgICAgICAgICAgaWYgc2l6ZT44KjEwMjQqMTAyNDogcmFpc2UgVmFsdWVFcnJvcignT3BlbkFQSSBzY2hlbWEgZXhjZWVkcyA4IE1pQicpCiAgICAgICAgICAgICAgICAgICAgcGFydHMuYXBwZW5kKHBhcnQpCiAgICAgICAgICAgICAgICBkYXRhPWInJy5qb2luKHBhcnRzKQogICAgaWYgbGVuKGRhdGEpPjgqMTAyNCoxMDI0OiByYWlzZSBWYWx1ZUVycm9yKCdPcGVuQVBJIHNjaGVtYSBleGNlZWRzIDggTWlCJykKICAgIHJldHVybiBqc29uLmxvYWRzKGRhdGEpCgpkZWYgbWFpbigpOgogICAgYXBpX3VybD1vcy5lbnZpcm9uWydBUElfQkFTRV9VUkwnXQogICAgb3JpZ2luKGFwaV91cmwpCiAgICB0b2tlbj1vcy5nZXRlbnYoJ0FQSV9UT0tFTicsJycpCiAgICBoZWFkZXI9b3MuZ2V0ZW52KCdBUElfQVVUSF9IRUFERVInLCdBdXRob3JpemF0aW9uJykKICAgIHByZWZpeD1vcy5nZXRlbnYoJ0FQSV9BVVRIX1BSRUZJWCcsJ0JlYXJlciAnKQogICAgcHJvZmlsZV9maWxlPW9zLmdldGVudignTUNQX1BST0ZJTEUnKQogICAgaWRzPU5vbmUKICAgIGlmIHByb2ZpbGVfZmlsZToKICAgICAgICBwcm9maWxlPWpzb24ubG9hZHMoUGF0aChwcm9maWxlX2ZpbGUpLnJlYWRfdGV4dCgpKQogICAgICAgIGlkcz1zZXQocHJvZmlsZVsnb3BlcmF0aW9uSWRzJ10pCiAgICAgICAgaWYgbm90IGlkczogcmFpc2UgVmFsdWVFcnJvcignQW4gZW1wdHkgb3BlcmF0aW9uIGFsbG93bGlzdCBpcyBub3QgYSBjb25maWd1cmVkIHByb2ZpbGUnKQogICAgdHJhbnNwb3J0PW9zLmdldGVudignTUNQX1RSQU5TUE9SVCcsJ3N0ZGlvJykKICAgIGNhbGxlcj1vcy5nZXRlbnYoJ01DUF9UT0tFTicpCiAgICBpZiB0cmFuc3BvcnQhPSdzdGRpbycgYW5kIG5vdCBjYWxsZXI6CiAgICAgICAgcmFpc2UgVmFsdWVFcnJvcignU2V0IE1DUF9UT0tFTiBiZWZvcmUgZXhwb3NpbmcgdGhlIGFkYXB0ZXIgb3ZlciBIVFRQJykKICAgIHNwZWM9bG9hZF9zcGVjKGFwaV91cmwse2hlYWRlcjpwcmVmaXgrdG9rZW59IGlmIHRva2VuIGVsc2Uge30pCiAgICBzZXJ2ZXI9YnVpbGRfc2VydmVyKHNwZWMsYXBpX3VybCxhcGlfdG9rZW49dG9rZW4sYXV0aF9oZWFkZXI9aGVhZGVyLGF1dGhfcHJlZml4PXByZWZpeCwKICAgICAgICBvcGVyYXRpb25faWRzPWlkcyxhbGxvd193cml0ZXM9b3MuZ2V0ZW52KCdNQ1BfQUxMT1dfV1JJVEVTJywnZmFsc2UnKS5sb3dlcigpPT0ndHJ1ZScsY2FsbGVyX3Rva2VuPWNhbGxlcikKICAgIGlmIHRyYW5zcG9ydD09J3N0ZGlvJzogc2VydmVyLnJ1bih0cmFuc3BvcnQ9J3N0ZGlvJyxzaG93X2Jhbm5lcj1GYWxzZSkKICAgIGVsaWYgdHJhbnNwb3J0PT0naHR0cCc6CiAgICAgICAgc2VydmVyLnJ1bih0cmFuc3BvcnQ9J2h0dHAnLGhvc3Q9b3MuZ2V0ZW52KCdNQ1BfSE9TVCcsJzEyNy4wLjAuMScpLHBvcnQ9aW50KG9zLmdldGVudignTUNQX1BPUlQnLCc4MDAwJykpLHBhdGg9Jy9tY3AnLHNob3dfYmFubmVyPUZhbHNlKQogICAgZWxzZTogcmFpc2UgVmFsdWVFcnJvcignTUNQX1RSQU5TUE9SVCBtdXN0IGJlIHN0ZGlvIG9yIGh0dHAnKQoKaWYgX19uYW1lX189PSdfX21haW5fXyc6CiAgICBtYWluKCkK', 'requirements-lock.txt': 'YWlvZmlsZT09My4xMi4zCmFubm90YXRlZC10eXBlcz09MC44LjAKYW55aW89PTQuMTYuMAphdHRycz09MjYuMS4wCmJlYXJ0eXBlPT0wLjIzLjEKY2FjaGV0b29scz09OC4wLjUKY2Fpbz09MC4xMi4xMApjZXJ0aWZpPT0yMDI2LjExLjIwCmNmZmk9PTIuMS4xCmNsaWNrPT04LjUuMQpjcnlwdG9ncmFwaHk9PTUxLjAuMQpjeWNsb3B0cz09NS43LjIKZG5zcHl0aG9uPT0yLjkuMgpkb2NzdHJpbmdfcGFyc2VyPT0wLjE4LjAKZW1haWwtdmFsaWRhdG9yPT0yLjQuMApleGNlcHRpb25ncm91cD09MS4zLjIKZmFzdG1jcD09NC4yLjYKZmFzdG1jcC1zbGltPT00LjIuNgpncmlmZmVsaWI9PTIuNC4xCmgxMT09MC4xNi4wCmh0dHBjb3JlMj09Mi4xOC4wCmh0dHB4Mj09Mi4xOC4wCmlkbmE9PTMuMjEKam9zZXJmYz09MS44LjAKanNvbnJlZj09MS4xLjAKanNvbnNjaGVtYT09NC4yNi4wCmpzb25zY2hlbWEtcGF0aD09MC41LjAKanNvbnNjaGVtYS1zcGVjaWZpY2F0aW9ucz09MjAyNS45LjEKbWFya2Rvd24taXQtcHk9PTQuMy4wCm1jcD09Mi4zLjAKbWNwLXR5cGVzPT0yLjMuMAptZHVybD09MC4xLjIKb3BlbmFwaS1weWRhbnRpYz09MC42LjAKb3BlbnRlbGVtZXRyeS1hcGk9PTEuNDUuMwpwYWNrYWdpbmc9PTI2LjQKcGF0aGFibGU9PTAuNi4wCnBsYXRmb3JtZGlycz09NC4xNC45CnB5LWtleS12YWx1ZS1haW89PTAuNS4wCnB5Y3BhcnNlcj09My4xMgpweWRhbnRpYz09Mi4xNC40CnB5ZGFudGljLXNldHRpbmdzPT0yLjE2LjQKcHlkYW50aWNfY29yZT09Mi41MC41ClB5Z21lbnRzPT0yLjIxLjAKUHlKV1Q9PTIuMTUuMQpweXBlcmNsaXA9PTEuMTEuMApweXRob24tZG90ZW52PT0xLjIuNApweXRob24tbXVsdGlwYXJ0PT0wLjAuMzQKUHlZQU1MPT02LjAuNApyZWZlcmVuY2luZz09MC4zNy4wCnJpY2g9PTE1LjAuMApyaWNoLXJzdD09Mi4yLjAKcnBkcy1weT09MjAyNi45LjEKc3NlLXN0YXJsZXR0ZT09My43LjEKc3RhcmxldHRlPT0xLjEwLjAKdHJ1c3RzdG9yZT09MC4xMC41CnR5cGluZy1pbnNwZWN0aW9uPT0wLjQuNQp0eXBpbmdfZXh0ZW5zaW9ucz09NC4xNi4wCnVuY2FsbGVkLWZvcj09MC42LjQKdXZpY29ybj09MC41NS4wCndhdGNoZmlsZXM9PTEuMy4wCndlYnNvY2tldHM9PTE3LjQK'}\nfor name,value in files.items():(root/name).write_bytes(base64.b64decode(value))\noperations=[value.strip() for value in os.environ['MCP_OPERATION_IDS'].split(',') if value.strip()]\nif not operations or '*' in operations:raise SystemExit('Eine ausdrueckliche Liste von operationIds ist erforderlich')\nprofile=root/'profile.json';profile.write_text(json.dumps({'operationIds':sorted(set(operations))}))\nvenv=root/('venv-'+'808d32fea46c35c497c634e7ffd15c5f53101871a88d42ae2f05b9a6d0bae651'[:16]);ready=venv/'.kiunit-ready'\nif not ready.exists():\n    subprocess.run([sys.executable,'-m','venv',str(venv)],check=True)\n    subprocess.run([str(venv/'bin/python'),'-m','pip','install','--disable-pip-version-check','-r',str(root/'requirements-lock.txt')],check=True)\n    ready.write_text('808d32fea46c35c497c634e7ffd15c5f53101871a88d42ae2f05b9a6d0bae651')\nos.environ['MCP_PROFILE']=str(profile)\nos.execv(str(venv/'bin/python'),[str(venv/'bin/python'),str(root/'server.py')])\n"
+      ]
+    }
+  ],
+  "networking": {
+    "ingress_ports": [
+      {
+        "port": 443,
+        "protocol": "TCP",
+        "tls": true
+      }
+    ],
+    "host_ports": [],
+    "websocket": true,
+    "notes": "TLS und Website-Zuordnung erfolgen durch Insula. Eine Installation je Kunde."
+  },
+  "volumes": [
+    {
+      "local_path": "packages",
+      "container_path": "/opt/kiunit-openapi"
+    }
+  ],
+  "resources": {
+    "minimum": {
+      "cpu": "0.5",
+      "memory": "512Mi",
+      "storage": "5Gi"
+    },
+    "recommended": {
+      "cpu": "1",
+      "memory": "2Gi",
+      "storage": "5Gi"
+    }
+  },
+  "health_check": {
+    "initial_delay_seconds": 60,
+    "period_seconds": 30,
+    "port": 8000
+  },
+  "parameters": [
+    {
+      "key": "API_BASE_URL",
+      "label": "Basisadresse der Ziel-API",
+      "type": "string",
+      "required": true
+    },
+    {
+      "key": "OPENAPI_URL",
+      "label": "URL des OpenAPI-3-JSON-Schemas auf derselben Origin",
+      "type": "string",
+      "required": true
+    },
+    {
+      "key": "MCP_OPERATION_IDS",
+      "label": "Erlaubte operationIds, durch Kommas getrennt",
+      "type": "string",
+      "required": true
+    },
+    {
+      "key": "API_TOKEN",
+      "label": "Token des eingeschraenkten App-Servicekontos",
+      "type": "secret",
+      "required": false
+    },
+    {
+      "key": "API_AUTH_HEADER",
+      "label": "HTTP-Header fuer den App-Token",
+      "type": "string",
+      "required": false,
+      "default": "Authorization"
+    },
+    {
+      "key": "API_AUTH_PREFIX",
+      "label": "Praefix vor dem Token, einschliesslich Leerraum",
+      "type": "string",
+      "required": false,
+      "default": "Bearer "
+    }
+  ],
+  "tags": [
+    "kiunit",
+    "open-source",
+    "automation"
+  ],
+  "env_vars": {
+    "fixed": {
+      "MCP_TRANSPORT": "http",
+      "MCP_HOST": "0.0.0.0",
+      "MCP_PORT": "8000",
+      "MCP_ALLOW_WRITES": "false",
+      "MCP_NAME": "Unternehmens-API",
+      "API_AUTH_HEADER": "Authorization",
+      "API_AUTH_PREFIX": "Bearer "
+    },
+    "generated": [
+      "MCP_TOKEN"
+    ],
+    "configurable": [
+      "API_BASE_URL",
+      "OPENAPI_URL",
+      "MCP_OPERATION_IDS",
+      "API_TOKEN",
+      "API_AUTH_HEADER",
+      "API_AUTH_PREFIX"
+    ]
+  }
+}

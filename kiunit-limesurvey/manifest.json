@@ -1,0 +1,182 @@
+{
+  "name": "LimeSurvey Umfragen",
+  "code": "kiunit-limesurvey",
+  "type": "application",
+  "version": "6.17.18",
+  "description": "Mitarbeiter-, Kunden- und Qualitätsbefragungen, Fragebögen und Auswertungen mit automatisch eingerichtetem lokalen Administrator.",
+  "url": "https://www.limesurvey.org/",
+  "documentation": "https://www.limesurvey.org/",
+  "category": "productivity",
+  "tenancy": [
+    "single-tenant"
+  ],
+  "components": [
+    {
+      "name": "web",
+      "type": "deployment",
+      "image": "martialblog/limesurvey:6.17.18-261119-apache@sha256:47a0e31b61b293aea7ded85b6a0e040ea375c8830653c99a8e43da74a87f8221",
+      "ports": [
+        {
+          "port": 8080,
+          "protocol": "TCP",
+          "ingress": true
+        }
+      ],
+      "volumes": [
+        "config",
+        "uploads"
+      ],
+      "resourceShare": {
+        "weight": 70,
+        "minCpu": "150m",
+        "minMemory": "256Mi"
+      },
+      "command": [
+        "/bin/bash",
+        "-ec",
+        "set -eu\ncd /var/www/html\nphp <<'KIUNIT_WAIT'\n<?php\n$deadline=time()+900;\nwhile (true) {\n    try {\n        $name=getenv('DB_DATABASE') ?: getenv('DB_NAME');\n        $pdo=new PDO('mysql:host='.getenv('DB_HOST').';port=3306;dbname='.$name.';charset=utf8mb4',getenv('DB_USERNAME'),getenv('DB_PASSWORD'),[PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION,PDO::ATTR_TIMEOUT=>5]);\n        $pdo->query('SELECT 1');\n        break;\n    } catch (Throwable $e) {\n        if (time()>=$deadline) {fwrite(STDERR,\"Database did not become ready; inspect database credentials and readiness.\\n\");exit(1);}\n        sleep(5);\n    }\n}\nKIUNIT_WAIT\nmkdir -p /kiunit-state/config\nif [ ! -L application/config ]; then\n  cp -an application/config/. /kiunit-state/config/\n  mv application/config /tmp/kiunit-image-config\n  ln -s /kiunit-state/config application/config\nfi\ncat > /tmp/kiunit-limesurvey-ready.php <<'KIUNIT_READY'\n<?php\n$pdo=new PDO('mysql:host='.getenv('DB_HOST').';dbname='.getenv('DB_NAME').';charset=utf8mb4',getenv('DB_USERNAME'),getenv('DB_PASSWORD'),[PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION]);\nif ((int)$pdo->query('SELECT COUNT(*) FROM lime_users')->fetchColumn()<1) {fwrite(STDERR,\"No LimeSurvey user exists after bootstrap.\\n\");exit(1);}\nKIUNIT_READY\nexec /usr/local/bin/entrypoint.sh /bin/sh -ec 'php application/commands/console.php updatedb >/dev/null; php /tmp/kiunit-limesurvey-ready.php; exec apache2-foreground'\n"
+      ]
+    },
+    {
+      "name": "mariadb",
+      "type": "deployment",
+      "image": "mariadb:11.4@sha256:221c31c85c2243416cd7067326bc803694243bcf1d1edd3e655bee3e3124a476",
+      "ports": [
+        {
+          "port": 3306,
+          "protocol": "TCP"
+        }
+      ],
+      "volumes": [
+        "database"
+      ],
+      "resourceShare": {
+        "weight": 30,
+        "minCpu": "100m",
+        "minMemory": "256Mi"
+      },
+      "database": "mariadb"
+    }
+  ],
+  "networking": {
+    "ingress_ports": [
+      {
+        "port": 8080,
+        "protocol": "TCP",
+        "tls": true,
+        "description": "LimeSurvey Umfragen Weboberfläche"
+      }
+    ]
+  },
+  "volumes": [
+    {
+      "local_path": "config",
+      "container_path": "/kiunit-state",
+      "description": "Persistente App-Konfiguration einschließlich security.php und Verschlüsselungsschlüsseln"
+    },
+    {
+      "local_path": "uploads",
+      "container_path": "/var/www/html/upload",
+      "description": "Hochgeladene Umfragebilder, Dateien und angepasste Vorlagen"
+    },
+    {
+      "local_path": "database",
+      "container_path": "/var/lib/mysql",
+      "description": "MariaDB-Fragebögen, Antworten und Benutzer"
+    }
+  ],
+  "resources": {
+    "minimum": {
+      "cpu": "1",
+      "memory": "1Gi",
+      "storage": "5Gi"
+    },
+    "recommended": {
+      "cpu": "2",
+      "memory": "2Gi",
+      "storage": "20Gi"
+    }
+  },
+  "health_check": {
+    "path": "/index.php/admin/authentication/sa/login",
+    "port": 8080,
+    "initial_delay_seconds": 120,
+    "period_seconds": 20
+  },
+  "parameters": [
+    {
+      "key": "PUBLIC_URL",
+      "label": "Öffentliche HTTPS-URL",
+      "type": "string",
+      "required": true,
+      "description": "Vollständige URL der Insula-Domain ohne Unterpfad, z. B. https://umfrage.firma.example"
+    },
+    {
+      "key": "ADMIN_EMAIL",
+      "label": "Administrator-E-Mail",
+      "type": "string",
+      "required": true,
+      "description": ""
+    },
+    {
+      "key": "ADMIN_USER",
+      "label": "Administratorname",
+      "type": "string",
+      "required": false,
+      "description": "",
+      "default": "admin"
+    },
+    {
+      "key": "ADMIN_NAME",
+      "label": "Administrator-Anzeigename",
+      "type": "string",
+      "required": false,
+      "description": "",
+      "default": "Administrator"
+    }
+  ],
+  "tags": [
+    "ki-unit",
+    "open-source",
+    "surveys",
+    "forms",
+    "feedback",
+    "quality-management"
+  ],
+  "env_vars": {
+    "generated": [
+      "MYSQL_ROOT_PASSWORD",
+      "MYSQL_PASSWORD",
+      "ADMIN_PASSWORD"
+    ],
+    "fixed": {
+      "MYSQL_DATABASE": "limesurvey",
+      "MYSQL_USER": "limesurvey",
+      "DB_TYPE": "mysql",
+      "DB_HOST": "{{SERVICE:mariadb}}",
+      "DB_PORT": "3306",
+      "DB_NAME": "limesurvey",
+      "DB_USERNAME": "limesurvey",
+      "DB_PASSWORD": "{{ENV:MYSQL_PASSWORD}}",
+      "DB_CHARSET": "utf8mb4",
+      "DB_MYSQL_ENGINE": "InnoDB",
+      "DB_TABLE_PREFIX": "lime_",
+      "ADMIN_USER": "admin",
+      "ADMIN_NAME": "Administrator",
+      "HOST_INFO": "{{ENV:PUBLIC_URL}}",
+      "BASE_URL": "",
+      "LISTEN_PORT": "8080",
+      "DEBUG": "0",
+      "DEBUG_SQL": "0"
+    },
+    "configurable": [
+      "PUBLIC_URL",
+      "ADMIN_EMAIL",
+      "ADMIN_USER",
+      "ADMIN_NAME",
+      "MYSQL_ROOT_PASSWORD",
+      "MYSQL_PASSWORD",
+      "ADMIN_PASSWORD"
+    ]
+  }
+}

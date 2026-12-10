@@ -1,0 +1,177 @@
+{
+  "name": "Nextcloud",
+  "code": "kiunit-nextcloud",
+  "type": "application",
+  "version": "2026.12.4",
+  "versionLockMode": "strict",
+  "description": "Dateien, Freigaben, Kalender, Kontakte und die Integrationsbasis für Office im Browser.",
+  "url": "https://github.com/nextcloud/server",
+  "documentation": "https://github.com/nextcloud/docker",
+  "category": "productivity",
+  "tenancy": [
+    "single-tenant"
+  ],
+  "components": [
+    {
+      "name": "app",
+      "type": "deployment",
+      "image": "nextcloud:stable-apache@sha256:143c5910670b7364debbbbe99a82924d96dfe0a5fcc00c2c8639b366ffc4916c",
+      "ports": [
+        {
+          "port": 80,
+          "protocol": "TCP",
+          "ingress": true
+        }
+      ],
+      "volumes": [
+        "files"
+      ],
+      "resourceShare": {
+        "weight": 4,
+        "minCpu": "0.05",
+        "minMemory": "64Mi"
+      }
+    },
+    {
+      "name": "database",
+      "type": "deployment",
+      "image": "postgres:16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d",
+      "ports": [
+        {
+          "port": 5432,
+          "protocol": "TCP",
+          "ingress": false
+        }
+      ],
+      "volumes": [
+        "database"
+      ],
+      "database": "postgresql",
+      "resourceShare": {
+        "weight": 1,
+        "minCpu": "0.05",
+        "minMemory": "64Mi"
+      }
+    },
+    {
+      "name": "cron",
+      "type": "deployment",
+      "image": "nextcloud:stable-apache@sha256:143c5910670b7364debbbbe99a82924d96dfe0a5fcc00c2c8639b366ffc4916c",
+      "ports": [],
+      "volumes": [
+        "files"
+      ],
+      "command": [
+        "/cron.sh"
+      ],
+      "resourceShare": {
+        "weight": 1,
+        "minCpu": "0.05",
+        "minMemory": "64Mi"
+      }
+    },
+    {
+      "name": "cache",
+      "type": "deployment",
+      "image": "valkey/valkey:8.1-alpine@sha256:9971099af41c36e887aabdfe22b80c0fe45df949163dfc9cb434febc57cfc3fc",
+      "ports": [
+        {
+          "port": 6379,
+          "protocol": "TCP",
+          "ingress": false
+        }
+      ],
+      "volumes": [
+        "cache"
+      ],
+      "resourceShare": {
+        "weight": 1,
+        "minCpu": "0.05",
+        "minMemory": "64Mi"
+      }
+    }
+  ],
+  "networking": {
+    "ingress_ports": [
+      {
+        "port": 443,
+        "protocol": "TCP",
+        "tls": true
+      }
+    ],
+    "host_ports": [],
+    "websocket": true,
+    "notes": "TLS und Website-Zuordnung erfolgen durch Insula. Eine Installation je Kunde."
+  },
+  "volumes": [
+    {
+      "local_path": "files",
+      "container_path": "/var/www/html"
+    },
+    {
+      "local_path": "database",
+      "container_path": "/var/lib/postgresql/data"
+    },
+    {
+      "local_path": "cache",
+      "container_path": "/data"
+    }
+  ],
+  "resources": {
+    "minimum": {
+      "cpu": "0.5",
+      "memory": "512Mi",
+      "storage": "50Gi"
+    },
+    "recommended": {
+      "cpu": "2",
+      "memory": "4Gi",
+      "storage": "50Gi"
+    }
+  },
+  "health_check": {
+    "initial_delay_seconds": 60,
+    "period_seconds": 30,
+    "port": 80
+  },
+  "parameters": [
+    {
+      "key": "NEXTCLOUD_TRUSTED_DOMAINS",
+      "label": "Domain ohne https://",
+      "type": "string",
+      "required": true
+    },
+    {
+      "key": "NEXTCLOUD_ADMIN_USER",
+      "label": "Administrator",
+      "type": "string",
+      "required": false,
+      "default": "admin"
+    }
+  ],
+  "tags": [
+    "kiunit",
+    "open-source",
+    "productivity"
+  ],
+  "env_vars": {
+    "fixed": {
+      "POSTGRES_DB": "nextcloud",
+      "POSTGRES_USER": "nextcloud",
+      "PGDATA": "/var/lib/postgresql/data/pgdata",
+      "POSTGRES_HOST": "{{SERVICE:database}}",
+      "OVERWRITEPROTOCOL": "https",
+      "REDIS_HOST": "{{SERVICE:cache}}",
+      "REDIS_HOST_PORT": "6379",
+      "NEXTCLOUD_ADMIN_USER": "admin"
+    },
+    "generated": [
+      "POSTGRES_PASSWORD",
+      "NEXTCLOUD_ADMIN_PASSWORD"
+    ],
+    "configurable": [
+      "NEXTCLOUD_TRUSTED_DOMAINS",
+      "NEXTCLOUD_ADMIN_USER"
+    ]
+  }
+}

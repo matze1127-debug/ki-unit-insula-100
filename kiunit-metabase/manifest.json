@@ -1,0 +1,113 @@
+{
+  "name": "Metabase Open Source",
+  "code": "kiunit-metabase",
+  "type": "application",
+  "version": "2026.12.4",
+  "versionLockMode": "strict",
+  "description": "Berichte, Kennzahlen, Abfragen und Dashboards für Unternehmensdaten.",
+  "url": "https://github.com/metabase/metabase",
+  "documentation": "https://www.metabase.com/docs/latest/installation-and-operation/running-metabase-on-docker",
+  "category": "productivity",
+  "tenancy": [
+    "single-tenant"
+  ],
+  "components": [
+    {
+      "name": "app",
+      "type": "deployment",
+      "image": "metabase/metabase:latest@sha256:2f8681f7bcb9e754a7f81d2c47c23ccfc31fb96dec1f3b31f733f99cfd112874",
+      "ports": [
+        {
+          "port": 3000,
+          "protocol": "TCP",
+          "ingress": true
+        }
+      ],
+      "volumes": [],
+      "resourceShare": {
+        "weight": 4,
+        "minCpu": "0.05",
+        "minMemory": "64Mi"
+      }
+    },
+    {
+      "name": "database",
+      "type": "deployment",
+      "image": "postgres:16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d",
+      "ports": [
+        {
+          "port": 5432,
+          "protocol": "TCP",
+          "ingress": false
+        }
+      ],
+      "volumes": [
+        "database"
+      ],
+      "database": "postgresql",
+      "resourceShare": {
+        "weight": 1,
+        "minCpu": "0.05",
+        "minMemory": "64Mi"
+      }
+    }
+  ],
+  "networking": {
+    "ingress_ports": [
+      {
+        "port": 443,
+        "protocol": "TCP",
+        "tls": true
+      }
+    ],
+    "host_ports": [],
+    "websocket": true,
+    "notes": "TLS und Website-Zuordnung erfolgen durch Insula. Eine Installation je Kunde."
+  },
+  "volumes": [
+    {
+      "local_path": "database",
+      "container_path": "/var/lib/postgresql/data"
+    }
+  ],
+  "resources": {
+    "minimum": {
+      "cpu": "0.5",
+      "memory": "512Mi",
+      "storage": "10Gi"
+    },
+    "recommended": {
+      "cpu": "2",
+      "memory": "4Gi",
+      "storage": "10Gi"
+    }
+  },
+  "health_check": {
+    "initial_delay_seconds": 60,
+    "period_seconds": 30,
+    "port": 3000
+  },
+  "parameters": [],
+  "tags": [
+    "kiunit",
+    "open-source",
+    "productivity"
+  ],
+  "env_vars": {
+    "fixed": {
+      "POSTGRES_DB": "metabase",
+      "POSTGRES_USER": "metabase",
+      "PGDATA": "/var/lib/postgresql/data/pgdata",
+      "MB_DB_TYPE": "postgres",
+      "MB_DB_DBNAME": "metabase",
+      "MB_DB_PORT": "5432",
+      "MB_DB_USER": "metabase",
+      "MB_DB_PASS": "{{ENV:POSTGRES_PASSWORD}}",
+      "MB_DB_HOST": "{{SERVICE:database}}"
+    },
+    "generated": [
+      "POSTGRES_PASSWORD"
+    ],
+    "configurable": []
+  }
+}

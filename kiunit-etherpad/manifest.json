@@ -1,0 +1,134 @@
+{
+  "name": "Etherpad",
+  "code": "kiunit-etherpad",
+  "type": "application",
+  "version": "2026.12.4",
+  "versionLockMode": "strict",
+  "description": "Gemeinsame Echtzeit-Textdokumente für Besprechungen, Protokolle und Arbeitsgruppen.",
+  "url": "https://github.com/ether/etherpad-lite",
+  "documentation": "https://github.com/ether/etherpad-lite/wiki",
+  "category": "productivity",
+  "tenancy": [
+    "single-tenant"
+  ],
+  "components": [
+    {
+      "name": "app",
+      "type": "deployment",
+      "image": "etherpad/etherpad:latest@sha256:a6c5adbdf315beac5062e01059fd3021f2f790bfaf1669372a72bb300527b323",
+      "ports": [
+        {
+          "port": 9001,
+          "protocol": "TCP",
+          "ingress": true
+        }
+      ],
+      "volumes": [
+        "var",
+        "plugins"
+      ],
+      "resourceShare": {
+        "weight": 100,
+        "minCpu": "100m",
+        "minMemory": "128Mi"
+      }
+    },
+    {
+      "name": "database",
+      "type": "deployment",
+      "image": "postgres:16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d",
+      "ports": [
+        {
+          "port": 5432,
+          "protocol": "TCP"
+        }
+      ],
+      "volumes": [
+        "database"
+      ],
+      "resourceShare": {
+        "weight": 30,
+        "minCpu": "100m",
+        "minMemory": "128Mi"
+      },
+      "database": "postgresql"
+    }
+  ],
+  "networking": {
+    "ingress_ports": [
+      {
+        "port": 443,
+        "protocol": "TCP",
+        "tls": true
+      }
+    ],
+    "host_ports": [],
+    "websocket": true
+  },
+  "volumes": [
+    {
+      "local_path": "database",
+      "container_path": "/var/lib/postgresql/data",
+      "description": "PostgreSQL-Daten"
+    },
+    {
+      "local_path": "var",
+      "container_path": "/opt/etherpad-lite/var",
+      "description": "Lokale Laufzeitdaten"
+    },
+    {
+      "local_path": "plugins",
+      "container_path": "/opt/etherpad-lite/src/plugin_packages",
+      "description": "Separat geprüfte Plugins"
+    }
+  ],
+  "resources": {
+    "minimum": {
+      "cpu": "1",
+      "memory": "2Gi",
+      "storage": "10Gi"
+    },
+    "recommended": {
+      "cpu": "2",
+      "memory": "4Gi",
+      "storage": "30Gi"
+    }
+  },
+  "health_check": {
+    "port": 9001,
+    "path": "/manifest.json",
+    "initial_delay_seconds": 120,
+    "period_seconds": 30
+  },
+  "parameters": [],
+  "env_vars": {
+    "fixed": {
+      "POSTGRES_DB": "etherpad",
+      "POSTGRES_USER": "etherpad",
+      "PGDATA": "/var/lib/postgresql/data/pgdata",
+      "NODE_ENV": "production",
+      "DB_TYPE": "postgres",
+      "DB_HOST": "{{SERVICE:database}}",
+      "DB_PORT": "5432",
+      "DB_NAME": "etherpad",
+      "DB_USER": "etherpad",
+      "DB_PASS": "{{ENV:POSTGRES_PASSWORD}}",
+      "TRUST_PROXY": "true",
+      "REQUIRE_AUTHENTICATION": "true",
+      "REQUIRE_AUTHORIZATION": "false",
+      "DISABLE_IP_LOGGING": "true"
+    },
+    "generated": [
+      "POSTGRES_PASSWORD",
+      "ADMIN_PASSWORD",
+      "USER_PASSWORD"
+    ],
+    "configurable": []
+  },
+  "tags": [
+    "ki-unit",
+    "open-source",
+    "enterprise",
+    "etherpad"
+  ]
+}

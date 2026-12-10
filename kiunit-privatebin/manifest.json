@@ -1,0 +1,109 @@
+{
+  "name": "PrivateBin",
+  "code": "kiunit-privatebin",
+  "type": "application",
+  "version": "2026.12.4",
+  "versionLockMode": "strict",
+  "description": "Verschlüsselte Textfreigaben mit Ablaufzeit und optionalem Einmalabruf.",
+  "url": "https://github.com/PrivateBin/PrivateBin",
+  "documentation": "https://github.com/PrivateBin/docker-nginx-fpm-alpine",
+  "category": "security",
+  "tenancy": [
+    "single-tenant"
+  ],
+  "components": [
+    {
+      "name": "app",
+      "type": "deployment",
+      "image": "privatebin/nginx-fpm-alpine:2.1.1@sha256:2e2674fa2f8b18a263fe5577841a6959c5954cd09b9a5476d80a422c277f5a1a",
+      "ports": [
+        {
+          "port": 8080,
+          "protocol": "TCP",
+          "ingress": false
+        }
+      ],
+      "volumes": [
+        "data"
+      ],
+      "resourceShare": {
+        "weight": 4,
+        "minCpu": "0.05",
+        "minMemory": "64Mi"
+      }
+    },
+    {
+      "name": "access",
+      "type": "deployment",
+      "image": "caddy:2-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0",
+      "ports": [
+        {
+          "port": 8080,
+          "protocol": "TCP",
+          "ingress": true
+        }
+      ],
+      "volumes": [],
+      "command": [
+        "/bin/sh",
+        "-c",
+        "set -eu\ntest -n \"$KI_WEB_PASSWORD\"\nHASH=\"$(caddy hash-password --plaintext \"$KI_WEB_PASSWORD\")\"\ncat > /tmp/Caddyfile <<EOF\n:8080 {\n  basic_auth {\n    admin $HASH\n  }\n  reverse_proxy $KI_PROXY_UPSTREAM\n}\nEOF\nexec caddy run --config /tmp/Caddyfile --adapter caddyfile\n"
+      ],
+      "resourceShare": {
+        "weight": 1,
+        "minCpu": "0.05",
+        "minMemory": "64Mi"
+      }
+    }
+  ],
+  "networking": {
+    "ingress_ports": [
+      {
+        "port": 443,
+        "protocol": "TCP",
+        "tls": true
+      }
+    ],
+    "host_ports": [],
+    "websocket": true,
+    "notes": "TLS und Website-Zuordnung erfolgen durch Insula. Eine Installation je Kunde."
+  },
+  "volumes": [
+    {
+      "local_path": "data",
+      "container_path": "/srv/data"
+    }
+  ],
+  "resources": {
+    "minimum": {
+      "cpu": "0.5",
+      "memory": "512Mi",
+      "storage": "5Gi"
+    },
+    "recommended": {
+      "cpu": "1",
+      "memory": "2Gi",
+      "storage": "5Gi"
+    }
+  },
+  "health_check": {
+    "initial_delay_seconds": 30,
+    "period_seconds": 30,
+    "port": 8080
+  },
+  "parameters": [],
+  "tags": [
+    "kiunit",
+    "open-source",
+    "security"
+  ],
+  "env_vars": {
+    "fixed": {
+      "KI_PROXY_UPSTREAM": "{{SERVICE:app}}:8080"
+    },
+    "generated": [
+      "KI_WEB_PASSWORD"
+    ],
+    "configurable": []
+  }
+}

@@ -1,0 +1,134 @@
+{
+  "name": "BookLore",
+  "code": "kiunit-booklore",
+  "type": "application",
+  "version": "2026.12.4",
+  "versionLockMode": "strict",
+  "description": "Unternehmensbibliothek für E-Books, Handbücher und PDF-Fachliteratur.",
+  "url": "https://github.com/booklore-app/booklore",
+  "documentation": "https://github.com/booklore-app/BookLore/tree/develop/docs",
+  "category": "productivity",
+  "tenancy": [
+    "single-tenant"
+  ],
+  "components": [
+    {
+      "name": "app",
+      "type": "deployment",
+      "image": "ghcr.io/booklore-app/booklore:latest@sha256:f92dae443c38098bf8348742465f6f3b17b619cb8f0e5c2cf195dcdfbb88eaeb",
+      "ports": [
+        {
+          "port": 6060,
+          "protocol": "TCP",
+          "ingress": true
+        }
+      ],
+      "volumes": [
+        "data",
+        "books",
+        "bookdrop"
+      ],
+      "resourceShare": {
+        "weight": 100,
+        "minCpu": "100m",
+        "minMemory": "128Mi"
+      }
+    },
+    {
+      "name": "database",
+      "type": "deployment",
+      "image": "mariadb:11.4@sha256:221c31c85c2243416cd7067326bc803694243bcf1d1edd3e655bee3e3124a476",
+      "ports": [
+        {
+          "port": 3306,
+          "protocol": "TCP"
+        }
+      ],
+      "volumes": [
+        "database"
+      ],
+      "resourceShare": {
+        "weight": 30,
+        "minCpu": "100m",
+        "minMemory": "128Mi"
+      },
+      "database": "mariadb"
+    }
+  ],
+  "networking": {
+    "ingress_ports": [
+      {
+        "port": 443,
+        "protocol": "TCP",
+        "tls": true
+      }
+    ],
+    "host_ports": [],
+    "websocket": true
+  },
+  "volumes": [
+    {
+      "local_path": "database",
+      "container_path": "/var/lib/mysql",
+      "description": "MariaDB-Daten"
+    },
+    {
+      "local_path": "data",
+      "container_path": "/app/data",
+      "description": "Anwendungsdaten und Vorschauen"
+    },
+    {
+      "local_path": "books",
+      "container_path": "/books",
+      "description": "Fachliteratur und Handbücher"
+    },
+    {
+      "local_path": "bookdrop",
+      "container_path": "/bookdrop",
+      "description": "Importverzeichnis"
+    }
+  ],
+  "resources": {
+    "minimum": {
+      "cpu": "1",
+      "memory": "2Gi",
+      "storage": "10Gi"
+    },
+    "recommended": {
+      "cpu": "2",
+      "memory": "4Gi",
+      "storage": "30Gi"
+    }
+  },
+  "health_check": {
+    "port": 6060,
+    "path": "/",
+    "initial_delay_seconds": 120,
+    "period_seconds": 30
+  },
+  "parameters": [],
+  "env_vars": {
+    "fixed": {
+      "MYSQL_DATABASE": "booklore",
+      "MYSQL_USER": "booklore",
+      "DATABASE_URL": "jdbc:mariadb://{{SERVICE:database}}:3306/booklore",
+      "DATABASE_USERNAME": "booklore",
+      "DATABASE_PASSWORD": "{{ENV:MYSQL_PASSWORD}}",
+      "USER_ID": "1000",
+      "GROUP_ID": "1000",
+      "TZ": "Europe/Berlin",
+      "SWAGGER_ENABLED": "false"
+    },
+    "generated": [
+      "MYSQL_PASSWORD",
+      "MYSQL_ROOT_PASSWORD"
+    ],
+    "configurable": []
+  },
+  "tags": [
+    "ki-unit",
+    "open-source",
+    "enterprise",
+    "booklore"
+  ]
+}

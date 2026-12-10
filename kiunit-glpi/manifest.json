@@ -1,0 +1,130 @@
+{
+  "name": "GLPI",
+  "code": "kiunit-glpi",
+  "type": "application",
+  "version": "2026.12.4",
+  "versionLockMode": "strict",
+  "description": "IT-Service-Management, Tickets, Geräteinventar und betriebliche Assets.",
+  "url": "https://github.com/glpi-project/glpi",
+  "documentation": "https://glpi-project.org/documentation/",
+  "category": "productivity",
+  "tenancy": [
+    "single-tenant"
+  ],
+  "components": [
+    {
+      "name": "database",
+      "type": "deployment",
+      "image": "mariadb:11.4@sha256:221c31c85c2243416cd7067326bc803694243bcf1d1edd3e655bee3e3124a476",
+      "ports": [
+        {
+          "port": 3306,
+          "protocol": "TCP"
+        }
+      ],
+      "volumes": [
+        "database"
+      ],
+      "resourceShare": {
+        "weight": 30,
+        "minCpu": "100m",
+        "minMemory": "128Mi"
+      },
+      "database": "mariadb"
+    },
+    {
+      "name": "app",
+      "type": "deployment",
+      "image": "glpi/glpi:latest@sha256:6d553bd7d991ada792afde04bcd9ff8617f0483bc4c7dd87666e708dc5f501c2",
+      "ports": [
+        {
+          "port": 80,
+          "protocol": "TCP",
+          "ingress": true
+        }
+      ],
+      "volumes": [
+        "data"
+      ],
+      "resourceShare": {
+        "weight": 100,
+        "minCpu": "100m",
+        "minMemory": "128Mi"
+      },
+      "command": [
+        "/opt/glpi/entrypoint.sh",
+        "/bin/bash",
+        "-ec",
+        "if [ ! -f /var/glpi/.kiunit-admin-initialized ]; then\n  php bin/console user:reset_password --password=\"$GLPI_ADMIN_PASSWORD\" --no-interaction glpi\n  php <<'PHP'\n<?php\nmysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);\n$db=new mysqli(getenv('GLPI_DB_HOST'),getenv('GLPI_DB_USER'),getenv('GLPI_DB_PASSWORD'),getenv('GLPI_DB_NAME'),(int)getenv('GLPI_DB_PORT'));\n$q=$db->prepare('UPDATE glpi_users SET is_active=0 WHERE name=?');\nforeach (['tech','normal','post-only'] as $name) {$q->bind_param('s',$name);$q->execute();}\nPHP\n  touch /var/glpi/.kiunit-admin-initialized\nfi\nexec /usr/bin/supervisord -c /etc/supervisor/supervisord.conf"
+      ]
+    }
+  ],
+  "networking": {
+    "ingress_ports": [
+      {
+        "port": 443,
+        "protocol": "TCP",
+        "tls": true
+      }
+    ],
+    "host_ports": [],
+    "websocket": true
+  },
+  "volumes": [
+    {
+      "local_path": "database",
+      "container_path": "/var/lib/mysql",
+      "description": "MariaDB-Daten"
+    },
+    {
+      "local_path": "data",
+      "container_path": "/var/glpi",
+      "description": "GLPI-Konfiguration, Anhänge, Logs und Plugins"
+    }
+  ],
+  "resources": {
+    "minimum": {
+      "cpu": "1",
+      "memory": "2Gi",
+      "storage": "10Gi"
+    },
+    "recommended": {
+      "cpu": "2",
+      "memory": "4Gi",
+      "storage": "30Gi"
+    }
+  },
+  "health_check": {
+    "port": 80,
+    "path": "/",
+    "initial_delay_seconds": 120,
+    "period_seconds": 30
+  },
+  "parameters": [],
+  "env_vars": {
+    "fixed": {
+      "MYSQL_DATABASE": "glpi",
+      "MYSQL_USER": "glpi",
+      "GLPI_DB_HOST": "{{SERVICE:database}}",
+      "GLPI_DB_PORT": "3306",
+      "GLPI_DB_NAME": "glpi",
+      "GLPI_DB_USER": "glpi",
+      "GLPI_DB_PASSWORD": "{{ENV:MYSQL_PASSWORD}}",
+      "GLPI_SKIP_AUTOINSTALL": "false",
+      "GLPI_SKIP_AUTOUPDATE": "false",
+      "GLPI_CRONTAB_ENABLED": "1"
+    },
+    "generated": [
+      "MYSQL_PASSWORD",
+      "MYSQL_ROOT_PASSWORD",
+      "GLPI_ADMIN_PASSWORD"
+    ],
+    "configurable": []
+  },
+  "tags": [
+    "ki-unit",
+    "open-source",
+    "enterprise",
+    "glpi"
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "name": "Dagu",
+  "code": "kiunit-dagu",
+  "type": "application",
+  "version": "2026.12.4",
+  "versionLockMode": "strict",
+  "description": "Powerful Cron alternative with a Web UI. It allows you to define dependencies between commands as a Directed Acyclic Graph (DAG) in a declarative YAML format.",
+  "url": "https://github.com/dagucloud/dagu",
+  "documentation": "https://docs.dagu.sh",
+  "category": "automation",
+  "tenancy": [
+    "single-tenant"
+  ],
+  "components": [
+    {
+      "name": "dagu",
+      "type": "deployment",
+      "image": "ghcr.io/dagucloud/dagu:2.25.4@sha256:2efcbef3e8fdd0edfc04ce4ca4fe60c7191343673a436d6c5758ca93623ef0c2",
+      "ports": [
+        {
+          "port": 8080,
+          "protocol": "TCP",
+          "ingress": true
+        }
+      ],
+      "volumes": [
+        "dagu_data"
+      ],
+      "command": [
+        "/usr/local/bin/tini",
+        "-g",
+        "--",
+        "/entrypoint.sh",
+        "dagu",
+        "start-all"
+      ]
+    }
+  ],
+  "networking": {
+    "ingress_ports": [
+      {
+        "port": 443,
+        "protocol": "TCP",
+        "tls": true
+      }
+    ],
+    "host_ports": [],
+    "websocket": true,
+    "notes": "Website und TLS-Zuordnung erfolgen in Insula; interne Komponenten bleiben im Tenant-Netz."
+  },
+  "volumes": [
+    {
+      "local_path": "dagu_data",
+      "container_path": "/var/lib/dagu",
+      "description": "Persistente Anwendungsdaten; Volume-Initialisierung anhand der Quellkonfiguration geprüft."
+    }
+  ],
+  "resources": {
+    "minimum": {
+      "cpu": "0.5",
+      "memory": "512Mi",
+      "storage": "2Gi"
+    },
+    "recommended": {
+      "cpu": "1",
+      "memory": "1Gi",
+      "storage": "5Gi"
+    }
+  },
+  "health_check": {
+    "initial_delay_seconds": 60,
+    "period_seconds": 30,
+    "port": 8080
+  },
+  "parameters": [],
+  "tags": [
+    "kiunit",
+    "open-source",
+    "automation"
+  ],
+  "env_vars": {
+    "fixed": {
+      "DAGU_HOST": "0.0.0.0",
+      "DAGU_PORT": "8080",
+      "DAGU_AUTH_MODE": "basic",
+      "DAGU_AUTH_BASIC_USERNAME": "admin",
+      "DAGU_AUTH_BASIC_PASSWORD": "{{ENV:KIUNIT_ADMIN_PASSWORD}}"
+    },
+    "generated": [
+      "KIUNIT_ADMIN_PASSWORD"
+    ],
+    "configurable": []
+  }
+}

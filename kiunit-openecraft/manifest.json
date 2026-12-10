@@ -1,0 +1,173 @@
+{
+  "name": "OpenECraft Elektroplanung",
+  "code": "kiunit-openecraft",
+  "type": "application",
+  "version": "2026.12.10",
+  "description": "Browser-Elektro-CAE mit projektbezogenem Server und Teileverwaltung. Offizielle Docker-Images fuer Editor, Teile und Projekte.",
+  "url": "https://openecraft.org/docs/installation/",
+  "documentation": "https://openecraft.org/docs/installation/",
+  "category": "development",
+  "tenancy": [
+    "single-tenant"
+  ],
+  "components": [
+    {
+      "name": "gateway",
+      "type": "deployment",
+      "image": "caddy:2-alpine",
+      "ports": [
+        {
+          "port": 80,
+          "protocol": "TCP",
+          "ingress": true
+        }
+      ],
+      "volumes": [],
+      "resourceShare": {
+        "weight": 1,
+        "minCpu": "100m",
+        "minMemory": "128Mi"
+      },
+      "command": [
+        "/bin/sh",
+        "-ec",
+        "cat >/etc/caddy/Caddyfile <<'EOF'\n:80 {\n  handle_path /parts/* { reverse_proxy {env.PARTS_UPSTREAM} }\n  handle_path /projects/* { reverse_proxy {env.PROJECTS_UPSTREAM} }\n  handle { reverse_proxy {env.EDITOR_UPSTREAM} }\n}\nEOF\nexec caddy run --config /etc/caddy/Caddyfile --adapter caddyfile"
+      ]
+    },
+    {
+      "name": "editor",
+      "type": "deployment",
+      "image": "ghcr.io/nilres/openecraft-web:0.1.5",
+      "ports": [
+        {
+          "port": 8080,
+          "protocol": "TCP",
+          "ingress": false
+        }
+      ],
+      "volumes": [],
+      "resourceShare": {
+        "weight": 1,
+        "minCpu": "100m",
+        "minMemory": "128Mi"
+      }
+    },
+    {
+      "name": "parts",
+      "type": "deployment",
+      "image": "ghcr.io/nilres/openecraft-parts-server:0.1.5",
+      "ports": [
+        {
+          "port": 8090,
+          "protocol": "TCP",
+          "ingress": false
+        }
+      ],
+      "volumes": [
+        "parts"
+      ],
+      "resourceShare": {
+        "weight": 1,
+        "minCpu": "100m",
+        "minMemory": "128Mi"
+      }
+    },
+    {
+      "name": "projects",
+      "type": "deployment",
+      "image": "ghcr.io/nilres/openecraft-project-server:0.1.5",
+      "ports": [
+        {
+          "port": 8091,
+          "protocol": "TCP",
+          "ingress": false
+        }
+      ],
+      "volumes": [
+        "projects"
+      ],
+      "resourceShare": {
+        "weight": 1,
+        "minCpu": "100m",
+        "minMemory": "128Mi"
+      }
+    }
+  ],
+  "networking": {
+    "ingress_ports": [
+      {
+        "port": 443,
+        "protocol": "TCP",
+        "tls": true
+      }
+    ],
+    "host_ports": [],
+    "websocket": true,
+    "notes": "TLS am Insula-Ingress. Caddy routet /parts und /projects auf interne Server. Verhalten des Reverse Proxys ungetestet."
+  },
+  "volumes": [
+    {
+      "local_path": "parts",
+      "container_path": "/data",
+      "description": "Geraetekataloge und Artikel"
+    },
+    {
+      "local_path": "projects",
+      "container_path": "/data",
+      "description": "Elektroprojekte"
+    }
+  ],
+  "resources": {
+    "minimum": {
+      "cpu": "1",
+      "memory": "1Gi",
+      "storage": "5Gi"
+    },
+    "recommended": {
+      "cpu": "4",
+      "memory": "8Gi",
+      "storage": "30Gi"
+    }
+  },
+  "health_check": {
+    "port": 80,
+    "initial_delay_seconds": 90,
+    "period_seconds": 30
+  },
+  "parameters": [
+    {
+      "key": "OPENECRAFT_PUBLIC_DOMAIN",
+      "label": "Oeffentliche HTTPS-Domain ohne Protokoll",
+      "type": "string",
+      "required": true
+    }
+  ],
+  "tags": [
+    "kiunit",
+    "source-verified",
+    "new-manifest",
+    "not-live-tested",
+    "requires-integration-test"
+  ],
+  "env_vars": {
+    "fixed": {
+      "PARTS_UPSTREAM": "{{SERVICE:parts}}:8090",
+      "PROJECTS_UPSTREAM": "{{SERVICE:projects}}:8091",
+      "EDITOR_UPSTREAM": "{{SERVICE:editor}}:8080",
+      "OPENECRAFT_PARTS_SERVER_URL": "/parts",
+      "OPENECRAFT_PROJECT_SERVER_URL": "/projects",
+      "OPENECRAFT_ADMIN_USER": "admin",
+      "OPENECRAFT_PROJECT_ADMIN_USER": "admin",
+      "OPENECRAFT_SITE_URL": "https://{{ENV:OPENECRAFT_PUBLIC_DOMAIN}}"
+    },
+    "generated": [
+      "OPENECRAFT_TOKEN",
+      "OPENECRAFT_PROJECT_TOKEN",
+      "OPENECRAFT_ADMIN_PASSWORD",
+      "OPENECRAFT_PROJECT_ADMIN_PASSWORD"
+    ],
+    "configurable": [
+      "OPENECRAFT_PUBLIC_DOMAIN"
+    ]
+  }
+}

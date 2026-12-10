@@ -1,0 +1,103 @@
+{
+  "name": "Apache Tika",
+  "code": "kiunit-tika",
+  "type": "application",
+  "version": "2026.12.4",
+  "versionLockMode": "strict",
+  "description": "Dateiformate erkennen und Text/Metadaten inklusive vorhandener OCR-Komponenten per API extrahieren.",
+  "url": "https://tika.apache.org/",
+  "documentation": "https://tika.apache.org/",
+  "category": "automation",
+  "tenancy": [
+    "single-tenant"
+  ],
+  "components": [
+    {
+      "name": "app",
+      "type": "deployment",
+      "image": "caddy:2-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0",
+      "ports": [
+        {
+          "port": 8080,
+          "protocol": "TCP",
+          "ingress": true
+        }
+      ],
+      "volumes": [],
+      "command": [
+        "/bin/sh",
+        "-ec",
+        "set -eu\ncat > /tmp/kiunit.Caddyfile <<'CADDY'\n{\n    admin off\n    auto_https off\n}\n:8080 {\n    @authorized header Authorization \"Bearer {$MCP_ACCESS_TOKEN}\"\n    handle @authorized {\n        reverse_proxy {$KIUNIT_UPSTREAM} {\n            flush_interval -1\n            header_up -Authorization\n        }\n    }\n    handle {\n        respond \"Unauthorized\" 401\n    }\n}\nCADDY\nexec caddy run --config /tmp/kiunit.Caddyfile --adapter caddyfile\n"
+      ],
+      "resourceShare": {
+        "weight": 1,
+        "minCpu": "0.05",
+        "minMemory": "64Mi"
+      }
+    },
+    {
+      "name": "backend",
+      "type": "deployment",
+      "image": "apache/tika:latest-full@sha256:12a6b0332f1c047dc80489f336ca39fb2332e1810e75cc84e7b07a9b502c1cb0",
+      "ports": [
+        {
+          "port": 9998,
+          "protocol": "TCP",
+          "ingress": false
+        }
+      ],
+      "volumes": [],
+      "resourceShare": {
+        "weight": 4,
+        "minCpu": "0.05",
+        "minMemory": "64Mi"
+      }
+    }
+  ],
+  "networking": {
+    "ingress_ports": [
+      {
+        "port": 443,
+        "protocol": "TCP",
+        "tls": true
+      }
+    ],
+    "host_ports": [],
+    "websocket": true,
+    "notes": "Nur den geschützten app-Service veröffentlichen. Interne Komponenten erhalten keine Ingress-Route. TLS stellt Insula bereit."
+  },
+  "volumes": [],
+  "resources": {
+    "minimum": {
+      "cpu": "0.5",
+      "memory": "512Mi",
+      "storage": "5Gi"
+    },
+    "recommended": {
+      "cpu": "2",
+      "memory": "3Gi",
+      "storage": "5Gi"
+    }
+  },
+  "health_check": {
+    "initial_delay_seconds": 60,
+    "period_seconds": 30,
+    "port": 8080
+  },
+  "parameters": [],
+  "tags": [
+    "kiunit",
+    "open-source",
+    "automation",
+    "ai-wissen"
+  ],
+  "env_vars": {
+    "fixed": {
+      "KIUNIT_UPSTREAM": "http://{{SERVICE:backend}}:9998"
+    },
+    "generated": [
+      "MCP_ACCESS_TOKEN"
+    ],
+    "configurable": []
+  }
+}

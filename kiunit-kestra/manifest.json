@@ -1,0 +1,153 @@
+{
+  "name": "Kestra Open Source",
+  "code": "kiunit-kestra",
+  "type": "application",
+  "version": "2.1.0",
+  "versionLockMode": "strict",
+  "description": "Workflow- und Datenprozess-Orchestrierung mit Weboberfläche, persistentem PostgreSQL und der freien vollständigen Plugin-Ausgabe.",
+  "url": "https://github.com/kestra-io/kestra",
+  "documentation": "https://kestra.io/docs/installation/docker-compose",
+  "category": "productivity",
+  "tenancy": [
+    "single-tenant"
+  ],
+  "components": [
+    {
+      "name": "database",
+      "type": "deployment",
+      "image": "postgres:16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d",
+      "ports": [
+        {
+          "port": 5432,
+          "protocol": "TCP",
+          "ingress": false
+        }
+      ],
+      "volumes": [
+        "database"
+      ],
+      "database": "postgresql",
+      "resourceShare": {
+        "weight": 1,
+        "minCpu": "0.05",
+        "minMemory": "64Mi"
+      }
+    },
+    {
+      "name": "app",
+      "type": "deployment",
+      "image": "kestra/kestra:v2.1.0@sha256:8c147902ddba73aa0937664325f5634746ee77dab413b31c427e166c5a339b93",
+      "ports": [
+        {
+          "port": 8080,
+          "protocol": "TCP",
+          "ingress": false
+        }
+      ],
+      "volumes": [
+        "storage"
+      ],
+      "command": [
+        "docker-entrypoint.sh",
+        "server",
+        "standalone"
+      ],
+      "resourceShare": {
+        "weight": 4,
+        "minCpu": "0.05",
+        "minMemory": "64Mi"
+      }
+    },
+    {
+      "name": "gateway",
+      "type": "deployment",
+      "image": "caddy:2-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0",
+      "ports": [
+        {
+          "port": 8080,
+          "protocol": "TCP",
+          "ingress": true
+        }
+      ],
+      "volumes": [],
+      "command": [
+        "/bin/sh",
+        "-ec",
+        "export KI_WEB_HASH=\"$(caddy hash-password --plaintext \"$KI_WEB_PASSWORD\")\"\ncat > /tmp/Caddyfile <<'CADDY'\n:8080 {\n  basic_auth {\n    admin {$KI_WEB_HASH}\n  }\n  reverse_proxy {$KI_APP_ORIGIN} {\n    header_up -Authorization\n  }\n}\nCADDY\nexec caddy run --config /tmp/Caddyfile --adapter caddyfile\n"
+      ],
+      "resourceShare": {
+        "weight": 1,
+        "minCpu": "0.05",
+        "minMemory": "64Mi"
+      }
+    }
+  ],
+  "networking": {
+    "ingress_ports": [
+      {
+        "port": 443,
+        "protocol": "TCP",
+        "tls": true
+      }
+    ],
+    "host_ports": [],
+    "websocket": true,
+    "notes": "TLS und Website-Zuordnung erfolgen durch Insula. Eine Installation je Kunde."
+  },
+  "volumes": [
+    {
+      "local_path": "database",
+      "container_path": "/var/lib/postgresql/data"
+    },
+    {
+      "local_path": "storage",
+      "container_path": "/app/storage"
+    }
+  ],
+  "resources": {
+    "minimum": {
+      "cpu": "0.5",
+      "memory": "512Mi",
+      "storage": "20Gi"
+    },
+    "recommended": {
+      "cpu": "4",
+      "memory": "6Gi",
+      "storage": "20Gi"
+    }
+  },
+  "health_check": {
+    "initial_delay_seconds": 60,
+    "period_seconds": 30,
+    "port": 8080
+  },
+  "parameters": [
+    {
+      "key": "KI_PUBLIC_URL",
+      "label": "Öffentliche HTTPS-Basisadresse",
+      "type": "string",
+      "required": true
+    }
+  ],
+  "tags": [
+    "kiunit",
+    "open-source",
+    "productivity"
+  ],
+  "env_vars": {
+    "fixed": {
+      "POSTGRES_DB": "kestra",
+      "POSTGRES_USER": "kestra",
+      "PGDATA": "/var/lib/postgresql/data/pgdata",
+      "KI_APP_ORIGIN": "{{SERVICE:app}}:8080",
+      "KESTRA_CONFIGURATION": "datasources:\n  postgres:\n    url: jdbc:postgresql://{{SERVICE:database}}:5432/kestra\n    driverClassName: org.postgresql.Driver\n    username: kestra\n    password: {{ENV:POSTGRES_PASSWORD}}\nkestra:\n  repository:\n    type: postgres\n  storage:\n    type: local\n    local:\n      base-path: /app/storage\n  queue:\n    type: postgres\n  tasks:\n    tmp-dir:\n      path: /tmp/kestra-wd/tmp\n  url: {{ENV:KI_PUBLIC_URL}}\n"
+    },
+    "generated": [
+      "POSTGRES_PASSWORD",
+      "KI_WEB_PASSWORD"
+    ],
+    "configurable": [
+      "KI_PUBLIC_URL"
+    ]
+  }
+}

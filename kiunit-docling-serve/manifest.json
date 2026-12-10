@@ -1,0 +1,87 @@
+{
+  "name": "Docling Serve",
+  "code": "kiunit-docling-serve",
+  "type": "application",
+  "version": "2026.12.4",
+  "versionLockMode": "strict",
+  "description": "Lokale Dokumentkonvertierung, strukturierte Extraktion und OCR mit Weboberfläche und geschützter API.",
+  "url": "https://github.com/docling-project/docling-serve",
+  "documentation": "https://github.com/docling-project/docling-serve",
+  "category": "productivity",
+  "tenancy": [
+    "single-tenant"
+  ],
+  "components": [
+    {
+      "name": "app",
+      "type": "deployment",
+      "image": "quay.io/docling-project/docling-serve-cpu:latest@sha256:8efb8120334648cf6afbfe56dd0eba8b766326237be437ca125cf09c44d7828c",
+      "ports": [
+        {
+          "port": 5001,
+          "protocol": "TCP",
+          "ingress": true
+        }
+      ],
+      "volumes": [
+        "data"
+      ]
+    }
+  ],
+  "networking": {
+    "ingress_ports": [
+      {
+        "port": 443,
+        "protocol": "TCP",
+        "tls": true
+      }
+    ],
+    "host_ports": [],
+    "websocket": true,
+    "notes": "Nur den geschützten app-Service veröffentlichen. Interne Komponenten erhalten keine Ingress-Route. TLS stellt Insula bereit."
+  },
+  "volumes": [
+    {
+      "local_path": "data",
+      "container_path": "/data"
+    }
+  ],
+  "resources": {
+    "minimum": {
+      "cpu": "0.5",
+      "memory": "2Gi",
+      "storage": "20Gi"
+    },
+    "recommended": {
+      "cpu": "4",
+      "memory": "8Gi",
+      "storage": "20Gi"
+    }
+  },
+  "health_check": {
+    "initial_delay_seconds": 60,
+    "period_seconds": 30,
+    "port": 5001
+  },
+  "parameters": [],
+  "tags": [
+    "kiunit",
+    "open-source",
+    "productivity",
+    "ai-wissen"
+  ],
+  "env_vars": {
+    "fixed": {
+      "DOCLING_SERVE_ENABLE_UI": "true",
+      "DOCLING_SERVE_SCRATCH_PATH": "/data/scratch",
+      "HF_HOME": "/data/huggingface",
+      "UVICORN_HOST": "0.0.0.0",
+      "UVICORN_PORT": "5001",
+      "UVICORN_WORKERS": "1"
+    },
+    "generated": [
+      "DOCLING_SERVE_API_KEY"
+    ],
+    "configurable": []
+  }
+}

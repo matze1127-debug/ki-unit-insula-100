@@ -1,0 +1,139 @@
+{
+  "name": "Matomo",
+  "code": "kiunit-matomo",
+  "type": "application",
+  "version": "2026.12.4",
+  "versionLockMode": "strict",
+  "description": "Web analytics that protects your data and your customers' privacy (alternative to Google Analytics).",
+  "url": "https://github.com/matomo-org/matomo",
+  "documentation": "https://matomo.org/docs",
+  "category": "analytics",
+  "tenancy": [
+    "single-tenant"
+  ],
+  "components": [
+    {
+      "name": "matomo",
+      "type": "deployment",
+      "image": "matomo:5.1-apache@sha256:2415789e1602115207a54057566cf480cbe8a2a1b49e8e47cb6fc97929f535c0",
+      "ports": [
+        {
+          "port": 80,
+          "protocol": "TCP",
+          "ingress": true
+        }
+      ],
+      "volumes": [
+        "matomo"
+      ],
+      "command": [
+        "/bin/sh",
+        "-ec",
+        "set -eu\nexport MATOMO_DATABASE_HOST=\"${KI_C_MATOMO__MATOMO_DATABASE_HOST}\"\nexport MATOMO_DATABASE_DB=\"${KI_C_MATOMO__MATOMO_DATABASE_DB}\"\nexport MATOMO_DATABASE_USER=\"${KI_C_MATOMO__MATOMO_DATABASE_USER}\"\nexport MATOMO_DATABASE_PASSWORD=\"${KI_C_MATOMO__MATOMO_DATABASE_PASSWORD}\"\nexport MATOMO_DATABASE_USERNAME=\"${KI_C_MATOMO__MATOMO_DATABASE_USERNAME}\"\nexport MATOMO_DATABASE_DBNAME=\"${KI_C_MATOMO__MATOMO_DATABASE_DBNAME}\"\nphp -r '$end=microtime(true)+180;do{$s=@fsockopen(getenv(\"KI_WAIT_MATOMO__DB\"),3306,$errno,$error,2);if($s){fclose($s);exit(0);}usleep(500000);}while(microtime(true)<$end);exit(1);'\nunset KIUNIT_MATOMO_DATABASE_PASSWORD KIUNIT_MYSQL_ROOT_PASSWORD KI_C_DB__MYSQL_DATABASE KI_C_DB__MYSQL_PASSWORD KI_C_DB__MYSQL_ROOT_PASSWORD KI_C_DB__MYSQL_USER KI_C_MATOMO__MATOMO_DATABASE_DB KI_C_MATOMO__MATOMO_DATABASE_DBNAME KI_C_MATOMO__MATOMO_DATABASE_HOST KI_C_MATOMO__MATOMO_DATABASE_PASSWORD KI_C_MATOMO__MATOMO_DATABASE_USER KI_C_MATOMO__MATOMO_DATABASE_USERNAME KI_WAIT_MATOMO__DB\nexec \"$@\"",
+        "kiunit-scoped-environment",
+        "/entrypoint.sh",
+        "apache2-foreground"
+      ],
+      "resourceShare": {
+        "weight": 1,
+        "minCpu": "0.05",
+        "minMemory": "64Mi"
+      }
+    },
+    {
+      "name": "db",
+      "type": "deployment",
+      "image": "mariadb:10.11@sha256:aed943ea1f5904cc600bc1459fb25fe09b1a4cf76b6c1ef9a65af57a8b9f1738",
+      "ports": [
+        {
+          "port": 3306,
+          "protocol": "TCP",
+          "ingress": false
+        }
+      ],
+      "volumes": [
+        "db"
+      ],
+      "command": [
+        "/bin/sh",
+        "-ec",
+        "set -eu\nexport MYSQL_ROOT_PASSWORD=\"${KI_C_DB__MYSQL_ROOT_PASSWORD}\"\nexport MYSQL_DATABASE=\"${KI_C_DB__MYSQL_DATABASE}\"\nexport MYSQL_USER=\"${KI_C_DB__MYSQL_USER}\"\nexport MYSQL_PASSWORD=\"${KI_C_DB__MYSQL_PASSWORD}\"\nunset KIUNIT_MATOMO_DATABASE_PASSWORD KIUNIT_MYSQL_ROOT_PASSWORD KI_C_DB__MYSQL_DATABASE KI_C_DB__MYSQL_PASSWORD KI_C_DB__MYSQL_ROOT_PASSWORD KI_C_DB__MYSQL_USER KI_C_MATOMO__MATOMO_DATABASE_DB KI_C_MATOMO__MATOMO_DATABASE_DBNAME KI_C_MATOMO__MATOMO_DATABASE_HOST KI_C_MATOMO__MATOMO_DATABASE_PASSWORD KI_C_MATOMO__MATOMO_DATABASE_USER KI_C_MATOMO__MATOMO_DATABASE_USERNAME KI_WAIT_MATOMO__DB\nexec \"$@\"",
+        "kiunit-scoped-environment",
+        "docker-entrypoint.sh",
+        "--max-allowed-packet=64MB"
+      ],
+      "resourceShare": {
+        "weight": 1,
+        "minCpu": "0.05",
+        "minMemory": "64Mi"
+      }
+    }
+  ],
+  "networking": {
+    "ingress_ports": [
+      {
+        "port": 443,
+        "protocol": "TCP",
+        "tls": true
+      }
+    ],
+    "host_ports": [],
+    "websocket": true,
+    "notes": "Website und TLS-Zuordnung erfolgen in Insula; interne Komponenten bleiben im Tenant-Netz."
+  },
+  "volumes": [
+    {
+      "local_path": "matomo",
+      "container_path": "/var/www/html",
+      "description": "Persistente Anwendungsdaten; Volume-Initialisierung anhand der Quellkonfiguration geprüft."
+    },
+    {
+      "local_path": "db",
+      "container_path": "/var/lib/mysql",
+      "description": "Persistente Anwendungsdaten; Volume-Initialisierung anhand der Quellkonfiguration geprüft."
+    }
+  ],
+  "resources": {
+    "minimum": {
+      "cpu": "1",
+      "memory": "2Gi",
+      "storage": "5Gi"
+    },
+    "recommended": {
+      "cpu": "2",
+      "memory": "4Gi",
+      "storage": "10Gi"
+    }
+  },
+  "health_check": {
+    "initial_delay_seconds": 60,
+    "period_seconds": 30,
+    "port": 80
+  },
+  "parameters": [],
+  "tags": [
+    "kiunit",
+    "open-source",
+    "analytics"
+  ],
+  "env_vars": {
+    "fixed": {
+      "KI_C_MATOMO__MATOMO_DATABASE_HOST": "{{SERVICE:db}}",
+      "KI_C_MATOMO__MATOMO_DATABASE_DB": "matomo",
+      "KI_C_MATOMO__MATOMO_DATABASE_USER": "matomo",
+      "KI_C_MATOMO__MATOMO_DATABASE_PASSWORD": "{{ENV:KIUNIT_MATOMO_DATABASE_PASSWORD}}",
+      "KI_C_MATOMO__MATOMO_DATABASE_USERNAME": "matomo",
+      "KI_C_MATOMO__MATOMO_DATABASE_DBNAME": "matomo",
+      "KI_C_DB__MYSQL_ROOT_PASSWORD": "{{ENV:KIUNIT_MYSQL_ROOT_PASSWORD}}",
+      "KI_C_DB__MYSQL_DATABASE": "matomo",
+      "KI_C_DB__MYSQL_USER": "matomo",
+      "KI_C_DB__MYSQL_PASSWORD": "{{ENV:KIUNIT_MATOMO_DATABASE_PASSWORD}}",
+      "KI_WAIT_MATOMO__DB": "{{SERVICE:db}}"
+    },
+    "generated": [
+      "KIUNIT_MATOMO_DATABASE_PASSWORD",
+      "KIUNIT_MYSQL_ROOT_PASSWORD"
+    ],
+    "configurable": []
+  }
+}

@@ -1,0 +1,140 @@
+{
+  "name": "SearXNG",
+  "code": "kiunit-searxng",
+  "type": "application",
+  "version": "2026.12.4",
+  "versionLockMode": "strict",
+  "description": "Private Metasuche mit Weboberfläche und JSON-Suchergebnissen für eigene Anwendungen.",
+  "url": "https://github.com/searxng/searxng",
+  "documentation": "https://github.com/searxng/searxng",
+  "category": "productivity",
+  "tenancy": [
+    "single-tenant"
+  ],
+  "components": [
+    {
+      "name": "app",
+      "type": "deployment",
+      "image": "caddy:2-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0",
+      "ports": [
+        {
+          "port": 8080,
+          "protocol": "TCP",
+          "ingress": true
+        }
+      ],
+      "volumes": [],
+      "command": [
+        "/bin/sh",
+        "-ec",
+        "set -eu\nKIUNIT_PASSWORD_HASH=\"$(caddy hash-password --plaintext \"$KIUNIT_WEB_PASSWORD\")\"\nexport KIUNIT_PASSWORD_HASH\ncat > /tmp/kiunit.Caddyfile <<'CADDY'\n{\n    admin off\n    auto_https off\n}\n:8080 {\n    basic_auth {\n        {$KIUNIT_WEB_USER} {$KIUNIT_PASSWORD_HASH}\n    }\n    reverse_proxy {$KIUNIT_UPSTREAM} {\n        flush_interval -1\n        header_up -Authorization\n        header_up X-Forwarded-Proto https\n    }\n}\nCADDY\nexec caddy run --config /tmp/kiunit.Caddyfile --adapter caddyfile\n"
+      ],
+      "resourceShare": {
+        "weight": 1,
+        "minCpu": "0.05",
+        "minMemory": "64Mi"
+      }
+    },
+    {
+      "name": "backend",
+      "type": "deployment",
+      "image": "searxng/searxng:latest@sha256:a20a461d9fc6b6ac3715291d8aa2b180ba0ce479a0663cbe068a5ee95e77f7b9",
+      "ports": [
+        {
+          "port": 8080,
+          "protocol": "TCP",
+          "ingress": false
+        }
+      ],
+      "volumes": [
+        "config",
+        "cache"
+      ],
+      "command": [
+        "/bin/sh",
+        "-ec",
+        "set -eu\n/usr/local/searxng/.venv/bin/python - <<'PY'\nimport os,yaml\nfrom pathlib import Path\np=Path('/etc/searxng/settings.yml')\ncfg=yaml.safe_load(p.read_text()) if p.exists() else {'use_default_settings':True}\ncfg=cfg or {'use_default_settings':True}\ncfg.setdefault('server',{}).update(secret_key=os.environ['SEARXNG_SECRET'],limiter=False,public_instance=False,base_url=os.environ['SEARXNG_BASE_URL'])\ncfg.setdefault('search',{})['formats']=['html','json']\np.write_text(yaml.safe_dump(cfg,sort_keys=False))\nPY\nexec /usr/local/searxng/entrypoint.sh\n"
+      ],
+      "resourceShare": {
+        "weight": 4,
+        "minCpu": "0.05",
+        "minMemory": "64Mi"
+      }
+    }
+  ],
+  "networking": {
+    "ingress_ports": [
+      {
+        "port": 443,
+        "protocol": "TCP",
+        "tls": true
+      }
+    ],
+    "host_ports": [],
+    "websocket": true,
+    "notes": "Nur den geschützten app-Service veröffentlichen. Interne Komponenten erhalten keine Ingress-Route. TLS stellt Insula bereit."
+  },
+  "volumes": [
+    {
+      "local_path": "config",
+      "container_path": "/etc/searxng"
+    },
+    {
+      "local_path": "cache",
+      "container_path": "/var/cache/searxng"
+    }
+  ],
+  "resources": {
+    "minimum": {
+      "cpu": "0.5",
+      "memory": "512Mi",
+      "storage": "5Gi"
+    },
+    "recommended": {
+      "cpu": "1",
+      "memory": "1Gi",
+      "storage": "5Gi"
+    }
+  },
+  "health_check": {
+    "initial_delay_seconds": 60,
+    "period_seconds": 30,
+    "port": 8080
+  },
+  "parameters": [
+    {
+      "key": "KIUNIT_WEB_USER",
+      "label": "Zugang am geschützten Webportal",
+      "type": "string",
+      "required": false,
+      "default": "operator"
+    },
+    {
+      "key": "SEARXNG_BASE_URL",
+      "label": "Vollständige öffentliche HTTPS-Adresse",
+      "type": "string",
+      "required": true
+    }
+  ],
+  "tags": [
+    "kiunit",
+    "open-source",
+    "productivity",
+    "ai-wissen"
+  ],
+  "env_vars": {
+    "fixed": {
+      "KIUNIT_UPSTREAM": "http://{{SERVICE:backend}}:8080",
+      "KIUNIT_WEB_USER": "operator",
+      "SEARXNG_SETTINGS_PATH": "/etc/searxng/settings.yml"
+    },
+    "generated": [
+      "KIUNIT_WEB_PASSWORD",
+      "SEARXNG_SECRET"
+    ],
+    "configurable": [
+      "KIUNIT_WEB_USER",
+      "SEARXNG_BASE_URL"
+    ]
+  }
+}

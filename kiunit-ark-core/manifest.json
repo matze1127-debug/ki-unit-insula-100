@@ -1,0 +1,152 @@
+{
+  "name": "ARK Core KFZ-Werkstatt",
+  "code": "kiunit-ark-core",
+  "type": "application",
+  "version": "2026.12.10",
+  "description": "Reparaturannahme, Fahrzeugpruefung, Kostenvoranschlaege, Arbeiten, Teile, Rechnungen. Laravel/MySQL/Redis; Custom OCI-Image zu bauen.",
+  "url": "https://github.com/EdwardSoaresJr/ark-core",
+  "documentation": "https://github.com/EdwardSoaresJr/ark-core",
+  "category": "productivity",
+  "tenancy": [
+    "single-tenant"
+  ],
+  "components": [
+    {
+      "name": "app",
+      "type": "deployment",
+      "image": "ghcr.io/REPLACE_OWNER/kiunit-ark-core:BUILD_REQUIRED",
+      "ports": [
+        {
+          "port": 8088,
+          "protocol": "TCP",
+          "ingress": true
+        }
+      ],
+      "volumes": [
+        "storage"
+      ],
+      "resourceShare": {
+        "weight": 1,
+        "minCpu": "100m",
+        "minMemory": "128Mi"
+      }
+    },
+    {
+      "name": "database",
+      "type": "deployment",
+      "image": "mariadb:11.4",
+      "ports": [
+        {
+          "port": 3306,
+          "protocol": "TCP",
+          "ingress": false
+        }
+      ],
+      "volumes": [
+        "database"
+      ],
+      "resourceShare": {
+        "weight": 1,
+        "minCpu": "100m",
+        "minMemory": "128Mi"
+      },
+      "database": "mariadb"
+    },
+    {
+      "name": "redis",
+      "type": "deployment",
+      "image": "redis:7-alpine",
+      "ports": [
+        {
+          "port": 6379,
+          "protocol": "TCP",
+          "ingress": false
+        }
+      ],
+      "volumes": [
+        "redis"
+      ],
+      "resourceShare": {
+        "weight": 1,
+        "minCpu": "100m",
+        "minMemory": "128Mi"
+      }
+    }
+  ],
+  "networking": {
+    "ingress_ports": [
+      {
+        "port": 443,
+        "protocol": "TCP",
+        "tls": true
+      }
+    ],
+    "host_ports": [],
+    "websocket": false,
+    "notes": "ARK /setup Onboarding erfordert Installationstest; image muss die volle Upstream Compose-Umgebung umsetzen."
+  },
+  "volumes": [
+    {
+      "local_path": "storage",
+      "container_path": "/var/www/html/storage",
+      "description": "Belege und Dateiuploads"
+    },
+    {
+      "local_path": "database",
+      "container_path": "/var/lib/mysql",
+      "description": "Datenbankpersistenz"
+    },
+    {
+      "local_path": "redis",
+      "container_path": "/data",
+      "description": "Queue- und Sessiondaten"
+    }
+  ],
+  "resources": {
+    "minimum": {
+      "cpu": "1",
+      "memory": "1Gi",
+      "storage": "5Gi"
+    },
+    "recommended": {
+      "cpu": "4",
+      "memory": "8Gi",
+      "storage": "30Gi"
+    }
+  },
+  "health_check": {
+    "port": 8088,
+    "initial_delay_seconds": 90,
+    "period_seconds": 30
+  },
+  "parameters": [],
+  "tags": [
+    "kiunit",
+    "source-verified",
+    "new-manifest",
+    "not-live-tested",
+    "pilot",
+    "image-build-pipeline-prepared"
+  ],
+  "env_vars": {
+    "fixed": {
+      "DB_CONNECTION": "mysql",
+      "DB_HOST": "{{SERVICE:database}}",
+      "DB_PORT": "3306",
+      "DB_DATABASE": "arkcore",
+      "DB_USERNAME": "arkcore",
+      "MARIADB_DATABASE": "arkcore",
+      "MARIADB_USER": "arkcore",
+      "QUEUE_CONNECTION": "redis",
+      "REDIS_HOST": "{{SERVICE:redis}}",
+      "APP_ENV": "production"
+    },
+    "generated": [
+      "MARIADB_ROOT_PASSWORD",
+      "MARIADB_PASSWORD",
+      "APP_KEY",
+      "REDIS_PASSWORD"
+    ],
+    "configurable": []
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "name": "Gotify",
+  "code": "kiunit-gotify",
+  "type": "application",
+  "version": "2026.12.4",
+  "versionLockMode": "strict",
+  "description": "Lokale Push-Benachrichtigungen für Systeme, Abläufe und Anwendungen.",
+  "url": "https://github.com/gotify/server",
+  "documentation": "https://gotify.net/docs/install",
+  "category": "communication",
+  "tenancy": [
+    "single-tenant"
+  ],
+  "components": [
+    {
+      "name": "app",
+      "type": "deployment",
+      "image": "gotify/server:3.1.1@sha256:44fc5bbd1c0618878e33073d38c2c13126b48f245c3fe12236b1da48eb203b86",
+      "ports": [
+        {
+          "port": 80,
+          "protocol": "TCP",
+          "ingress": true
+        }
+      ],
+      "volumes": [
+        "data"
+      ]
+    }
+  ],
+  "networking": {
+    "ingress_ports": [
+      {
+        "port": 443,
+        "protocol": "TCP",
+        "tls": true
+      }
+    ],
+    "host_ports": [],
+    "websocket": true,
+    "notes": "TLS und Website-Zuordnung erfolgen durch Insula. Eine Installation je Kunde."
+  },
+  "volumes": [
+    {
+      "local_path": "data",
+      "container_path": "/app/data"
+    }
+  ],
+  "resources": {
+    "minimum": {
+      "cpu": "0.5",
+      "memory": "512Mi",
+      "storage": "5Gi"
+    },
+    "recommended": {
+      "cpu": "1",
+      "memory": "1Gi",
+      "storage": "5Gi"
+    }
+  },
+  "health_check": {
+    "initial_delay_seconds": 60,
+    "period_seconds": 30,
+    "port": 80
+  },
+  "parameters": [
+    {
+      "key": "GOTIFY_DEFAULTUSER_NAME",
+      "label": "Administrator",
+      "type": "string",
+      "required": false,
+      "default": "admin"
+    }
+  ],
+  "tags": [
+    "kiunit",
+    "open-source",
+    "communication"
+  ],
+  "env_vars": {
+    "fixed": {
+      "GOTIFY_DEFAULTUSER_NAME": "admin"
+    },
+    "generated": [
+      "GOTIFY_DEFAULTUSER_PASS"
+    ],
+    "configurable": [
+      "GOTIFY_DEFAULTUSER_NAME"
+    ]
+  }
+}

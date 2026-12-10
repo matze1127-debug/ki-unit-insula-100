@@ -1,0 +1,138 @@
+{
+  "name": "Keycloak",
+  "code": "kiunit-keycloak",
+  "type": "application",
+  "version": "2026.12.4",
+  "versionLockMode": "strict",
+  "description": "Single Sign-on, Benutzer, Gruppen, Rollen und OIDC/SAML für die Unternehmensanwendungen.",
+  "url": "https://github.com/keycloak/keycloak",
+  "documentation": "https://www.keycloak.org/server/containers",
+  "category": "identity",
+  "tenancy": [
+    "single-tenant"
+  ],
+  "components": [
+    {
+      "name": "app",
+      "type": "deployment",
+      "image": "quay.io/keycloak/keycloak:latest@sha256:7e66a96e4739239070aeaf72e4c5decf0f7f682cfc725b9f7ea2b336eaba38b3",
+      "ports": [
+        {
+          "port": 8080,
+          "protocol": "TCP",
+          "ingress": true
+        }
+      ],
+      "volumes": [],
+      "command": [
+        "/opt/keycloak/bin/kc.sh",
+        "start"
+      ],
+      "resourceShare": {
+        "weight": 4,
+        "minCpu": "0.05",
+        "minMemory": "64Mi"
+      }
+    },
+    {
+      "name": "database",
+      "type": "deployment",
+      "image": "postgres:16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d",
+      "ports": [
+        {
+          "port": 5432,
+          "protocol": "TCP",
+          "ingress": false
+        }
+      ],
+      "volumes": [
+        "database"
+      ],
+      "database": "postgresql",
+      "resourceShare": {
+        "weight": 1,
+        "minCpu": "0.05",
+        "minMemory": "64Mi"
+      }
+    }
+  ],
+  "networking": {
+    "ingress_ports": [
+      {
+        "port": 443,
+        "protocol": "TCP",
+        "tls": true
+      }
+    ],
+    "host_ports": [],
+    "websocket": true,
+    "notes": "TLS und Website-Zuordnung erfolgen durch Insula. Eine Installation je Kunde."
+  },
+  "volumes": [
+    {
+      "local_path": "database",
+      "container_path": "/var/lib/postgresql/data"
+    }
+  ],
+  "resources": {
+    "minimum": {
+      "cpu": "0.5",
+      "memory": "512Mi",
+      "storage": "10Gi"
+    },
+    "recommended": {
+      "cpu": "2",
+      "memory": "3Gi",
+      "storage": "10Gi"
+    }
+  },
+  "health_check": {
+    "initial_delay_seconds": 60,
+    "period_seconds": 30,
+    "port": 8080
+  },
+  "parameters": [
+    {
+      "key": "KC_HOSTNAME",
+      "label": "Öffentliche HTTPS-Adresse",
+      "type": "string",
+      "required": true,
+      "description": "Vollständige HTTPS-URL der Website, die dieser Installation in Insula zugeordnet wird."
+    },
+    {
+      "key": "KC_BOOTSTRAP_ADMIN_USERNAME",
+      "label": "Bootstrap-Administrator",
+      "type": "string",
+      "required": false,
+      "default": "admin"
+    }
+  ],
+  "tags": [
+    "kiunit",
+    "open-source",
+    "identity"
+  ],
+  "env_vars": {
+    "fixed": {
+      "POSTGRES_DB": "keycloak",
+      "POSTGRES_USER": "keycloak",
+      "PGDATA": "/var/lib/postgresql/data/pgdata",
+      "KC_DB": "postgres",
+      "KC_DB_URL": "jdbc:postgresql://{{SERVICE:database}}:5432/keycloak",
+      "KC_DB_USERNAME": "keycloak",
+      "KC_DB_PASSWORD": "{{ENV:POSTGRES_PASSWORD}}",
+      "KC_HTTP_ENABLED": "true",
+      "KC_PROXY_HEADERS": "xforwarded",
+      "KC_HEALTH_ENABLED": "true",
+      "KC_BOOTSTRAP_ADMIN_USERNAME": "admin"
+    },
+    "generated": [
+      "POSTGRES_PASSWORD",
+      "KC_BOOTSTRAP_ADMIN_PASSWORD"
+    ],
+    "configurable": [
+      "KC_HOSTNAME",
+      "KC_BOOTSTRAP_ADMIN_USERNAME"
+    ]
+  }
+}

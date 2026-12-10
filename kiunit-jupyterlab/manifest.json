@@ -1,0 +1,103 @@
+{
+  "name": "JupyterLab",
+  "code": "kiunit-jupyterlab",
+  "type": "application",
+  "version": "2026.12.4",
+  "versionLockMode": "strict",
+  "description": "Privater Python-/Data-Science-Arbeitsplatz mit JupyterLab, wissenschaftlichen Bibliotheken und Terminal.",
+  "url": "https://github.com/jupyterlab/jupyterlab",
+  "documentation": "https://github.com/jupyterlab/jupyterlab",
+  "category": "development",
+  "tenancy": [
+    "single-tenant"
+  ],
+  "components": [
+    {
+      "name": "app",
+      "type": "deployment",
+      "image": "quay.io/jupyter/scipy-notebook:latest@sha256:335e171343034e5fcd477e03dde03aad5a56d3b1c84f49d457332a605bce29c9",
+      "ports": [
+        {
+          "port": 8888,
+          "protocol": "TCP",
+          "ingress": true
+        }
+      ],
+      "volumes": [
+        "home"
+      ],
+      "resourceShare": {
+        "weight": 100,
+        "minCpu": "100m",
+        "minMemory": "128Mi"
+      },
+      "command": [
+        "tini",
+        "-g",
+        "--",
+        "start.sh",
+        "start-notebook.py",
+        "--ServerApp.ip=0.0.0.0",
+        "--ServerApp.port=8888",
+        "--ServerApp.open_browser=False",
+        "--ServerApp.trust_xheaders=True",
+        "--ServerApp.allow_remote_access=True",
+        "--ServerApp.root_dir=/home/jovyan",
+        "--ServerApp.log_level=WARN"
+      ]
+    }
+  ],
+  "networking": {
+    "ingress_ports": [
+      {
+        "port": 443,
+        "protocol": "TCP",
+        "tls": true
+      }
+    ],
+    "host_ports": [],
+    "websocket": true
+  },
+  "volumes": [
+    {
+      "local_path": "home",
+      "container_path": "/home/jovyan",
+      "description": "Notebooks, Projektdateien, Benutzerkonfiguration und im Home installierte Pakete"
+    }
+  ],
+  "resources": {
+    "minimum": {
+      "cpu": "1",
+      "memory": "2Gi",
+      "storage": "10Gi"
+    },
+    "recommended": {
+      "cpu": "2",
+      "memory": "4Gi",
+      "storage": "30Gi"
+    }
+  },
+  "health_check": {
+    "port": 8888,
+    "path": "/",
+    "initial_delay_seconds": 120,
+    "period_seconds": 30
+  },
+  "parameters": [],
+  "env_vars": {
+    "fixed": {
+      "GRANT_SUDO": "no"
+    },
+    "generated": [
+      "JUPYTER_TOKEN"
+    ],
+    "configurable": []
+  },
+  "tags": [
+    "ki-unit",
+    "open-source",
+    "enterprise",
+    "jupyterlab",
+    "infrastructure-module"
+  ]
+}

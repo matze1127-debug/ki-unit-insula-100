@@ -1,0 +1,87 @@
+{
+  "name": "Kiwix Offline-Bibliothek",
+  "code": "kiunit-kiwix",
+  "type": "application",
+  "version": "3.8.2",
+  "versionLockMode": "advisory",
+  "description": "Interne Offline-Wissensbibliothek für ZIM-Archive, Wikipedia, Handbücher und mit Zimit erfasste Websites.",
+  "url": "https://kiwix.org",
+  "documentation": "https://github.com/kiwix/kiwix-tools",
+  "category": "documentation",
+  "tenancy": [
+    "single-tenant"
+  ],
+  "components": [
+    {
+      "name": "kiwix",
+      "type": "deployment",
+      "image": "ghcr.io/kiwix/kiwix-serve:3.8.2@sha256:e478554a9920412eeb5ce1d73f24e4b28445ebed233187cdd03c623c32be46a5",
+      "ports": [
+        {
+          "port": 8080,
+          "protocol": "TCP",
+          "ingress": true
+        }
+      ],
+      "volumes": [
+        "data"
+      ],
+      "command": [
+        "/bin/sh",
+        "-ec",
+        "set -eu\numask 022\nif [ ! -f /data/library.xml ]; then\n  printf '%s\\n' '<?xml version=\"1.0\" encoding=\"UTF-8\"?>' '<library version=\"20110515\"></library>' > /data/library.xml\nfi\nexec /usr/bin/dumb-init -- /usr/local/bin/kiwix-serve --port=8080 --monitorLibrary --library /data/library.xml\n"
+      ]
+    }
+  ],
+  "networking": {
+    "ingress_ports": [
+      {
+        "port": 443,
+        "protocol": "TCP",
+        "tls": true,
+        "description": "Offline-Bibliothek im privaten Appliance-Netz"
+      }
+    ],
+    "host_ports": [],
+    "websocket": true,
+    "notes": "Kiwix hat keine eigene Anmeldung. Diese Bibliotheksroute nur im privaten Appliance-/VPN-Netz oder hinter vorhandener zentraler Authentifizierung freigeben."
+  },
+  "volumes": [
+    {
+      "local_path": "data",
+      "container_path": "/data",
+      "description": "ZIM-Archive und automatisch überwachter Bibliotheksindex library.xml"
+    }
+  ],
+  "resources": {
+    "minimum": {
+      "cpu": "0.25",
+      "memory": "256Mi",
+      "storage": "10Gi"
+    },
+    "recommended": {
+      "cpu": "1",
+      "memory": "1Gi",
+      "storage": "100Gi"
+    }
+  },
+  "health_check": {
+    "port": 8080,
+    "initial_delay_seconds": 60,
+    "period_seconds": 30,
+    "path": "/"
+  },
+  "parameters": [],
+  "tags": [
+    "ki-unit",
+    "offline",
+    "knowledge",
+    "kiwix",
+    "zim"
+  ],
+  "env_vars": {
+    "fixed": {},
+    "generated": [],
+    "configurable": []
+  }
+}

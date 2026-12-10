@@ -1,0 +1,168 @@
+{
+  "name": "EspoCRM",
+  "code": "kiunit-espocrm",
+  "type": "application",
+  "version": "2026.12.4",
+  "versionLockMode": "strict",
+  "description": "Kunden, Kontakte, Vertriebschancen und Aufgaben für Vertrieb und Service.",
+  "url": "https://github.com/espocrm/espocrm",
+  "documentation": "https://docs.espocrm.com/administration/docker/installation/",
+  "category": "productivity",
+  "tenancy": [
+    "single-tenant"
+  ],
+  "components": [
+    {
+      "name": "app",
+      "type": "deployment",
+      "image": "espocrm:latest@sha256:fcf1ed32e5c9c333adeb95875bb56f1e3ad455437b1a368f773536ec4437c95b",
+      "ports": [
+        {
+          "port": 80,
+          "protocol": "TCP",
+          "ingress": true
+        }
+      ],
+      "volumes": [
+        "data",
+        "custom",
+        "client"
+      ],
+      "resourceShare": {
+        "weight": 4,
+        "minCpu": "0.05",
+        "minMemory": "64Mi"
+      }
+    },
+    {
+      "name": "daemon",
+      "type": "deployment",
+      "image": "espocrm:latest@sha256:fcf1ed32e5c9c333adeb95875bb56f1e3ad455437b1a368f773536ec4437c95b",
+      "ports": [],
+      "volumes": [
+        "data",
+        "custom",
+        "client"
+      ],
+      "command": [
+        "docker-daemon.sh"
+      ],
+      "resourceShare": {
+        "weight": 1,
+        "minCpu": "0.05",
+        "minMemory": "64Mi"
+      }
+    },
+    {
+      "name": "database",
+      "type": "deployment",
+      "image": "mariadb:11.4@sha256:221c31c85c2243416cd7067326bc803694243bcf1d1edd3e655bee3e3124a476",
+      "ports": [
+        {
+          "port": 3306,
+          "protocol": "TCP",
+          "ingress": false
+        }
+      ],
+      "volumes": [
+        "database"
+      ],
+      "database": "mariadb",
+      "resourceShare": {
+        "weight": 1,
+        "minCpu": "0.05",
+        "minMemory": "64Mi"
+      }
+    }
+  ],
+  "networking": {
+    "ingress_ports": [
+      {
+        "port": 443,
+        "protocol": "TCP",
+        "tls": true
+      }
+    ],
+    "host_ports": [],
+    "websocket": true,
+    "notes": "TLS und Website-Zuordnung erfolgen durch Insula. Eine Installation je Kunde."
+  },
+  "volumes": [
+    {
+      "local_path": "data",
+      "container_path": "/var/www/html/data"
+    },
+    {
+      "local_path": "custom",
+      "container_path": "/var/www/html/custom"
+    },
+    {
+      "local_path": "client",
+      "container_path": "/var/www/html/client/custom"
+    },
+    {
+      "local_path": "database",
+      "container_path": "/var/lib/mysql"
+    }
+  ],
+  "resources": {
+    "minimum": {
+      "cpu": "0.5",
+      "memory": "512Mi",
+      "storage": "10Gi"
+    },
+    "recommended": {
+      "cpu": "1",
+      "memory": "3Gi",
+      "storage": "10Gi"
+    }
+  },
+  "health_check": {
+    "initial_delay_seconds": 60,
+    "period_seconds": 30,
+    "port": 80
+  },
+  "parameters": [
+    {
+      "key": "ESPOCRM_SITE_URL",
+      "label": "Öffentliche HTTPS-Adresse",
+      "type": "string",
+      "required": true,
+      "description": "Vollständige HTTPS-URL der Website, die dieser Installation in Insula zugeordnet wird."
+    },
+    {
+      "key": "ESPOCRM_ADMIN_USERNAME",
+      "label": "Administrator",
+      "type": "string",
+      "required": false,
+      "default": "admin"
+    }
+  ],
+  "tags": [
+    "kiunit",
+    "open-source",
+    "productivity"
+  ],
+  "env_vars": {
+    "fixed": {
+      "MARIADB_DATABASE": "espocrm",
+      "MARIADB_USER": "espocrm",
+      "ESPOCRM_DATABASE_HOST": "{{SERVICE:database}}",
+      "ESPOCRM_DATABASE_NAME": "espocrm",
+      "ESPOCRM_DATABASE_USER": "espocrm",
+      "ESPOCRM_DATABASE_PASSWORD": "{{ENV:MARIADB_PASSWORD}}",
+      "ESPOCRM_LANGUAGE": "de_DE",
+      "ESPOCRM_TIME_ZONE": "Europe/Berlin",
+      "ESPOCRM_ADMIN_USERNAME": "admin"
+    },
+    "generated": [
+      "MARIADB_PASSWORD",
+      "MARIADB_ROOT_PASSWORD",
+      "ESPOCRM_ADMIN_PASSWORD"
+    ],
+    "configurable": [
+      "ESPOCRM_SITE_URL",
+      "ESPOCRM_ADMIN_USERNAME"
+    ]
+  }
+}

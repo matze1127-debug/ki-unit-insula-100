@@ -1,0 +1,156 @@
+{
+  "name": "Openfront Dealership Autohaus",
+  "code": "kiunit-openfront-dealership",
+  "type": "application",
+  "version": "2026.12.10",
+  "description": "Open-Source Autohausmanagement mit Fahrzeugen, Verkauf, Service und Finanzen. Next.js/Keystone/Prisma; kundenspezifisches OCI-Image erforderlich.",
+  "url": "https://docs.openship.org/docs/openfront/dealership/getting-started",
+  "documentation": "https://docs.openship.org/docs/openfront/dealership/getting-started",
+  "category": "productivity",
+  "tenancy": [
+    "single-tenant"
+  ],
+  "components": [
+    {
+      "name": "app",
+      "type": "deployment",
+      "image": "ghcr.io/REPLACE_OWNER/kiunit-openfront-dealership:BUILD_REQUIRED",
+      "ports": [
+        {
+          "port": 3000,
+          "protocol": "TCP",
+          "ingress": true
+        }
+      ],
+      "volumes": [],
+      "resourceShare": {
+        "weight": 1,
+        "minCpu": "100m",
+        "minMemory": "128Mi"
+      }
+    },
+    {
+      "name": "database",
+      "type": "deployment",
+      "image": "postgres:17-alpine",
+      "ports": [
+        {
+          "port": 5432,
+          "protocol": "TCP",
+          "ingress": false
+        }
+      ],
+      "volumes": [
+        "database"
+      ],
+      "resourceShare": {
+        "weight": 1,
+        "minCpu": "100m",
+        "minMemory": "128Mi"
+      },
+      "database": "postgresql"
+    }
+  ],
+  "networking": {
+    "ingress_ports": [
+      {
+        "port": 443,
+        "protocol": "TCP",
+        "tls": true
+      }
+    ],
+    "host_ports": [],
+    "websocket": false,
+    "notes": "PostgreSQL wird intern bereitgestellt. Produktionsbetrieb benötigt S3-kompatiblen Objektspeicher; die fünf S3-Werte sind Installationsparameter. Nach Start /dashboard/init und Onboarding ausführen."
+  },
+  "volumes": [
+    {
+      "local_path": "database",
+      "container_path": "/var/lib/postgresql/data",
+      "description": "Datenbankpersistenz"
+    }
+  ],
+  "resources": {
+    "minimum": {
+      "cpu": "1",
+      "memory": "1Gi",
+      "storage": "5Gi"
+    },
+    "recommended": {
+      "cpu": "4",
+      "memory": "8Gi",
+      "storage": "30Gi"
+    }
+  },
+  "health_check": {
+    "port": 3000,
+    "initial_delay_seconds": 90,
+    "period_seconds": 30
+  },
+  "parameters": [
+    {
+      "key": "S3_ENDPOINT",
+      "label": "S3-Endpunkt (HTTPS)",
+      "type": "string",
+      "required": true,
+      "description": "S3-kompatibler Objektspeicher. In Produktion erforderlich."
+    },
+    {
+      "key": "S3_BUCKET_NAME",
+      "label": "S3-Bucket",
+      "type": "string",
+      "required": true,
+      "default": "dealership"
+    },
+    {
+      "key": "S3_REGION",
+      "label": "S3-Region",
+      "type": "string",
+      "required": true,
+      "default": "auto"
+    },
+    {
+      "key": "S3_ACCESS_KEY_ID",
+      "label": "S3 Access Key",
+      "type": "string",
+      "required": true
+    },
+    {
+      "key": "S3_SECRET_ACCESS_KEY",
+      "label": "S3 Secret Key",
+      "type": "secret",
+      "required": true
+    }
+  ],
+  "tags": [
+    "kiunit",
+    "source-verified",
+    "new-manifest",
+    "not-live-tested",
+    "pilot",
+    "image-build-pipeline-prepared"
+  ],
+  "env_vars": {
+    "fixed": {
+      "DATABASE_URL": "postgresql://dealership:{{ENV_URLSAFE:POSTGRES_PASSWORD}}@{{SERVICE:database}}:5432/dealership",
+      "POSTGRES_DB": "dealership",
+      "POSTGRES_USER": "dealership",
+      "NODE_ENV": "production",
+      "PORT": "3000",
+      "PUBLIC_SIGNUPS_ALLOWED": "false",
+      "S3_BUCKET_NAME": "dealership",
+      "S3_REGION": "auto"
+    },
+    "generated": [
+      "POSTGRES_PASSWORD",
+      "SESSION_SECRET"
+    ],
+    "configurable": [
+      "S3_ENDPOINT",
+      "S3_BUCKET_NAME",
+      "S3_REGION",
+      "S3_ACCESS_KEY_ID",
+      "S3_SECRET_ACCESS_KEY"
+    ]
+  }
+}

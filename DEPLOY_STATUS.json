@@ -1,0 +1,12 @@
+{
+  "targetCount": 100,
+  "nativeManifestCount": 100,
+  "localHttpTested": false,
+  "publicPublished": false,
+  "publicSiteUrl": null,
+  "liveInsulaImports": 0,
+  "liveOneClickInstalls": 0,
+  "unbuiltImageCount": 7,
+  "old304SiteUnchanged": true,
+  "note": "Static site ready for hosting; publication needs Netlify Drop, GitHub Pages or ChatGPT Sites access."
+}

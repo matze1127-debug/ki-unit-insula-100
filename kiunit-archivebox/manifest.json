@@ -1,0 +1,118 @@
+{
+  "name": "ArchiveBox Webarchiv",
+  "code": "kiunit-archivebox",
+  "type": "application",
+  "version": "0.9.77",
+  "versionLockMode": "advisory",
+  "description": "Privates Website-Archiv mit Weboberfläche, Volltextsuche, API und dauerhaft gespeicherten Webseitenartefakten.",
+  "url": "https://archivebox.io",
+  "documentation": "https://docs.archivebox.io",
+  "category": "documentation",
+  "tenancy": [
+    "single-tenant"
+  ],
+  "components": [
+    {
+      "name": "archivebox",
+      "type": "deployment",
+      "image": "archivebox/archivebox:0.9.77@sha256:f63170551ec48d7aa087c71e2d093156dbf4b4ed8680e2f97f22483e3bc71e55",
+      "ports": [
+        {
+          "port": 5797,
+          "protocol": "TCP",
+          "ingress": true
+        }
+      ],
+      "volumes": [
+        "data"
+      ]
+    }
+  ],
+  "networking": {
+    "ingress_ports": [
+      {
+        "port": 443,
+        "protocol": "TCP",
+        "tls": true,
+        "description": "Weboberfläche über HTTPS"
+      }
+    ],
+    "host_ports": [],
+    "websocket": true
+  },
+  "volumes": [
+    {
+      "local_path": "data",
+      "container_path": "/data",
+      "description": "SQLite-Datenbank, Konfiguration, Benutzer und archivierte Website-Dateien"
+    }
+  ],
+  "resources": {
+    "minimum": {
+      "cpu": "1",
+      "memory": "1Gi",
+      "storage": "10Gi"
+    },
+    "recommended": {
+      "cpu": "2",
+      "memory": "4Gi",
+      "storage": "100Gi"
+    }
+  },
+  "health_check": {
+    "port": 5797,
+    "initial_delay_seconds": 60,
+    "period_seconds": 30,
+    "path": "/health/"
+  },
+  "parameters": [
+    {
+      "key": "BASE_URL",
+      "label": "Vollständige ArchiveBox-URL",
+      "type": "string",
+      "required": true
+    },
+    {
+      "key": "ADMIN_USERNAME",
+      "label": "Administratorname",
+      "type": "string",
+      "required": false,
+      "default": "operator"
+    },
+    {
+      "key": "ALLOWED_HOSTS",
+      "label": "Erlaubte Hostnamen",
+      "type": "string",
+      "required": false,
+      "default": "*",
+      "description": "Bei Bedarf auf tatsächlichen Hostnamen und interne Prüfhostnamen beschränken.",
+      "advanced": true
+    }
+  ],
+  "tags": [
+    "ki-unit",
+    "archivebox",
+    "webarchive",
+    "knowledge"
+  ],
+  "env_vars": {
+    "fixed": {
+      "ADMIN_USERNAME": "operator",
+      "ALLOWED_HOSTS": "*",
+      "PUBLIC_ADD_VIEW": "False",
+      "PUBLIC_INDEX": "False",
+      "PERMISSIONS": "private",
+      "ARCHIVEDOTORG_ENABLED": "False",
+      "SERVER_SECURITY_MODE": "safe-onedomain-nojsreplay"
+    },
+    "generated": [
+      "ADMIN_PASSWORD",
+      "SECRET_KEY"
+    ],
+    "configurable": [
+      "BASE_URL",
+      "ADMIN_USERNAME",
+      "ALLOWED_HOSTS"
+    ]
+  }
+}

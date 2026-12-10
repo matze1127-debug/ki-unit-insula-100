@@ -1,0 +1,89 @@
+{
+  "name": "code-server",
+  "code": "kiunit-code-server",
+  "type": "application",
+  "version": "2026.12.4",
+  "versionLockMode": "strict",
+  "description": "Browser-IDE für Entwicklung, Automatisierung und kundeneigene Projekte.",
+  "url": "https://github.com/coder/code-server",
+  "documentation": "https://docs.linuxserver.io/images/docker-code-server/",
+  "category": "development",
+  "tenancy": [
+    "single-tenant"
+  ],
+  "components": [
+    {
+      "name": "app",
+      "type": "deployment",
+      "image": "lscr.io/linuxserver/code-server:4.146.0@sha256:c92acedc80d6d313c55ec90940bd0075e12f0fb05c794707e047cd7d09bfeeb3",
+      "ports": [
+        {
+          "port": 8443,
+          "protocol": "TCP",
+          "ingress": true
+        }
+      ],
+      "volumes": [
+        "config",
+        "projects"
+      ]
+    }
+  ],
+  "networking": {
+    "ingress_ports": [
+      {
+        "port": 443,
+        "protocol": "TCP",
+        "tls": true
+      }
+    ],
+    "host_ports": [],
+    "websocket": true,
+    "notes": "TLS und Website-Zuordnung erfolgen durch Insula. Eine Installation je Kunde."
+  },
+  "volumes": [
+    {
+      "local_path": "config",
+      "container_path": "/config"
+    },
+    {
+      "local_path": "projects",
+      "container_path": "/projects"
+    }
+  ],
+  "resources": {
+    "minimum": {
+      "cpu": "0.5",
+      "memory": "512Mi",
+      "storage": "10Gi"
+    },
+    "recommended": {
+      "cpu": "2",
+      "memory": "4Gi",
+      "storage": "10Gi"
+    }
+  },
+  "health_check": {
+    "initial_delay_seconds": 60,
+    "period_seconds": 30,
+    "port": 8443
+  },
+  "parameters": [],
+  "tags": [
+    "kiunit",
+    "open-source",
+    "development"
+  ],
+  "env_vars": {
+    "fixed": {
+      "PUID": "1000",
+      "PGID": "1000",
+      "TZ": "Europe/Berlin",
+      "DEFAULT_WORKSPACE": "/projects"
+    },
+    "generated": [
+      "PASSWORD"
+    ],
+    "configurable": []
+  }
+}

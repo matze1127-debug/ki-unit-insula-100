@@ -1,0 +1,99 @@
+{
+  "name": "Openobserve",
+  "code": "kiunit-openobserve",
+  "type": "application",
+  "version": "2026.12.4",
+  "versionLockMode": "strict",
+  "description": "OpenObserve (O2) is a cloud-native observability platform that unifies logs, metrics, and traces into one solution. ",
+  "url": "https://github.com/openobserve/openobserve",
+  "documentation": "https://openobserve.ai/docs/",
+  "category": "monitoring",
+  "tenancy": [
+    "single-tenant"
+  ],
+  "components": [
+    {
+      "name": "openobserve",
+      "type": "deployment",
+      "image": "public.ecr.aws/zinclabs/openobserve:v0.70.0@sha256:fb3d917825fbbecae0ef041465394127a45cf98e9c41c558e0cd45b23f055453",
+      "ports": [
+        {
+          "port": 5080,
+          "protocol": "TCP",
+          "ingress": true
+        },
+        {
+          "port": 5081,
+          "protocol": "TCP",
+          "ingress": false
+        }
+      ],
+      "volumes": [
+        "data"
+      ]
+    }
+  ],
+  "networking": {
+    "ingress_ports": [
+      {
+        "port": 443,
+        "protocol": "TCP",
+        "tls": true
+      }
+    ],
+    "host_ports": [],
+    "websocket": true,
+    "notes": "Website und TLS-Zuordnung erfolgen in Insula; interne Komponenten bleiben im Tenant-Netz."
+  },
+  "volumes": [
+    {
+      "local_path": "data",
+      "container_path": "/data",
+      "description": "Persistente Anwendungsdaten; Volume-Initialisierung anhand der Quellkonfiguration geprüft."
+    }
+  ],
+  "resources": {
+    "minimum": {
+      "cpu": "1",
+      "memory": "1Gi",
+      "storage": "5Gi"
+    },
+    "recommended": {
+      "cpu": "2",
+      "memory": "2Gi",
+      "storage": "10Gi"
+    }
+  },
+  "health_check": {
+    "initial_delay_seconds": 60,
+    "period_seconds": 30,
+    "port": 5080
+  },
+  "parameters": [
+    {
+      "key": "KIUNIT_ADMIN_EMAIL",
+      "label": "Admin Email",
+      "type": "string",
+      "required": true,
+      "description": "Wert aus der ursprünglichen Compose-Konfiguration. Vor dem Start passend zur Installation setzen."
+    }
+  ],
+  "tags": [
+    "kiunit",
+    "open-source",
+    "monitoring"
+  ],
+  "env_vars": {
+    "fixed": {
+      "ZO_ROOT_USER_EMAIL": "{{ENV:KIUNIT_ADMIN_EMAIL}}",
+      "ZO_ROOT_USER_PASSWORD": "{{ENV:KIUNIT_ROOT_PASSWORD}}",
+      "ZO_DATA_DIR": "/data"
+    },
+    "generated": [
+      "KIUNIT_ROOT_PASSWORD"
+    ],
+    "configurable": [
+      "KIUNIT_ADMIN_EMAIL"
+    ]
+  }
+}

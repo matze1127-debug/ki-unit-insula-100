@@ -1,0 +1,230 @@
+{
+  "name": "pretix Community",
+  "code": "kiunit-pretix",
+  "type": "application",
+  "version": "2026.12.4",
+  "versionLockMode": "strict",
+  "description": "Veranstaltungen, Anmeldungen, Tickets, Teilnehmerverwaltung und Check-in für Firmenveranstaltungen.",
+  "url": "https://github.com/pretix/pretix",
+  "documentation": "https://docs.pretix.eu/",
+  "category": "productivity",
+  "tenancy": [
+    "single-tenant"
+  ],
+  "components": [
+    {
+      "name": "database",
+      "type": "deployment",
+      "image": "postgres:16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d",
+      "ports": [
+        {
+          "port": 5432,
+          "protocol": "TCP"
+        }
+      ],
+      "volumes": [
+        "database"
+      ],
+      "resourceShare": {
+        "weight": 40,
+        "minCpu": "100m",
+        "minMemory": "128Mi"
+      },
+      "database": "postgresql"
+    },
+    {
+      "name": "cache",
+      "type": "deployment",
+      "image": "valkey/valkey:8.1-alpine@sha256:9971099af41c36e887aabdfe22b80c0fe45df949163dfc9cb434febc57cfc3fc",
+      "ports": [
+        {
+          "port": 6379,
+          "protocol": "TCP"
+        }
+      ],
+      "volumes": [
+        "cache"
+      ],
+      "resourceShare": {
+        "weight": 10,
+        "minCpu": "100m",
+        "minMemory": "128Mi"
+      },
+      "command": [
+        "/usr/local/bin/docker-entrypoint.sh",
+        "valkey-server",
+        "--appendonly",
+        "yes"
+      ]
+    },
+    {
+      "name": "bootstrap",
+      "type": "job",
+      "image": "pretix/standalone:stable@sha256:ac1331d28ebc5038307529fbd3ca220b5ac8c8206c9cf2d608b78784c655a106",
+      "ports": [],
+      "volumes": [
+        "data",
+        "config"
+      ],
+      "resourceShare": {
+        "weight": 50,
+        "minCpu": "100m",
+        "minMemory": "128Mi"
+      },
+      "command": [
+        "python3",
+        "-c",
+        "import configparser,os,pathlib,subprocess,time\npath=pathlib.Path('/etc/pretix/pretix.cfg')\ncfg=configparser.RawConfigParser()\nif path.exists():cfg.read(path)\nsections={\n    'pretix':{'instance_name':os.environ['PRETIX_INSTANCE_NAME'],'url':os.environ['PRETIX_URL'],'currency':'EUR','datadir':'/data','trust_x_forwarded_for':'on','trust_x_forwarded_proto':'on','registration':'off','ecb_rates':'off'},\n    'database':{'backend':'postgresql','name':'pretix','user':'pretix','password':os.environ['POSTGRES_PASSWORD'],'host':os.environ['PRETIX_DB_HOST'],'port':'5432'},\n    'redis':{'location':'redis://'+os.environ['PRETIX_CACHE_HOST']+':6379/0','sessions':'true'},\n    'celery':{'broker':'redis://'+os.environ['PRETIX_CACHE_HOST']+':6379/1','backend':'redis://'+os.environ['PRETIX_CACHE_HOST']+':6379/2'}}\nfor section,values in sections.items():\n    if not cfg.has_section(section):cfg.add_section(section)\n    for key,value in values.items():cfg.set(section,key,value)\nwith path.open('w') as stream:cfg.write(stream)\npath.chmod(0o600)\nfor attempt in range(24):\n    result=subprocess.run(['pretix','migrate','--noinput'])\n    if result.returncode==0:break\n    if attempt==23:raise RuntimeError('Database migration failed')\n    time.sleep(5)\ncode=\"import os; from django.contrib.auth import get_user_model; U=get_user_model(); email=os.environ['PRETIX_ADMIN_EMAIL']; U.objects.filter(email=email).exists() or U.objects.create_superuser(email=email,password=os.environ['PRETIX_ADMIN_PASSWORD'])\"\nsubprocess.run(['pretix','shell','-c',code],check=True)\npathlib.Path('/data/.kiunit-bootstrap-v1').touch()"
+      ]
+    },
+    {
+      "name": "app",
+      "type": "deployment",
+      "image": "pretix/standalone:stable@sha256:ac1331d28ebc5038307529fbd3ca220b5ac8c8206c9cf2d608b78784c655a106",
+      "ports": [
+        {
+          "port": 80,
+          "protocol": "TCP",
+          "ingress": true
+        }
+      ],
+      "volumes": [
+        "data",
+        "config"
+      ],
+      "resourceShare": {
+        "weight": 100,
+        "minCpu": "100m",
+        "minMemory": "128Mi"
+      },
+      "command": [
+        "/bin/sh",
+        "-ec",
+        "until [ -f /data/.kiunit-bootstrap-v1 ]; do sleep 3; done\nexec pretix all"
+      ]
+    },
+    {
+      "name": "periodic",
+      "type": "cronjob",
+      "image": "pretix/standalone:stable@sha256:ac1331d28ebc5038307529fbd3ca220b5ac8c8206c9cf2d608b78784c655a106",
+      "ports": [],
+      "volumes": [
+        "data",
+        "config"
+      ],
+      "resourceShare": {
+        "weight": 20,
+        "minCpu": "100m",
+        "minMemory": "128Mi"
+      },
+      "command": [
+        "/bin/sh",
+        "-ec",
+        "[ -f /data/.kiunit-bootstrap-v1 ] || exit 0\nexec pretix cron"
+      ],
+      "schedule": "*/5 * * * *"
+    }
+  ],
+  "networking": {
+    "ingress_ports": [
+      {
+        "port": 443,
+        "protocol": "TCP",
+        "tls": true
+      }
+    ],
+    "host_ports": [],
+    "websocket": true
+  },
+  "volumes": [
+    {
+      "local_path": "database",
+      "container_path": "/var/lib/postgresql/data",
+      "description": "PostgreSQL-Daten"
+    },
+    {
+      "local_path": "cache",
+      "container_path": "/data",
+      "description": "Persistente Warteschlangen-/Cache-Daten"
+    },
+    {
+      "local_path": "data",
+      "container_path": "/data",
+      "description": "Tickets, Medien, Logs, Instanzschlüssel und Bootstrap-Marker"
+    },
+    {
+      "local_path": "config",
+      "container_path": "/etc/pretix",
+      "description": "pretix.cfg mit Instanz- und Mailkonfiguration"
+    }
+  ],
+  "resources": {
+    "minimum": {
+      "cpu": "1",
+      "memory": "3Gi",
+      "storage": "10Gi"
+    },
+    "recommended": {
+      "cpu": "2",
+      "memory": "8Gi",
+      "storage": "30Gi"
+    }
+  },
+  "health_check": {
+    "port": 80,
+    "path": "/",
+    "initial_delay_seconds": 300,
+    "period_seconds": 30
+  },
+  "parameters": [
+    {
+      "key": "PRETIX_URL",
+      "label": "Öffentliche HTTPS-URL",
+      "type": "string",
+      "required": true,
+      "description": "Vollständige URL derselben Domain, die im Insula-Ingress zugeordnet wird."
+    },
+    {
+      "key": "PRETIX_ADMIN_EMAIL",
+      "label": "Administrator: E-Mail",
+      "type": "string",
+      "required": true,
+      "description": ""
+    },
+    {
+      "key": "PRETIX_INSTANCE_NAME",
+      "label": "Instanzname",
+      "type": "string",
+      "required": false,
+      "description": "",
+      "default": "Veranstaltungen"
+    }
+  ],
+  "env_vars": {
+    "fixed": {
+      "POSTGRES_DB": "pretix",
+      "POSTGRES_USER": "pretix",
+      "PGDATA": "/var/lib/postgresql/data/pgdata",
+      "PRETIX_INSTANCE_NAME": "Veranstaltungen",
+      "AUTOMIGRATE": "skip",
+      "NUM_WORKERS": "2",
+      "PRETIX_DB_HOST": "{{SERVICE:database}}",
+      "PRETIX_CACHE_HOST": "{{SERVICE:cache}}"
+    },
+    "generated": [
+      "POSTGRES_PASSWORD",
+      "PRETIX_ADMIN_PASSWORD"
+    ],
+    "configurable": [
+      "PRETIX_URL",
+      "PRETIX_ADMIN_EMAIL",
+      "PRETIX_INSTANCE_NAME"
+    ]
+  },
+  "tags": [
+    "ki-unit",
+    "open-source",
+    "enterprise",
+    "pretix"
+  ]
+}

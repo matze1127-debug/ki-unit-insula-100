@@ -1,0 +1,156 @@
+{
+  "name": "Qdrant MCP",
+  "code": "kiunit-qdrant-mcp",
+  "type": "application",
+  "version": "2026.12.4",
+  "versionLockMode": "strict",
+  "description": "MCP-Suche in einer vorhandenen Qdrant-Collection mit lokalem Embedding-Modell.",
+  "url": "https://github.com/qdrant/mcp-server-qdrant",
+  "documentation": "https://github.com/qdrant/mcp-server-qdrant",
+  "category": "productivity",
+  "tenancy": [
+    "single-tenant"
+  ],
+  "components": [
+    {
+      "name": "app",
+      "type": "deployment",
+      "image": "caddy:2-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0",
+      "ports": [
+        {
+          "port": 8080,
+          "protocol": "TCP",
+          "ingress": true
+        }
+      ],
+      "volumes": [],
+      "command": [
+        "/bin/sh",
+        "-ec",
+        "set -eu\ncat > /tmp/kiunit.Caddyfile <<'CADDY'\n{\n    admin off\n    auto_https off\n}\n:8080 {\n    @authorized header Authorization \"Bearer {$MCP_ACCESS_TOKEN}\"\n    handle @authorized {\n        reverse_proxy {$KIUNIT_UPSTREAM} {\n            flush_interval -1\n            header_up Host localhost:8000\n            header_up -Authorization\n        }\n    }\n    handle {\n        respond \"Unauthorized\" 401\n    }\n}\nCADDY\nexec caddy run --config /tmp/kiunit.Caddyfile --adapter caddyfile\n"
+      ],
+      "resourceShare": {
+        "weight": 1,
+        "minCpu": "0.05",
+        "minMemory": "64Mi"
+      }
+    },
+    {
+      "name": "backend",
+      "type": "deployment",
+      "image": "python:3.12-bookworm@sha256:5f0cc9bc924d72614831d2b1575de5d7c4114609a0d42ca60dfc2f0abca10dd6",
+      "ports": [
+        {
+          "port": 8000,
+          "protocol": "TCP",
+          "ingress": false
+        }
+      ],
+      "volumes": [
+        "packages",
+        "cache"
+      ],
+      "command": [
+        "/bin/sh",
+        "-ec",
+        "set -eu\nmkdir -p /opt/kiunit-packages\nif [ \"$(cat /opt/kiunit-packages/package-pin 2>/dev/null || true)\" != 'mcp-server-qdrant==0.8.1;mcp==1.26.0' ]; then\n    python3 -m venv /opt/kiunit-packages/venv\n    /opt/kiunit-packages/venv/bin/pip install --disable-pip-version-check --no-cache-dir 'mcp-server-qdrant==0.8.1' 'mcp==1.26.0'\n    printf '%s\\n' 'mcp-server-qdrant==0.8.1;mcp==1.26.0' > /opt/kiunit-packages/package-pin\nfi\nexec /opt/kiunit-packages/venv/bin/mcp-server-qdrant --transport streamable-http\n"
+      ],
+      "resourceShare": {
+        "weight": 4,
+        "minCpu": "0.05",
+        "minMemory": "64Mi"
+      }
+    }
+  ],
+  "networking": {
+    "ingress_ports": [
+      {
+        "port": 443,
+        "protocol": "TCP",
+        "tls": true
+      }
+    ],
+    "host_ports": [],
+    "websocket": true,
+    "notes": "Nur den geschützten app-Service veröffentlichen. Interne Komponenten erhalten keine Ingress-Route. TLS stellt Insula bereit."
+  },
+  "volumes": [
+    {
+      "local_path": "packages",
+      "container_path": "/opt/kiunit-packages"
+    },
+    {
+      "local_path": "cache",
+      "container_path": "/data/cache"
+    }
+  ],
+  "resources": {
+    "minimum": {
+      "cpu": "0.5",
+      "memory": "512Mi",
+      "storage": "10Gi"
+    },
+    "recommended": {
+      "cpu": "2",
+      "memory": "3Gi",
+      "storage": "10Gi"
+    }
+  },
+  "health_check": {
+    "initial_delay_seconds": 180,
+    "period_seconds": 30,
+    "port": 8080
+  },
+  "parameters": [
+    {
+      "key": "QDRANT_URL",
+      "label": "Qdrant-HTTP-Adresse mit Port",
+      "type": "string",
+      "required": true
+    },
+    {
+      "key": "QDRANT_API_KEY",
+      "label": "Qdrant-API-Key",
+      "type": "secret",
+      "required": true
+    },
+    {
+      "key": "COLLECTION_NAME",
+      "label": "Vorhandene passende Collection",
+      "type": "string",
+      "required": true
+    },
+    {
+      "key": "EMBEDDING_MODEL",
+      "label": "Zu den Collection-Vektoren passendes Embedding-Modell",
+      "type": "string",
+      "required": false,
+      "default": "sentence-transformers/all-MiniLM-L6-v2"
+    }
+  ],
+  "tags": [
+    "kiunit",
+    "open-source",
+    "productivity",
+    "mcp"
+  ],
+  "env_vars": {
+    "fixed": {
+      "KIUNIT_UPSTREAM": "http://{{SERVICE:backend}}:8000",
+      "FASTMCP_SERVER_HOST": "0.0.0.0",
+      "FASTMCP_SERVER_PORT": "8000",
+      "QDRANT_READ_ONLY": "true",
+      "FASTEMBED_CACHE_PATH": "/data/cache",
+      "EMBEDDING_MODEL": "sentence-transformers/all-MiniLM-L6-v2"
+    },
+    "generated": [
+      "MCP_ACCESS_TOKEN"
+    ],
+    "configurable": [
+      "QDRANT_URL",
+      "QDRANT_API_KEY",
+      "COLLECTION_NAME",
+      "EMBEDDING_MODEL"
+    ]
+  }
+}

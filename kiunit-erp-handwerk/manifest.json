@@ -1,0 +1,121 @@
+{
+  "name": "ERP-Handwerk",
+  "code": "kiunit-erp-handwerk",
+  "type": "application",
+  "version": "2026.12.10",
+  "description": "Handwerksangebote, Projekte, Zeiterfassung, Rechnungen. Upstream Java/Spring + React; OCI-Image aus Quellcode noch zu bauen.",
+  "url": "https://github.com/Winfo2024Kuhn/ERP-System-fuer-Handwerksbetriebe",
+  "documentation": "https://github.com/Winfo2024Kuhn/ERP-System-fuer-Handwerksbetriebe",
+  "category": "productivity",
+  "tenancy": [
+    "single-tenant"
+  ],
+  "components": [
+    {
+      "name": "app",
+      "type": "deployment",
+      "image": "ghcr.io/REPLACE_OWNER/kiunit-erp-handwerk:BUILD_REQUIRED",
+      "ports": [
+        {
+          "port": 8080,
+          "protocol": "TCP",
+          "ingress": true
+        }
+      ],
+      "volumes": [
+        "data"
+      ],
+      "resourceShare": {
+        "weight": 1,
+        "minCpu": "100m",
+        "minMemory": "128Mi"
+      }
+    },
+    {
+      "name": "database",
+      "type": "deployment",
+      "image": "mariadb:11.4",
+      "ports": [
+        {
+          "port": 3306,
+          "protocol": "TCP",
+          "ingress": false
+        }
+      ],
+      "volumes": [
+        "database"
+      ],
+      "resourceShare": {
+        "weight": 1,
+        "minCpu": "100m",
+        "minMemory": "128Mi"
+      },
+      "database": "mariadb"
+    }
+  ],
+  "networking": {
+    "ingress_ports": [
+      {
+        "port": 443,
+        "protocol": "TCP",
+        "tls": true
+      }
+    ],
+    "host_ports": [],
+    "websocket": false,
+    "notes": "Anwendung muss aus Upstream-Dockerfile gebaut werden; Laufzeit-ENV und echte Web-Pfade mit Upstream-Compose abgleichen."
+  },
+  "volumes": [
+    {
+      "local_path": "data",
+      "container_path": "/app/data",
+      "description": "Projektdateien und Dokumente"
+    },
+    {
+      "local_path": "database",
+      "container_path": "/var/lib/mysql",
+      "description": "Datenbankpersistenz"
+    }
+  ],
+  "resources": {
+    "minimum": {
+      "cpu": "1",
+      "memory": "1Gi",
+      "storage": "5Gi"
+    },
+    "recommended": {
+      "cpu": "4",
+      "memory": "8Gi",
+      "storage": "30Gi"
+    }
+  },
+  "health_check": {
+    "port": 8080,
+    "initial_delay_seconds": 90,
+    "period_seconds": 30
+  },
+  "parameters": [],
+  "tags": [
+    "kiunit",
+    "source-verified",
+    "new-manifest",
+    "not-live-tested",
+    "pilot",
+    "image-build-pipeline-prepared"
+  ],
+  "env_vars": {
+    "fixed": {
+      "MARIADB_DATABASE": "handwerk",
+      "MARIADB_USER": "handwerk",
+      "SPRING_DATASOURCE_URL": "jdbc:mariadb://{{SERVICE:database}}:3306/handwerk",
+      "SPRING_DATASOURCE_USERNAME": "handwerk",
+      "TZ": "Europe/Berlin"
+    },
+    "generated": [
+      "MARIADB_ROOT_PASSWORD",
+      "MARIADB_PASSWORD",
+      "APP_SECRET"
+    ],
+    "configurable": []
+  }
+}

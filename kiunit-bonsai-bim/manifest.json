@@ -1,0 +1,102 @@
+{
+  "name": "Bonsai BIM (Blender-IFC)",
+  "code": "kiunit-bonsai-bim",
+  "type": "application",
+  "version": "2026.12.10",
+  "description": "BIM und TGA in der Browser-Desktop-Oberflaeche. BONSAI muss in eigenem Blender-Image installiert sein; vor Produktivfreigabe Image bauen und Add-on testen.",
+  "url": "https://bonsaibim.org/",
+  "documentation": "https://bonsaibim.org/",
+  "category": "productivity",
+  "tenancy": [
+    "single-tenant"
+  ],
+  "components": [
+    {
+      "name": "bonsai",
+      "type": "deployment",
+      "image": "ghcr.io/REPLACE_OWNER/kiunit-bonsai-bim:BUILD_REQUIRED",
+      "ports": [
+        {
+          "port": 3000,
+          "protocol": "TCP",
+          "ingress": true
+        }
+      ],
+      "volumes": [
+        "config"
+      ],
+      "resourceShare": {
+        "weight": 1,
+        "minCpu": "100m",
+        "minMemory": "128Mi"
+      }
+    }
+  ],
+  "networking": {
+    "ingress_ports": [
+      {
+        "port": 443,
+        "protocol": "TCP",
+        "tls": true
+      }
+    ],
+    "host_ports": [],
+    "websocket": true,
+    "notes": "Browser-Desktop ueber HTTPS und WebSockets. Eigenes Blender-Image mit installierter Bonsai-Erweiterung erforderlich."
+  },
+  "volumes": [
+    {
+      "local_path": "config",
+      "container_path": "/config",
+      "description": "Blender-Bonsai-Projekte und Einstellungen"
+    }
+  ],
+  "resources": {
+    "minimum": {
+      "cpu": "1",
+      "memory": "1Gi",
+      "storage": "5Gi"
+    },
+    "recommended": {
+      "cpu": "4",
+      "memory": "8Gi",
+      "storage": "30Gi"
+    }
+  },
+  "health_check": {
+    "port": 3000,
+    "initial_delay_seconds": 90,
+    "period_seconds": 30
+  },
+  "parameters": [
+    {
+      "key": "CUSTOM_USER",
+      "label": "Desktop-Anmeldename",
+      "type": "string",
+      "required": false,
+      "default": "operator"
+    }
+  ],
+  "tags": [
+    "kiunit",
+    "source-verified",
+    "new-manifest",
+    "not-live-tested",
+    "pilot",
+    "image-build-pipeline-prepared"
+  ],
+  "env_vars": {
+    "fixed": {
+      "CUSTOM_USER": "operator",
+      "TZ": "Europe/Berlin",
+      "PUID": "1000",
+      "PGID": "1000"
+    },
+    "generated": [
+      "PASSWORD"
+    ],
+    "configurable": [
+      "CUSTOM_USER"
+    ]
+  }
+}

@@ -1,0 +1,121 @@
+{
+  "name": "Agent Zero",
+  "code": "kiunit-agent-zero",
+  "type": "application",
+  "version": "2026.12.4",
+  "versionLockMode": "strict",
+  "description": "Agenten-Arbeitsplatz mit Browseroberfläche und persistenten eigenen Dateien innerhalb des App-Containers.",
+  "url": "https://github.com/agent0ai/agent-zero",
+  "documentation": "https://github.com/agent0ai/agent-zero",
+  "category": "productivity",
+  "tenancy": [
+    "single-tenant"
+  ],
+  "components": [
+    {
+      "name": "app",
+      "type": "deployment",
+      "image": "caddy:2-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0",
+      "ports": [
+        {
+          "port": 8080,
+          "protocol": "TCP",
+          "ingress": true
+        }
+      ],
+      "volumes": [],
+      "command": [
+        "/bin/sh",
+        "-ec",
+        "set -eu\nKIUNIT_PASSWORD_HASH=\"$(caddy hash-password --plaintext \"$KIUNIT_WEB_PASSWORD\")\"\nexport KIUNIT_PASSWORD_HASH\ncat > /tmp/kiunit.Caddyfile <<'CADDY'\n{\n    admin off\n    auto_https off\n}\n:8080 {\n    basic_auth {\n        {$KIUNIT_WEB_USER} {$KIUNIT_PASSWORD_HASH}\n    }\n    reverse_proxy {$KIUNIT_UPSTREAM} {\n        flush_interval -1\n        header_up -Authorization\n        header_up X-Forwarded-Proto https\n    }\n}\nCADDY\nexec caddy run --config /tmp/kiunit.Caddyfile --adapter caddyfile\n"
+      ],
+      "resourceShare": {
+        "weight": 1,
+        "minCpu": "0.05",
+        "minMemory": "64Mi"
+      }
+    },
+    {
+      "name": "backend",
+      "type": "deployment",
+      "image": "agent0ai/agent-zero:latest@sha256:0490714bf25bf481ea50d59ead21acec04344cee410a86b4e159908cb92ed8a2",
+      "ports": [
+        {
+          "port": 80,
+          "protocol": "TCP",
+          "ingress": false
+        }
+      ],
+      "volumes": [
+        "data"
+      ],
+      "resourceShare": {
+        "weight": 4,
+        "minCpu": "0.05",
+        "minMemory": "64Mi"
+      }
+    }
+  ],
+  "networking": {
+    "ingress_ports": [
+      {
+        "port": 443,
+        "protocol": "TCP",
+        "tls": true
+      }
+    ],
+    "host_ports": [],
+    "websocket": true,
+    "notes": "Nur den geschützten app-Service veröffentlichen. Interne Komponenten erhalten keine Ingress-Route. TLS stellt Insula bereit."
+  },
+  "volumes": [
+    {
+      "local_path": "data",
+      "container_path": "/a0/usr"
+    }
+  ],
+  "resources": {
+    "minimum": {
+      "cpu": "0.5",
+      "memory": "512Mi",
+      "storage": "30Gi"
+    },
+    "recommended": {
+      "cpu": "2",
+      "memory": "4Gi",
+      "storage": "30Gi"
+    }
+  },
+  "health_check": {
+    "initial_delay_seconds": 60,
+    "period_seconds": 30,
+    "port": 8080
+  },
+  "parameters": [
+    {
+      "key": "KIUNIT_WEB_USER",
+      "label": "Zugang am geschützten Webportal",
+      "type": "string",
+      "required": false,
+      "default": "operator"
+    }
+  ],
+  "tags": [
+    "kiunit",
+    "open-source",
+    "productivity",
+    "ai-wissen"
+  ],
+  "env_vars": {
+    "fixed": {
+      "KIUNIT_UPSTREAM": "http://{{SERVICE:backend}}:80",
+      "KIUNIT_WEB_USER": "operator"
+    },
+    "generated": [
+      "KIUNIT_WEB_PASSWORD"
+    ],
+    "configurable": [
+      "KIUNIT_WEB_USER"
+    ]
+  }
+}

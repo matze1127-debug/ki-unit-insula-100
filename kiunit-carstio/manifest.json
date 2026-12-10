@@ -1,0 +1,121 @@
+{
+  "name": "Carstio KFZ-Werkstatt",
+  "code": "kiunit-carstio",
+  "type": "application",
+  "version": "2026.12.10",
+  "description": "Kunden, Fahrzeuge, Reparaturauftraege, Ersatzteile, Rechnungen, Terminplaner. Upstream Symfony + PHP FPM + Caddy + MariaDB.",
+  "url": "https://github.com/carstio/carstio",
+  "documentation": "https://github.com/carstio/carstio",
+  "category": "productivity",
+  "tenancy": [
+    "single-tenant"
+  ],
+  "components": [
+    {
+      "name": "app",
+      "type": "deployment",
+      "image": "ghcr.io/REPLACE_OWNER/kiunit-carstio-web:BUILD_REQUIRED",
+      "ports": [
+        {
+          "port": 8080,
+          "protocol": "TCP",
+          "ingress": true
+        }
+      ],
+      "volumes": [
+        "storage"
+      ],
+      "resourceShare": {
+        "weight": 1,
+        "minCpu": "100m",
+        "minMemory": "128Mi"
+      }
+    },
+    {
+      "name": "database",
+      "type": "deployment",
+      "image": "mariadb:11.4",
+      "ports": [
+        {
+          "port": 3306,
+          "protocol": "TCP",
+          "ingress": false
+        }
+      ],
+      "volumes": [
+        "database"
+      ],
+      "resourceShare": {
+        "weight": 1,
+        "minCpu": "100m",
+        "minMemory": "128Mi"
+      },
+      "database": "mariadb"
+    }
+  ],
+  "networking": {
+    "ingress_ports": [
+      {
+        "port": 443,
+        "protocol": "TCP",
+        "tls": true
+      }
+    ],
+    "host_ports": [],
+    "websocket": false,
+    "notes": "KI-Unit-Image kombiniert PHP-FPM und Caddy auf Port 8080; Migrationen laufen idempotent beim Start. Demo-Fixtures werden nicht geladen. Image wird im Release-Workflow aus dem Upstream-Quellstand gebaut und per Digest gepinnt."
+  },
+  "volumes": [
+    {
+      "local_path": "storage",
+      "container_path": "/app/var/storage",
+      "description": "Anlagen und Dateien"
+    },
+    {
+      "local_path": "database",
+      "container_path": "/var/lib/mysql",
+      "description": "Datenbankpersistenz"
+    }
+  ],
+  "resources": {
+    "minimum": {
+      "cpu": "1",
+      "memory": "1Gi",
+      "storage": "5Gi"
+    },
+    "recommended": {
+      "cpu": "4",
+      "memory": "8Gi",
+      "storage": "30Gi"
+    }
+  },
+  "health_check": {
+    "port": 8080,
+    "initial_delay_seconds": 90,
+    "period_seconds": 30
+  },
+  "parameters": [],
+  "tags": [
+    "kiunit",
+    "source-verified",
+    "new-manifest",
+    "not-live-tested",
+    "pilot",
+    "image-build-pipeline-prepared"
+  ],
+  "env_vars": {
+    "fixed": {
+      "MARIADB_DATABASE": "carstio",
+      "MARIADB_USER": "carstio",
+      "DATABASE_URL": "mysql://carstio:{{ENV_URLSAFE:MARIADB_PASSWORD}}@{{SERVICE:database}}:3306/carstio?serverVersion=mariadb-11.4.0&charset=utf8mb4",
+      "APP_ENV": "prod",
+      "APP_DEBUG": "0"
+    },
+    "generated": [
+      "MARIADB_ROOT_PASSWORD",
+      "MARIADB_PASSWORD",
+      "APP_SECRET"
+    ],
+    "configurable": []
+  }
+}

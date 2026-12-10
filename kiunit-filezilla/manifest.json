@@ -1,0 +1,112 @@
+{
+  "name": "FileZilla im Browser",
+  "code": "kiunit-filezilla",
+  "type": "application",
+  "version": "3.69.6-1-ls46",
+  "versionLockMode": "strict",
+  "description": "Dateien per SFTP, FTPS und FTP zu berechtigten Gegenstellen übertragen.",
+  "url": "https://filezilla-project.org/",
+  "documentation": "https://docs.linuxserver.io/images/docker-filezilla/",
+  "category": "productivity",
+  "tenancy": [
+    "single-tenant"
+  ],
+  "components": [
+    {
+      "name": "app",
+      "type": "deployment",
+      "image": "lscr.io/linuxserver/filezilla:latest@sha256:fd81eef02606c5a137e6ba6f1e3cdd25a6e739842b461939eec39b331409d473",
+      "ports": [
+        {
+          "port": 3000,
+          "protocol": "TCP",
+          "ingress": true
+        }
+      ],
+      "volumes": [
+        "config"
+      ]
+    }
+  ],
+  "networking": {
+    "ingress_ports": [
+      {
+        "port": 443,
+        "protocol": "TCP",
+        "tls": true
+      }
+    ],
+    "host_ports": [],
+    "websocket": true,
+    "notes": "TLS und Website-Zuordnung erfolgen durch Insula. Eine Installation je Kunde."
+  },
+  "volumes": [
+    {
+      "local_path": "config",
+      "container_path": "/config"
+    }
+  ],
+  "resources": {
+    "minimum": {
+      "cpu": "0.5",
+      "memory": "512Mi",
+      "storage": "20Gi"
+    },
+    "recommended": {
+      "cpu": "2",
+      "memory": "4Gi",
+      "storage": "20Gi"
+    }
+  },
+  "health_check": {
+    "initial_delay_seconds": 60,
+    "period_seconds": 30,
+    "port": 3000
+  },
+  "parameters": [
+    {
+      "key": "CUSTOM_USER",
+      "label": "Desktop-Benutzer",
+      "type": "string",
+      "required": false,
+      "default": "operator"
+    },
+    {
+      "key": "TZ",
+      "label": "Zeitzone",
+      "type": "string",
+      "required": false,
+      "default": "Europe/Berlin"
+    },
+    {
+      "key": "LC_ALL",
+      "label": "Sprache",
+      "type": "string",
+      "required": false,
+      "default": "de_DE.UTF-8"
+    }
+  ],
+  "tags": [
+    "kiunit",
+    "open-source",
+    "productivity"
+  ],
+  "env_vars": {
+    "fixed": {
+      "PUID": "1000",
+      "PGID": "1000",
+      "TZ": "Europe/Berlin",
+      "CUSTOM_USER": "operator",
+      "LC_ALL": "de_DE.UTF-8",
+      "START_DOCKER": "false"
+    },
+    "generated": [
+      "PASSWORD"
+    ],
+    "configurable": [
+      "CUSTOM_USER",
+      "TZ",
+      "LC_ALL"
+    ]
+  }
+}

@@ -1,0 +1,169 @@
+{
+  "name": "Moodle LMS - E-Learning und Schulungen",
+  "code": "kiunit-moodle",
+  "type": "application",
+  "version": "5.3.2",
+  "versionLockMode": "advisory",
+  "description": "Open-Source E-Learning: Kurse, Lernvideos, Tests, Lernfortschritt, Aufgaben und Teilnehmerverwaltung. Ein eigenes Moodle-LMS pro Kunde mit eingebauter PostgreSQL-Datenbank und dauerhaftem Kursdatenspeicher.",
+  "url": "https://moodle.org/",
+  "documentation": "https://erseco.github.io/alpine-moodle/",
+  "category": "education",
+  "tenancy": [
+    "single-tenant"
+  ],
+  "components": [
+    {
+      "name": "app",
+      "type": "deployment",
+      "image": "erseco/alpine-moodle:5.3.2",
+      "ports": [
+        {
+          "port": 8080,
+          "protocol": "TCP",
+          "ingress": true
+        }
+      ],
+      "volumes": [
+        "moodledata",
+        "moodlehtml"
+      ],
+      "resourceShare": {
+        "weight": 5,
+        "minCpu": "200m",
+        "minMemory": "512Mi"
+      }
+    },
+    {
+      "name": "database",
+      "type": "deployment",
+      "image": "postgres:17-alpine@sha256:f9cf3e1f0066f0eb0c48707d864f0ac5941e9ff454a072077d97a4d278d07d73",
+      "ports": [
+        {
+          "port": 5432,
+          "protocol": "TCP",
+          "ingress": false
+        }
+      ],
+      "volumes": [
+        "database"
+      ],
+      "database": "postgresql",
+      "resourceShare": {
+        "weight": 2,
+        "minCpu": "100m",
+        "minMemory": "256Mi"
+      }
+    }
+  ],
+  "networking": {
+    "ingress_ports": [
+      {
+        "port": 443,
+        "protocol": "TCP",
+        "tls": true
+      }
+    ],
+    "host_ports": [],
+    "websocket": false,
+    "notes": "TLS und exakte Moodle-Domain in Insula konfigurieren. Ein PostgreSQL + ein Moodle-Pod pro Kunde. Port 8080 intern."
+  },
+  "volumes": [
+    {
+      "local_path": "moodledata",
+      "container_path": "/var/www/moodledata",
+      "description": "Kursdateien, Lernmaterialien, Uploads, Abgaben, Moodle-Cache und Sessions"
+    },
+    {
+      "local_path": "moodlehtml",
+      "container_path": "/var/www/html",
+      "description": "Moodle-Code, Konfiguration und kundenspezifische Plugins"
+    },
+    {
+      "local_path": "database",
+      "container_path": "/var/lib/postgresql/data",
+      "description": "PostgreSQL-Datenbank mit Kursen, Nutzerkonten, Ergebnissen"
+    }
+  ],
+  "resources": {
+    "minimum": {
+      "cpu": "1",
+      "memory": "2Gi",
+      "storage": "20Gi"
+    },
+    "recommended": {
+      "cpu": "2",
+      "memory": "4Gi",
+      "storage": "50Gi"
+    }
+  },
+  "health_check": {
+    "initial_delay_seconds": 180,
+    "period_seconds": 30,
+    "port": 8080
+  },
+  "parameters": [
+    {
+      "key": "MOODLE_DOMAIN",
+      "label": "Moodle-Domain ohne https://",
+      "type": "string",
+      "required": true
+    },
+    {
+      "key": "MOODLE_ADMIN_EMAIL",
+      "label": "E-Mail des Kurs-Administrators",
+      "type": "string",
+      "required": true
+    },
+    {
+      "key": "MOODLE_SITENAME",
+      "label": "Name des Lernportals",
+      "type": "string",
+      "required": false,
+      "default": "KI Unit Akademie"
+    }
+  ],
+  "tags": [
+    "kiunit",
+    "open-source",
+    "moodle",
+    "lms",
+    "e-learning",
+    "training",
+    "courses",
+    "one-click-prepared"
+  ],
+  "env_vars": {
+    "fixed": {
+      "SITE_URL": "https://{{ENV:MOODLE_DOMAIN}}",
+      "MOODLE_SITENAME": "KI Unit Akademie",
+      "MOODLE_LANGUAGE": "de",
+      "MOODLE_USERNAME": "admin",
+      "MOODLE_EMAIL": "{{ENV:MOODLE_ADMIN_EMAIL}}",
+      "DB_TYPE": "pgsql",
+      "DB_HOST": "{{SERVICE:database}}",
+      "DB_PORT": "5432",
+      "DB_NAME": "moodle",
+      "DB_USER": "moodle",
+      "DB_PASS": "{{ENV:POSTGRES_PASSWORD}}",
+      "POSTGRES_DB": "moodle",
+      "POSTGRES_USER": "moodle",
+      "PGDATA": "/var/lib/postgresql/data/pgdata",
+      "SSLPROXY": "true",
+      "REVERSEPROXY": "false",
+      "RUN_CRON_TASKS": "true",
+      "AUTO_UPDATE_MOODLE": "true",
+      "SYNC_MOODLE_CODE": "auto",
+      "memory_limit": "512M",
+      "TZ": "Europe/Berlin"
+    },
+    "generated": [
+      "POSTGRES_PASSWORD",
+      "MOODLE_PASSWORD"
+    ],
+    "configurable": [
+      "MOODLE_DOMAIN",
+      "MOODLE_ADMIN_EMAIL",
+      "MOODLE_SITENAME"
+    ]
+  }
+}

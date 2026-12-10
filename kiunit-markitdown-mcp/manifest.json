@@ -1,0 +1,120 @@
+{
+  "name": "MarkItDown MCP",
+  "code": "kiunit-markitdown-mcp",
+  "type": "application",
+  "version": "2026.12.4",
+  "versionLockMode": "strict",
+  "description": "Datei- und Webinhalte über MCP in Markdown umwandeln, damit Hermes sie weiterverarbeiten kann.",
+  "url": "https://github.com/microsoft/markitdown/tree/main/packages/markitdown-mcp",
+  "documentation": "https://github.com/microsoft/markitdown/tree/main/packages/markitdown-mcp",
+  "category": "productivity",
+  "tenancy": [
+    "single-tenant"
+  ],
+  "components": [
+    {
+      "name": "app",
+      "type": "deployment",
+      "image": "caddy:2-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0",
+      "ports": [
+        {
+          "port": 8080,
+          "protocol": "TCP",
+          "ingress": true
+        }
+      ],
+      "volumes": [],
+      "command": [
+        "/bin/sh",
+        "-ec",
+        "set -eu\ncat > /tmp/kiunit.Caddyfile <<'CADDY'\n{\n    admin off\n    auto_https off\n}\n:8080 {\n    @authorized header Authorization \"Bearer {$MCP_ACCESS_TOKEN}\"\n    handle @authorized {\n        reverse_proxy {$KIUNIT_UPSTREAM} {\n            flush_interval -1\n            header_up Host localhost:3001\n            header_up -Authorization\n        }\n    }\n    handle {\n        respond \"Unauthorized\" 401\n    }\n}\nCADDY\nexec caddy run --config /tmp/kiunit.Caddyfile --adapter caddyfile\n"
+      ],
+      "resourceShare": {
+        "weight": 1,
+        "minCpu": "0.05",
+        "minMemory": "64Mi"
+      }
+    },
+    {
+      "name": "backend",
+      "type": "deployment",
+      "image": "python:3.12-bookworm@sha256:5f0cc9bc924d72614831d2b1575de5d7c4114609a0d42ca60dfc2f0abca10dd6",
+      "ports": [
+        {
+          "port": 3001,
+          "protocol": "TCP",
+          "ingress": false
+        }
+      ],
+      "volumes": [
+        "packages",
+        "files"
+      ],
+      "command": [
+        "/bin/sh",
+        "-ec",
+        "set -eu\nmkdir -p /opt/kiunit-packages\nif [ \"$(cat /opt/kiunit-packages/package-pin 2>/dev/null || true)\" != 'markitdown-mcp==0.0.1a9' ]; then\n    python3 -m venv /opt/kiunit-packages/venv\n    /opt/kiunit-packages/venv/bin/pip install --disable-pip-version-check --no-cache-dir 'markitdown-mcp==0.0.1a9'\n    printf '%s\\n' 'markitdown-mcp==0.0.1a9' > /opt/kiunit-packages/package-pin\nfi\nexec /opt/kiunit-packages/venv/bin/markitdown-mcp --http --host 0.0.0.0 --port 3001\n"
+      ],
+      "resourceShare": {
+        "weight": 4,
+        "minCpu": "0.05",
+        "minMemory": "64Mi"
+      }
+    }
+  ],
+  "networking": {
+    "ingress_ports": [
+      {
+        "port": 443,
+        "protocol": "TCP",
+        "tls": true
+      }
+    ],
+    "host_ports": [],
+    "websocket": true,
+    "notes": "Nur den geschützten app-Service veröffentlichen. Interne Komponenten erhalten keine Ingress-Route. TLS stellt Insula bereit."
+  },
+  "volumes": [
+    {
+      "local_path": "packages",
+      "container_path": "/opt/kiunit-packages"
+    },
+    {
+      "local_path": "files",
+      "container_path": "/data/files"
+    }
+  ],
+  "resources": {
+    "minimum": {
+      "cpu": "0.5",
+      "memory": "512Mi",
+      "storage": "10Gi"
+    },
+    "recommended": {
+      "cpu": "2",
+      "memory": "2Gi",
+      "storage": "10Gi"
+    }
+  },
+  "health_check": {
+    "initial_delay_seconds": 180,
+    "period_seconds": 30,
+    "port": 8080
+  },
+  "parameters": [],
+  "tags": [
+    "kiunit",
+    "open-source",
+    "productivity",
+    "mcp"
+  ],
+  "env_vars": {
+    "fixed": {
+      "KIUNIT_UPSTREAM": "http://{{SERVICE:backend}}:3001"
+    },
+    "generated": [
+      "MCP_ACCESS_TOKEN"
+    ],
+    "configurable": []
+  }
+}

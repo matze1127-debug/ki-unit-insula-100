@@ -1,0 +1,96 @@
+{
+  "name": "Gitea",
+  "code": "kiunit-gitea",
+  "type": "application",
+  "version": "2026.12.4",
+  "versionLockMode": "strict",
+  "description": "Git-Repositories, Tickets, Dokumentation und Software-Zusammenarbeit.",
+  "url": "https://github.com/go-gitea/gitea",
+  "documentation": "https://docs.gitea.com/installation/install-with-docker-rootless",
+  "category": "development",
+  "tenancy": [
+    "single-tenant"
+  ],
+  "components": [
+    {
+      "name": "app",
+      "type": "deployment",
+      "image": "gitea/gitea:latest-rootless@sha256:15ab7fadb44981a2b781f40c712cad07066197f395100ea1c6326e14e5bb073a",
+      "ports": [
+        {
+          "port": 3000,
+          "protocol": "TCP",
+          "ingress": true
+        }
+      ],
+      "volumes": [
+        "data",
+        "config"
+      ]
+    }
+  ],
+  "networking": {
+    "ingress_ports": [
+      {
+        "port": 443,
+        "protocol": "TCP",
+        "tls": true
+      }
+    ],
+    "host_ports": [],
+    "websocket": true,
+    "notes": "TLS und Website-Zuordnung erfolgen durch Insula. Eine Installation je Kunde."
+  },
+  "volumes": [
+    {
+      "local_path": "data",
+      "container_path": "/var/lib/gitea"
+    },
+    {
+      "local_path": "config",
+      "container_path": "/etc/gitea"
+    }
+  ],
+  "resources": {
+    "minimum": {
+      "cpu": "0.5",
+      "memory": "512Mi",
+      "storage": "20Gi"
+    },
+    "recommended": {
+      "cpu": "1",
+      "memory": "2Gi",
+      "storage": "20Gi"
+    }
+  },
+  "health_check": {
+    "initial_delay_seconds": 60,
+    "period_seconds": 30,
+    "port": 3000
+  },
+  "parameters": [
+    {
+      "key": "GITEA__server__ROOT_URL",
+      "label": "Öffentliche HTTPS-Adresse",
+      "type": "string",
+      "required": true,
+      "description": "Vollständige HTTPS-URL der Website, die dieser Installation in Insula zugeordnet wird."
+    }
+  ],
+  "tags": [
+    "kiunit",
+    "open-source",
+    "development"
+  ],
+  "env_vars": {
+    "fixed": {
+      "GITEA__database__DB_TYPE": "sqlite3",
+      "GITEA__database__PATH": "/var/lib/gitea/data/gitea.db",
+      "GITEA__server__DISABLE_SSH": "true"
+    },
+    "generated": [],
+    "configurable": [
+      "GITEA__server__ROOT_URL"
+    ]
+  }
+}
