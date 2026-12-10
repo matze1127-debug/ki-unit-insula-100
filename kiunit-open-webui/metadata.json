@@ -1,0 +1,40 @@
+{
+  "license": "Open WebUI License mit Branding-Bedingungen; ausdrücklich vom Nutzer freigegebene Ausnahme",
+  "sourceUrls": [
+    "https://docs.openwebui.com/getting-started/quick-start/",
+    "https://docs.openwebui.com/reference/env-configuration/",
+    "https://docs.openwebui.com/features/extensibility/mcp/",
+    "https://github.com/open-webui/open-webui/blob/v0.13.5/LICENSE",
+    "https://github.com/open-webui/open-webui/blob/v0.13.5/Dockerfile"
+  ],
+  "notes": [
+    "Open WebUI ist die ausdrücklich freigegebene Lizenz-Ausnahme; nicht pauschal als OSI-Open-Source bezeichnen und Branding erhalten.",
+    "Der erste Admin wird aus WEBUI_ADMIN_EMAIL/PASSWORD vorab erzeugt. Offene Registrierung ist deaktiviert.",
+    "Das veröffentlichte Standardimage läuft als root; upstream bezeichnet alternative Nonroot-Konfigurationen als ungetestet.",
+    "Keine Modellgewichte enthalten. Offline-RAG erfordert vorab bereitgestellte Embedding- und gegebenenfalls Reranker-Dateien.",
+    "Image und Schema geprüft, kein Docker-/Kubernetes-Laufzeittest verfügbar."
+  ],
+  "setupSteps": [
+    "WebUI-URL, Administrator-E-Mail und interne Ollama-URL eintragen.",
+    "Generiertes WEBUI_ADMIN_PASSWORD abrufen und anmelden. WEBUI_SECRET_KEY dauerhaft erhalten.",
+    "Zusätzliche Benutzer gezielt administrativ anlegen; Werkzeuge und Dokumentenfunktionen für die Zielrolle konfigurieren."
+  ],
+  "mcp": {
+    "status": "native",
+    "description": "Offizieller MCP-Client für unterstützte Remote-MCP-Verbindungen; OpenAPI-Werkzeuge ebenfalls möglich. Servertransporte und Auth vor Aufnahme prüfen.",
+    "sourceUrls": [
+      "https://docs.openwebui.com/features/extensibility/mcp/"
+    ]
+  },
+  "verifiedImages": [
+    {
+      "image": "ghcr.io/open-webui/open-webui:v0.13.5@sha256:e0dc5a8bf5c71cadf339d1e7b9408b357da75fb2854f82cad57a1609fadf2a22",
+      "verifiedAt": "2026-12-04",
+      "verification": "Tag und OCI-Manifest-Digest direkt in der offiziellen Registry geprüft; amd64 und arm64 vorhanden."
+    }
+  ],
+  "validation": {
+    "schema": "insula-community-upstream/schema/manifest.schema.json",
+    "runtimeTested": false
+  }
+}

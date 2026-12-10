@@ -1,0 +1,41 @@
+{
+  "license": "MPL-2.0",
+  "sourceUrls": [
+    "https://github.com/syncthing/syncthing",
+    "https://docs.linuxserver.io/images/docker-syncthing/",
+    "https://raw.githubusercontent.com/linuxserver/docker-syncthing/master/Dockerfile",
+    "https://raw.githubusercontent.com/syncthing/syncthing/HEAD/LICENSE",
+    "https://github.com/linuxserver/docker-syncthing/tree/3efaf77c7fb170facdc229e8f5840358cc3bed74"
+  ],
+  "notes": [
+    "Keine Host- oder öffentlichen Synchronisationsports. Internet-Gegenstellen nutzen die von Syncthing vorgesehenen ausgehenden Verbindungen/Relays; direkte Standortverbindungen benötigen passende Netzwerkfreigaben."
+  ],
+  "setupSteps": [
+    "Mit admin und dem generierten KI_WEB_PASSWORD öffnen.",
+    "Zusätzlich in Syncthing einen GUI-Benutzer und ein Passwort setzen.",
+    "Eigene Geräte per Geräte-ID koppeln und Ordner unter /data1 beziehungsweise /data2 freigeben."
+  ],
+  "mcp": {
+    "status": "none",
+    "description": "Kein geprüfter MCP-Server in diesem Paket.",
+    "sourceUrls": []
+  },
+  "verifiedImages": [
+    "lscr.io/linuxserver/syncthing:latest"
+  ],
+  "provenance": "Originales KI-Unit-Rezept; keine Laufzeitabnahme in einem Cluster.",
+  "readiness": "native-template",
+  "oneClickScope": "Vollständiges natives Stack-Rezept. Konten, eigene Inhalte und gegebenenfalls Zielsysteme werden in der App eingerichtet.",
+  "runtimeTested": false,
+  "applicationLicense": "MPL-2.0",
+  "applicationSource": "https://github.com/syncthing/syncthing",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "entryKind": "application",
+  "licenseEvidence": {
+    "url": "https://raw.githubusercontent.com/syncthing/syncthing/HEAD/LICENSE",
+    "review": "Primäre Anwendungslizenz und Herkunft der App im LinuxServer-Dockerfile geprüft; Paketbasis besitzt zusätzliche eigene Lizenzen."
+  }
+}

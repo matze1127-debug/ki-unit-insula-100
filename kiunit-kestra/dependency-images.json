@@ -1,0 +1,187 @@
+{
+  "postgres:16-alpine": {
+    "reference": "postgres:16-alpine",
+    "pinned": "postgres:16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d",
+    "digest": "sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d",
+    "architectures": [
+      "386",
+      "amd64",
+      "arm",
+      "arm64",
+      "ppc64le",
+      "riscv64",
+      "s390x"
+    ],
+    "checkedAt": "2026-12-04T13:44:10.731909+00:00",
+    "method": "OCI registry manifest and image config, no execution",
+    "config": {
+      "Entrypoint": [
+        "docker-entrypoint.sh"
+      ],
+      "Cmd": [
+        "postgres"
+      ],
+      "User": null,
+      "WorkingDir": "/",
+      "ExposedPorts": {
+        "5432/tcp": {}
+      },
+      "Volumes": {
+        "/var/lib/postgresql/data": {}
+      },
+      "Labels": null
+    }
+  },
+  "kestra/kestra:v2.1.0": {
+    "reference": "kestra/kestra:v2.1.0",
+    "pinned": "kestra/kestra:v2.1.0@sha256:8c147902ddba73aa0937664325f5634746ee77dab413b31c427e166c5a339b93",
+    "digest": "sha256:8c147902ddba73aa0937664325f5634746ee77dab413b31c427e166c5a339b93",
+    "architectures": [
+      "amd64",
+      "arm64"
+    ],
+    "imageLayers": [
+      {
+        "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+        "digest": "sha256:8e8df94085bf9af8de500d2042195f1819a4c381b7f3be2a6b920cab65039050",
+        "size": 29793297
+      },
+      {
+        "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+        "digest": "sha256:05dbb5893eecb1d86810c6a68dfb0bc1bd2235a1f70931a0cdd2dc23b9e4939e",
+        "size": 17572841
+      },
+      {
+        "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+        "digest": "sha256:7eb106977d088baeea15e6a58e4aa09a79bc6260b8935e593d999cb9124f8883",
+        "size": 63107587
+      },
+      {
+        "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+        "digest": "sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1",
+        "size": 32
+      },
+      {
+        "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+        "digest": "sha256:c2e67d3b96f7ba8833853e1e00ac6e08cc38166d749c00d83f1a1cddd12664cd",
+        "size": 2464
+      },
+      {
+        "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+        "digest": "sha256:c58add7757233cefc9ab6e1bd482b317e15c322da28d8b2c9d154ea1eb4985cb",
+        "size": 3491
+      },
+      {
+        "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+        "digest": "sha256:2b262a58d2e99df13cfc97a9f6875708d4a00bb5c21be23c4ea81fd06b5463db",
+        "size": 93
+      },
+      {
+        "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+        "digest": "sha256:a2cc689553a739133f691cf02df5c7d5cf3d627c42016d6298aa6471f3c882c4",
+        "size": 3629525
+      },
+      {
+        "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+        "digest": "sha256:3d16a636ee246e3659b97ac7fec3b6afaac229b8ea269c4729c985369c0f9948",
+        "size": 17696444
+      },
+      {
+        "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+        "digest": "sha256:e03431ebd7b35634c7602190abbb8bf0940c5bb1ffe808c732ba410ff5d33406",
+        "size": 38749529
+      },
+      {
+        "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+        "digest": "sha256:5e8cb34fbb1f8dc0b47628a35f92f7bac1e635b66caca3187a8fdb843473ee98",
+        "size": 187587998
+      },
+      {
+        "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+        "digest": "sha256:178e8f0133956273eb0885ea58d5b9c890d36eb21a8e4c251a76d187d8566635",
+        "size": 4650269147
+      }
+    ],
+    "configDigest": "sha256:587be3bb64cf68f13bcab365a9c395d5f3f52ccbb7faaf58fef247fbeae89506",
+    "checkedAt": "2026-12-04T14:22:48.900332+00:00",
+    "method": "OCI registry manifest and image config, no execution",
+    "config": {
+      "Entrypoint": [
+        "docker-entrypoint.sh"
+      ],
+      "Cmd": [
+        "--help"
+      ],
+      "User": "kestra",
+      "WorkingDir": "/app",
+      "ExposedPorts": null,
+      "Volumes": null,
+      "Labels": {
+        "org.opencontainers.image.created": "2026-12-01T02:13:55.819Z",
+        "org.opencontainers.image.description": "Kestra base image — JRE 25 + uv + Python + kestra pip pre-installed",
+        "org.opencontainers.image.licenses": "Apache-2.0",
+        "org.opencontainers.image.revision": "133c53fec31618303bd9de0a90bb3e0529af462d",
+        "org.opencontainers.image.source": "https://github.com/kestra-io/kestra",
+        "org.opencontainers.image.title": "kestra-base",
+        "org.opencontainers.image.url": "https://github.com/kestra-io/kestra",
+        "org.opencontainers.image.vendor": "Kestra Technologies",
+        "org.opencontainers.image.version": "nightly"
+      },
+      "Env": [
+        "PATH=/app/.venv/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+        "JAVA_HOME=/opt/java/openjdk",
+        "LANG=en_US.UTF-8",
+        "LANGUAGE=en_US:en",
+        "LC_ALL=en_US.UTF-8",
+        "JAVA_VERSION=jdk-25.0.5.1+2"
+      ],
+      "Shell": null,
+      "Healthcheck": null
+    }
+  },
+  "caddy:2-alpine": {
+    "reference": "caddy:2-alpine",
+    "pinned": "caddy:2-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0",
+    "digest": "sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0",
+    "architectures": [
+      "amd64",
+      "arm",
+      "arm64",
+      "ppc64le",
+      "riscv64",
+      "s390x"
+    ],
+    "checkedAt": "2026-12-04T13:43:01.160391+00:00",
+    "method": "OCI registry manifest and image config, no execution",
+    "config": {
+      "Entrypoint": null,
+      "Cmd": [
+        "caddy",
+        "run",
+        "--config",
+        "/etc/caddy/Caddyfile",
+        "--adapter",
+        "caddyfile"
+      ],
+      "User": null,
+      "WorkingDir": "/srv",
+      "ExposedPorts": {
+        "2019/tcp": {},
+        "443/tcp": {},
+        "443/udp": {},
+        "80/tcp": {}
+      },
+      "Volumes": null,
+      "Labels": {
+        "org.opencontainers.image.description": "a powerful, enterprise-ready, open source web server with automatic HTTPS written in Go",
+        "org.opencontainers.image.documentation": "https://caddyserver.com/docs",
+        "org.opencontainers.image.licenses": "Apache-2.0",
+        "org.opencontainers.image.source": "https://github.com/caddyserver/caddy-docker",
+        "org.opencontainers.image.title": "Caddy",
+        "org.opencontainers.image.url": "https://caddyserver.com",
+        "org.opencontainers.image.vendor": "Light Code Labs",
+        "org.opencontainers.image.version": "v2.11.9"
+      }
+    }
+  }
+}

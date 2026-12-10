@@ -1,0 +1,32 @@
+{
+  "testedOn": "2026-12-10",
+  "testType": "static data and local HTTP only",
+  "base": "127.0.0.1 ephemeral HTTP server, not publicly hosted",
+  "siteFileCount": 493,
+  "indexedApps": 100,
+  "uniqueIDs": 100,
+  "manifestPathsHTTP200": 100,
+  "totalLocalHTTPRequestPaths": 309,
+  "failures": [],
+  "unbuiltImageCount": 7,
+  "unbuiltImages": [
+    "kiunit-bonsai-bim",
+    "kiunit-openheatloss",
+    "kiunit-erp-handwerk",
+    "kiunit-opengewerk",
+    "kiunit-carstio",
+    "kiunit-openfront-dealership",
+    "kiunit-ark-core"
+  ],
+  "manifestTypeCounts": {
+    "application": 99,
+    "service": 1
+  },
+  "publicUrl": null,
+  "publicHTTPVerified": false,
+  "insulASchemaChecked": false,
+  "insulARepositoryImported": false,
+  "oneClickLiveTestCount": 0,
+  "previous304SiteModified": false,
+  "caution": "Template and HTTP path checks do not prove Insula renderer compatibility, OCI image availability or successful one-click app installation."
+}

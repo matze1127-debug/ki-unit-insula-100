@@ -1,0 +1,129 @@
+{
+  "license": "MIT",
+  "sourceUrls": [
+    "https://github.com/agent0ai/agent-zero",
+    "https://github.com/agent0ai/agent-zero/blob/main/docker/run/Dockerfile",
+    "https://github.com/agent0ai/agent-zero/blob/main/docs/setup/vps-deployment.md"
+  ],
+  "notes": [
+    "Nur der Webport wird veröffentlicht. Die im Upstream-Image zusätzlich vorhandenen SSH-/Hilfsports bekommen keine Insula-Route.",
+    "Das Original-Initialisierungsskript bleibt erhalten. Kein Host-Docker-Socket und keine zusätzlichen Host-Verzeichnisse sind eingebunden.",
+    "Der vorgelagerte Portalzugang schützt auch die erstmalige Einrichtung; die Agent-Zero-eigenen Authentifizierungseinstellungen können zusätzlich gesetzt werden."
+  ],
+  "setupSteps": [
+    "Geschützten Portalzugang verwenden und in Agent Zero den lokalen Modellanbieter mit Modell-ID hinterlegen.",
+    "Die App arbeitet mit ihrem eigenen persistenten Benutzerverzeichnis; zusätzliche Kundendaten gezielt importieren."
+  ],
+  "mcp": {
+    "status": "native",
+    "description": "Agent Zero kann als MCP-Client freigegebene Werkzeuge einbinden. Der Katalogeintrag veröffentlicht keinen ungeschützten MCP-Werkzeugserver.",
+    "sourceUrls": [
+      "https://github.com/agent0ai/agent-zero"
+    ]
+  },
+  "verifiedImages": [
+    "caddy:2-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0",
+    "agent0ai/agent-zero:latest@sha256:0490714bf25bf481ea50d59ead21acec04344cee410a86b4e159908cb92ed8a2"
+  ],
+  "imageEvidence": [
+    {
+      "reference": "agent0ai/agent-zero:latest",
+      "pinned": "agent0ai/agent-zero:latest@sha256:0490714bf25bf481ea50d59ead21acec04344cee410a86b4e159908cb92ed8a2",
+      "digest": "sha256:0490714bf25bf481ea50d59ead21acec04344cee410a86b4e159908cb92ed8a2",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "checkedAt": "2026-12-04T13:43:01.276009+00:00",
+      "method": "OCI registry manifest and image config, no execution",
+      "config": {
+        "Entrypoint": null,
+        "Cmd": [
+          "/exe/initialize.sh",
+          "$BRANCH"
+        ],
+        "User": null,
+        "WorkingDir": "/",
+        "ExposedPorts": {
+          "22/tcp": {},
+          "80/tcp": {},
+          "9000/tcp": {},
+          "9001/tcp": {},
+          "9002/tcp": {},
+          "9003/tcp": {},
+          "9004/tcp": {},
+          "9005/tcp": {},
+          "9006/tcp": {},
+          "9007/tcp": {},
+          "9008/tcp": {},
+          "9009/tcp": {}
+        },
+        "Volumes": null,
+        "Labels": {
+          "io.buildah.version": "1.42.1",
+          "org.opencontainers.image.authors": "Kali Developers <devel@kali.org>",
+          "org.opencontainers.image.created": "2026-02-01T04:04:48Z",
+          "org.opencontainers.image.description": "Official Kali Linux container image for kali-rolling",
+          "org.opencontainers.image.revision": "bc19fe13",
+          "org.opencontainers.image.source": "https://gitlab.com/kalilinux/build-scripts/kali-docker",
+          "org.opencontainers.image.title": "Kali Linux (kali-rolling branch)",
+          "org.opencontainers.image.url": "https://www.kali.org/",
+          "org.opencontainers.image.vendor": "OffSec",
+          "org.opencontainers.image.version": "2026.02.01"
+        }
+      }
+    },
+    {
+      "reference": "caddy:2-alpine",
+      "pinned": "caddy:2-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0",
+      "digest": "sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0",
+      "architectures": [
+        "amd64",
+        "arm",
+        "arm64",
+        "ppc64le",
+        "riscv64",
+        "s390x"
+      ],
+      "checkedAt": "2026-12-04T13:43:01.160391+00:00",
+      "method": "OCI registry manifest and image config, no execution",
+      "config": {
+        "Entrypoint": null,
+        "Cmd": [
+          "caddy",
+          "run",
+          "--config",
+          "/etc/caddy/Caddyfile",
+          "--adapter",
+          "caddyfile"
+        ],
+        "User": null,
+        "WorkingDir": "/srv",
+        "ExposedPorts": {
+          "2019/tcp": {},
+          "443/tcp": {},
+          "443/udp": {},
+          "80/tcp": {}
+        },
+        "Volumes": null,
+        "Labels": {
+          "org.opencontainers.image.description": "a powerful, enterprise-ready, open source web server with automatic HTTPS written in Go",
+          "org.opencontainers.image.documentation": "https://caddyserver.com/docs",
+          "org.opencontainers.image.licenses": "Apache-2.0",
+          "org.opencontainers.image.source": "https://github.com/caddyserver/caddy-docker",
+          "org.opencontainers.image.title": "Caddy",
+          "org.opencontainers.image.url": "https://caddyserver.com",
+          "org.opencontainers.image.vendor": "Light Code Labs",
+          "org.opencontainers.image.version": "v2.11.9"
+        }
+      }
+    }
+  ],
+  "pinnedPackages": [],
+  "entryKind": "application",
+  "readiness": "native-template",
+  "standardApprovalEligible": true,
+  "runtimeTested": false,
+  "provenance": "Originales Insula-Rezept auf Grundlage der aufgeführten Primärquellen; OCI-Manifeste und Imagekonfigurationen gelesen.",
+  "oneClickScope": "Vollständiger aufgeführter Stack; Modell-/Datenquellen und individuelle App-Ersteinrichtung werden ausdrücklich genannt."
+}

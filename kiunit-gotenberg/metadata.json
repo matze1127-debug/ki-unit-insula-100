@@ -1,0 +1,69 @@
+{
+  "license": "MIT",
+  "sourceUrls": [
+    "https://gotenberg.dev/",
+    "https://gotenberg.dev/docs/configuration",
+    "https://github.com/gotenberg/gotenberg"
+  ],
+  "notes": [
+    "Stateless API; erzeugte PDFs speichert der Client. Kein interaktiver Office-Editor."
+  ],
+  "setupSteps": [
+    "HTTP Basic Auth mit dem konfigurierten Benutzer und generierten Passwort verwenden.",
+    "Dateien per Multipart an die passende Konvertierungsroute senden."
+  ],
+  "mcp": {
+    "status": "api-adapter",
+    "description": "Geschützte PDF-Konvertierungs-API; kein nativer MCP-Server behauptet.",
+    "sourceUrls": []
+  },
+  "verifiedImages": [
+    "gotenberg/gotenberg:latest@sha256:656d0a5d892ae228756cbbcddb7d17065ced9d2de7d030c91f72bcb77bb73fcf"
+  ],
+  "imageEvidence": [
+    {
+      "reference": "gotenberg/gotenberg:latest",
+      "pinned": "gotenberg/gotenberg:latest@sha256:656d0a5d892ae228756cbbcddb7d17065ced9d2de7d030c91f72bcb77bb73fcf",
+      "digest": "sha256:656d0a5d892ae228756cbbcddb7d17065ced9d2de7d030c91f72bcb77bb73fcf",
+      "architectures": [
+        "386",
+        "amd64",
+        "arm",
+        "arm64",
+        "ppc64le"
+      ],
+      "checkedAt": "2026-12-04T13:43:29.271726+00:00",
+      "method": "OCI registry manifest and image config, no execution",
+      "config": {
+        "Entrypoint": [
+          "/usr/bin/tini",
+          "--"
+        ],
+        "Cmd": [
+          "gotenberg"
+        ],
+        "User": "gotenberg",
+        "WorkingDir": "/home/gotenberg",
+        "ExposedPorts": {
+          "3000/tcp": {}
+        },
+        "Volumes": null,
+        "Labels": {
+          "org.opencontainers.image.authors": "Julien Neuhart <neuhart.julien@gmail.com>",
+          "org.opencontainers.image.description": "A Docker-based API for converting documents to PDF.",
+          "org.opencontainers.image.documentation": "https://gotenberg.dev",
+          "org.opencontainers.image.source": "https://github.com/gotenberg/gotenberg",
+          "org.opencontainers.image.title": "Gotenberg",
+          "org.opencontainers.image.version": "9.12.0"
+        }
+      }
+    }
+  ],
+  "pinnedPackages": [],
+  "entryKind": "infrastructure-module",
+  "readiness": "native-template",
+  "standardApprovalEligible": true,
+  "runtimeTested": false,
+  "provenance": "Originales Insula-Rezept auf Grundlage der aufgeführten Primärquellen; OCI-Manifeste und Imagekonfigurationen gelesen.",
+  "oneClickScope": "Vollständiger aufgeführter Stack; Modell-/Datenquellen und individuelle App-Ersteinrichtung werden ausdrücklich genannt."
+}

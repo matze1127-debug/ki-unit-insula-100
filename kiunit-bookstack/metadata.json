@@ -1,0 +1,23 @@
+{
+  "license": "MIT",
+  "sourceUrls": [
+    "https://www.bookstackapp.com/",
+    "https://docs.linuxserver.io/images/docker-bookstack/"
+  ],
+  "notes": [],
+  "setupSteps": [
+    "Vor einer Weitergabe an Nutzer den App-Administrator einrichten; beim offiziellen Image lautet der Erstzugang admin@admin.com / password.",
+    "Diesen Erstzugang sofort ändern und pro Kunde eigene Benutzer anlegen."
+  ],
+  "mcp": {
+    "status": "api-adapter",
+    "description": "BookStack REST-API; Token-ID und Token-Secret eines berechtigten Benutzers verwenden.",
+    "sourceUrls": [
+      "https://www.bookstackapp.com/docs/admin/hacking-bookstack/"
+    ]
+  },
+  "verifiedImages": [],
+  "provenance": "Originales KI-Unit-Rezept; keine Laufzeitabnahme in einem Cluster.",
+  "readiness": "native-template",
+  "oneClickScope": "Stack-Bereitstellung nach Admin-Konfiguration; App-Ersteinrichtung siehe README."
+}

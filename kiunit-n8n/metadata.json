@@ -1,0 +1,7 @@
+{
+  "name": "n8n",
+  "license": "Sustainable Use License (nicht OSI-Open-Source)",
+  "status": "schema-prepared-runtime-unverified",
+  "source": "https://github.com/n8n-io/n8n",
+  "commercialHostingLicenseRequired": true
+}

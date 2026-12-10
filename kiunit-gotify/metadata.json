@@ -1,0 +1,22 @@
+{
+  "license": "MIT",
+  "sourceUrls": [
+    "https://github.com/gotify/server",
+    "https://gotify.net/docs/install"
+  ],
+  "notes": [],
+  "setupSteps": [
+    "Mit dem generierten Administratorzugang anmelden. Je sendender App einen eigenen Token anlegen."
+  ],
+  "mcp": {
+    "status": "api-adapter",
+    "description": "REST-API für Benachrichtigungen. Senden benötigt einen eigenen App-Token.",
+    "sourceUrls": [
+      "https://gotify.net/docs/pushmsg"
+    ]
+  },
+  "verifiedImages": [],
+  "provenance": "Originales KI-Unit-Rezept; keine Laufzeitabnahme in einem Cluster.",
+  "readiness": "native-template",
+  "oneClickScope": "Stack-Bereitstellung nach Admin-Konfiguration; App-Ersteinrichtung siehe README."
+}

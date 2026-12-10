@@ -1,0 +1,67 @@
+{
+  "hurlenko/filebrowser@sha256:09f52f48b447cef7e119c1bf9670ff17f5127f944ecfd7ec80663e85a3af0eed": {
+    "reference": "hurlenko/filebrowser",
+    "pinned": "hurlenko/filebrowser@sha256:09f52f48b447cef7e119c1bf9670ff17f5127f944ecfd7ec80663e85a3af0eed",
+    "digest": "sha256:09f52f48b447cef7e119c1bf9670ff17f5127f944ecfd7ec80663e85a3af0eed",
+    "architectures": [
+      "amd64",
+      "arm",
+      "arm64"
+    ],
+    "imageLayers": [
+      {
+        "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+        "digest": "sha256:55afa1ecc21d2bb5e5045f32dafee56272ffd89860bac26f6c32123439af26a4",
+        "size": 3846391
+      },
+      {
+        "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+        "digest": "sha256:949f831d6f5b09961831b12d66eab079fe6ed39daf7a033a1bd2002f6ffeb423",
+        "size": 15764963
+      },
+      {
+        "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+        "digest": "sha256:a7d3d7cec6aa47d0c855d9d103aee238bde45245f48a1af0023a1b4df75cfe86",
+        "size": 113
+      }
+    ],
+    "configDigest": "sha256:2278f906a190c2d6d17e4190702bc4e8389bff484076b1d044d015aa79d3a973",
+    "checkedAt": "2026-12-04T13:47:27.922982+00:00",
+    "method": "OCI registry manifest and image config, no execution",
+    "config": {
+      "Entrypoint": [
+        "/filebrowser"
+      ],
+      "Cmd": [
+        "--root=/data",
+        "--address=0.0.0.0",
+        "--database=/config/filebrowser.db"
+      ],
+      "User": null,
+      "WorkingDir": "/",
+      "ExposedPorts": {
+        "8080/tcp": {}
+      },
+      "Volumes": null,
+      "Labels": {
+        "maintainer": "hurlenko",
+        "org.label-schema.build-date": "2026-07-28T01:14:25Z",
+        "org.label-schema.description": "Web File Browser which can be used as a middleware or standalone app",
+        "org.label-schema.license": "MIT",
+        "org.label-schema.name": "filebrowser",
+        "org.label-schema.schema-version": "1.0",
+        "org.label-schema.url": "https://github.com/hurlenko/filebrowser-docker",
+        "org.label-schema.vcs-ref": "3b48d86",
+        "org.label-schema.vcs-type": "Git",
+        "org.label-schema.vcs-url": "https://github.com/hurlenko/filebrowser-docker",
+        "org.label-schema.vendor": "hurlenko",
+        "org.label-schema.version": ""
+      },
+      "Env": [
+        "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+      ],
+      "Shell": null,
+      "Healthcheck": null
+    }
+  }
+}

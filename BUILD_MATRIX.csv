@@ -1,0 +1,8 @@
+﻿slug;source;build_strategy;status;notes
+kiunit-bonsai-bim;Bonsai 0.9.0-post1 + LinuxServer Blender 5.3.0-ls250;custom wrapper;BUILD-PIPELINE-READY;"runtime installs extension into persistent /config; live image build required"
+kiunit-openheatloss;OpenHeatLoss/OpenHeatLoss;upstream root Dockerfile;BUILD-PIPELINE-READY;production Docker runs migrations automatically
+kiunit-erp-handwerk;Winfo2024Kuhn/ERP-System-fuer-Handwerksbetriebe;upstream root Dockerfile;BUILD-PIPELINE-READY;runtime env/DB must be smoke-tested
+kiunit-opengewerk;opengewerk/opengewerk;upstream root Dockerfile + submodules;BUILD-PIPELINE-READY;"pilot maturity; not production-approved"
+kiunit-carstio;carstio/carstio;KI-Unit PHP-FPM+Caddy overlay;BUILD-PIPELINE-READY;"migrations yes; demo fixtures explicitly disabled"
+kiunit-openfront-dealership;openshiporg/openfront-dealership;KI-Unit Node 22 overlay;BUILD-PIPELINE-READY;requires PostgreSQL + five S3 parameters
+kiunit-ark-core;EdwardSoaresJr/ark-core;upstream root Dockerfile;BUILD-PIPELINE-READY;requires MySQL + Redis + /setup onboarding

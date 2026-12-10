@@ -1,0 +1,23 @@
+{
+  "asOf": "2026-12-10",
+  "catalogEntries": 100,
+  "uniqueEntries": 100,
+  "manifestFiles": 100,
+  "customImageRecipes": 7,
+  "customImagesActuallyBuiltHere": 0,
+  "customImagesActuallyPushedHere": 0,
+  "digestPatchSimulation": "PASS",
+  "sourceReleaseGate": "PASS",
+  "staticCatalogValidation": {
+    "status": "passed",
+    "errors": 0,
+    "warnings": 2,
+    "validationLevel": "static-only"
+  },
+  "dockerAvailable": false,
+  "podmanAvailable": false,
+  "insulaClusterConnected": false,
+  "chatgptSitesWriteToolAvailable": false,
+  "old304ReplacementAuthorized": true,
+  "old304Replaced": false
+}

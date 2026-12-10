@@ -1,0 +1,6 @@
+id: kiunit_start
+namespace: company.examples
+tasks:
+  - id: hello
+    type: io.kestra.plugin.core.log.Log
+    message: Der Unternehmens-Workflow ist gestartet.

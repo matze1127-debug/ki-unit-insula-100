@@ -1,0 +1,24 @@
+{
+  "license": "MIT",
+  "sourceUrls": [
+    "https://github.com/coder/code-server",
+    "https://docs.linuxserver.io/images/docker-code-server/"
+  ],
+  "notes": [
+    "Kein Host-Dateisystem und kein Docker-Socket eingebunden."
+  ],
+  "setupSteps": [
+    "Mit dem generierten PASSWORD anmelden."
+  ],
+  "mcp": {
+    "status": "file-workflow",
+    "description": "Dateisystem-/Git-MCP für gezielt freigegebene Projekte. Die IDE selbst ist kein MCP-Server.",
+    "sourceUrls": [
+      "https://github.com/modelcontextprotocol/servers"
+    ]
+  },
+  "verifiedImages": [],
+  "provenance": "Originales KI-Unit-Rezept; keine Laufzeitabnahme in einem Cluster.",
+  "readiness": "native-template",
+  "oneClickScope": "Stack-Bereitstellung nach Admin-Konfiguration; App-Ersteinrichtung siehe README."
+}

@@ -1,0 +1,54 @@
+{
+  "license": "GPL-3.0-or-later; ZIM-Inhalte besitzen eigene Lizenzen",
+  "sourceUrls": [
+    "https://github.com/kiwix/kiwix-tools/blob/3.8.2/docker/server/README.md",
+    "https://github.com/kiwix/kiwix-tools/blob/3.8.2/src/server/kiwix-serve.cpp",
+    "https://github.com/kiwix/kiwix-tools/blob/3.8.2/src/manager/kiwix-manage.cpp",
+    "https://github.com/kiwix/kiwix-tools/blob/3.8.2/COPYING"
+  ],
+  "notes": [
+    "Startet mit gültiger leerer XML-Bibliothek. Ohne ZIM-Inhalte bleibt die Bibliothek leer, der Dienst kann dennoch laufen.",
+    "Insula-HTTPS-Route für die Bibliothek. Kiwix hat keine eigene Anmeldung; Betreiber muss die Route auf privates Appliance-/VPN-Netz oder zentrale Auth begrenzen. Keine Host-Ports.",
+    "Native UID/GID 1001; Insula muss den PVC-Subpfad beschreibbar initialisieren.",
+    "Archivdateien separat vorab laden; der Umfang bestimmt den Platzbedarf. Kein automatischer großer Download.",
+    "Image und Schema geprüft, leere Bibliothek anhand des Quellcodes verifiziert; kein Container-Laufzeittest."
+  ],
+  "setupSteps": [
+    "ZIM-Dateien in das persistente /data kopieren.",
+    "Im Container kiwix-manage /data/library.xml add /data/DATEI.zim ausführen.",
+    "Internen Service über das private Appliance-Netz, Port-Forwarding oder einen authentifizierten gemeinsamen Zugang erreichbar machen.",
+    "Neue Bibliothekseinträge werden mit --monitorLibrary ohne Neustart eingelesen."
+  ],
+  "mcp": {
+    "status": "api-adapter",
+    "description": "Eigene mitgelieferte MIT-MCP-Bridge über die offizielle Kiwix-HTTP-Schnittstelle; per KIWIX_BASE_URL in Hermes ohne Paketdownload aktivierbar. Der Kiwix-Server selbst ist kein nativer MCP-Server. Zimit bleibt Datei-Workflow.",
+    "sourceUrls": [
+      "https://github.com/kiwix/libkiwix/blob/main/static/templates/catalog/v2/entry.xml",
+      "https://github.com/kiwix/libkiwix/blob/main/static/templates/search_result.html"
+    ],
+    "config": {
+      "mcp_servers": {
+        "kiwix": {
+          "command": "/opt/hermes/.venv/bin/python",
+          "args": [
+            "/opt/data/mcp/kiwix/server.py"
+          ],
+          "env": {
+            "KIWIX_BASE_URL": "${KIWIX_BASE_URL}"
+          }
+        }
+      }
+    }
+  },
+  "verifiedImages": [
+    {
+      "image": "ghcr.io/kiwix/kiwix-serve:3.8.2@sha256:e478554a9920412eeb5ce1d73f24e4b28445ebed233187cdd03c623c32be46a5",
+      "verifiedAt": "2026-12-04",
+      "verification": "Tag und OCI-Manifest-Digest direkt in der offiziellen Registry geprüft; amd64 und arm64 vorhanden."
+    }
+  ],
+  "validation": {
+    "schema": "insula-community-upstream/schema/manifest.schema.json",
+    "runtimeTested": false
+  }
+}

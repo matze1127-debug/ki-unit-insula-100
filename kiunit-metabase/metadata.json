@@ -1,0 +1,20 @@
+{
+  "license": "AGPL-3.0",
+  "sourceUrls": [
+    "https://github.com/metabase/metabase",
+    "https://www.metabase.com/docs/latest/installation-and-operation/running-metabase-on-docker"
+  ],
+  "notes": [],
+  "setupSteps": [],
+  "mcp": {
+    "status": "api-adapter",
+    "description": "API-Adapter mit eingeschränktem Servicekonto; Geschäftsdaten nur über berechtigte Fragen/Datenbanken freigeben.",
+    "sourceUrls": [
+      "https://www.metabase.com/docs/latest/api"
+    ]
+  },
+  "verifiedImages": [],
+  "provenance": "Originales KI-Unit-Rezept; keine Laufzeitabnahme in einem Cluster.",
+  "readiness": "native-template",
+  "oneClickScope": "Stack-Bereitstellung nach Admin-Konfiguration; App-Ersteinrichtung siehe README."
+}

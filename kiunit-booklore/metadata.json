@@ -1,0 +1,39 @@
+{
+  "license": "GPL-3.0",
+  "sourceUrls": [
+    "https://github.com/booklore-app/booklore",
+    "https://github.com/booklore-app/booklore/blob/develop/example-docker/docker-compose.yml",
+    "https://github.com/booklore-app/booklore/blob/develop/LICENSE",
+    "https://github.com/Dokploy/templates/blob/508eccf9ee1cca2067242bbd2133d8c92c13d152/blueprints/booklore/docker-compose.yml"
+  ],
+  "notes": [
+    "Die verifizierte Image-Version 2.4.0 weist GPL-3.0 aus; der ältere Reviewregistereintrag AGPL wurde nicht übernommen.",
+    "Buchdateien und Verlagsinhalte werden nicht mitgeliefert. Externe Metadatenanbieter sind optional; für Offlinebetrieb lokal vorhandene Metadaten verwenden.",
+    "Staging-Vorlage: OCI-Images und Konfiguration sind statisch geprüft. Kein Containerstart, kein erfolgreicher Insula-Lauf und kein Wiederherstellungstest werden behauptet.",
+    "Eine Instanz je Kunde, jeweils ein Replikat je Dienst. Datenbank und alle aufgeführten Dateivolumes konsistent gemeinsam sichern; generierte Schlüssel bei Wiederherstellung beibehalten.",
+    "Der aktuelle native Insula-Renderer gibt die top-level ENV an alle Rollen weiter. Rollenabweichungen werden in vollständigen command-Arrays gesetzt; component.env_vars wird nicht vorausgesetzt.",
+    "TLS und Domainzuordnung erfolgen durch Insula. Interne Datenbank-/Cache-Dienste erhalten keinen öffentlichen Ingress. Kein Docker-Socket, Host-Netzwerk oder privileged-Modus wird eingerichtet.",
+    "Die Lizenzangabe bezieht sich auf die konkrete freie Anwendungsedition. Optionale kommerzielle Plugins, Cloud-Abonnements und Enterprise-Upgrades sind nicht Bestandteil dieser Vorlage; eine transitive SBOM-Prüfung aller Image-Pakete ist nicht erfolgt."
+  ],
+  "setupSteps": [
+    "Admin legt die Instanz mit den erforderlichen Parametern an und ordnet die gleiche HTTPS-Domain in Insula zu.",
+    "Erstkonto im Setup-Assistenten anlegen, Bibliothek auf /books einstellen und weitere Benutzer gezielt einladen.",
+    "Bei einem automatischen Import Dateien in /bookdrop ablegen.",
+    "Vor der Benutzerfreigabe Anmeldung, Speichern, Neustart und eine Wiederherstellung mit Testdaten abnehmen."
+  ],
+  "mcp": {
+    "status": "none",
+    "description": "Kein MCP-Server in diesem Manifest installiert. Eine App-API allein ist keine MCP-Integration.",
+    "sourceUrls": []
+  },
+  "verifiedImages": [
+    "ghcr.io/booklore-app/booklore:latest@sha256:f92dae443c38098bf8348742465f6f3b17b619cb8f0e5c2cf195dcdfbb88eaeb",
+    "mariadb:11.4@sha256:221c31c85c2243416cd7067326bc803694243bcf1d1edd3e655bee3e3124a476"
+  ],
+  "runtimeTested": false,
+  "runtimeValidation": "not-run",
+  "status": "native-staging",
+  "bootstrapMode": "upstream-web-setup",
+  "reviewCandidateId": "review-booklore",
+  "licenseEvidence": "Concrete OSS image identity, primary project license and official/maintainer deployment sources; no transitive SBOM audit."
+}

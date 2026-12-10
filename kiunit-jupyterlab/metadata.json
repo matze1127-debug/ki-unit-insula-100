@@ -1,0 +1,42 @@
+{
+  "license": "BSD-3-Clause",
+  "sourceUrls": [
+    "https://github.com/jupyterlab/jupyterlab",
+    "https://jupyter-docker-stacks.readthedocs.io/en/latest/using/common.html",
+    "https://github.com/jupyter/docker-stacks/blob/main/images/scipy-notebook/Dockerfile",
+    "https://github.com/jupyterlab/jupyterlab/blob/main/LICENSE"
+  ],
+  "notes": [
+    "Eigenständiges Infrastruktur-/Datenmodul: als solches im Katalog zählen, nicht als zusätzliche ERP-/Office-Suite. Der Betreiber entscheidet, welche Module eine Kunden-Appliance benötigt.",
+    "Ein einziges JupyterLab-Profil wird gezählt: das offizielle SciPy-Notebook mit Python-Datenwerkzeugen. Es wird nicht künstlich in mehrere Bibliotheksvarianten aufgeteilt.",
+    "Der Benutzer jovyan läuft als UID 1000 und erhält kein sudo. Das Paket besitzt weder Host-Mounts noch Docker-Socket. Notebooks führen bewusst Code innerhalb dieser Kundeninstanz aus.",
+    "Die vorbereiteten Bibliotheken benötigen beim normalen Start keinen Paketdownload. Zusätzliche pip-/conda-Pakete benötigen einen freigegebenen lokalen Paketspiegel oder Netzwerkzugang.",
+    "Staging-Vorlage: OCI-Images und Konfiguration sind statisch geprüft. Kein Containerstart, kein erfolgreicher Insula-Lauf und kein Wiederherstellungstest werden behauptet.",
+    "Eine Instanz je Kunde, jeweils ein Replikat je Dienst. Datenbank und alle aufgeführten Dateivolumes konsistent gemeinsam sichern; generierte Schlüssel bei Wiederherstellung beibehalten.",
+    "Der aktuelle native Insula-Renderer gibt die top-level ENV an alle Rollen weiter. Rollenabweichungen werden in vollständigen command-Arrays gesetzt; component.env_vars wird nicht vorausgesetzt.",
+    "TLS und Domainzuordnung erfolgen durch Insula. Interne Datenbank-/Cache-Dienste erhalten keinen öffentlichen Ingress. Kein Docker-Socket, Host-Netzwerk oder privileged-Modus wird eingerichtet.",
+    "Die Lizenzangabe bezieht sich auf die konkrete freie Anwendungsedition. Optionale kommerzielle Plugins, Cloud-Abonnements und Enterprise-Upgrades sind nicht Bestandteil dieser Vorlage; eine transitive SBOM-Prüfung aller Image-Pakete ist nicht erfolgt."
+  ],
+  "setupSteps": [
+    "Admin legt die Instanz mit den erforderlichen Parametern an und ordnet die gleiche HTTPS-Domain in Insula zu.",
+    "Im Loginformular JUPYTER_TOKEN eingeben. Danach Notebooks anlegen bzw. über den Dateibrowser hochladen und Python-Code ausführen.",
+    "Projektabhängigkeiten in einer reproduzierbaren Umgebung dokumentieren. Im persistenten Home installierte Benutzerpakete bleiben erhalten; Änderungen am Image-Dateisystem gehören in ein eigenes kontrolliertes Image.",
+    "Vor der Benutzerfreigabe Anmeldung, Speichern, Neustart und eine Wiederherstellung mit Testdaten abnehmen."
+  ],
+  "mcp": {
+    "status": "none",
+    "description": "Kein MCP-Server in diesem Manifest installiert. Eine App-API allein ist keine MCP-Integration.",
+    "sourceUrls": []
+  },
+  "verifiedImages": [
+    "quay.io/jupyter/scipy-notebook:latest@sha256:335e171343034e5fcd477e03dde03aad5a56d3b1c84f49d457332a605bce29c9"
+  ],
+  "runtimeTested": false,
+  "runtimeValidation": "not-run",
+  "status": "native-staging",
+  "bootstrapMode": "official-scipy-notebook-with-generated-token",
+  "reviewCandidateId": "additional-jupyterlab",
+  "licenseEvidence": "Concrete OSS image identity, primary project license and official/maintainer deployment sources; no transitive SBOM audit.",
+  "moduleType": "infrastructure-data-development",
+  "entryKind": "infrastructure-module"
+}

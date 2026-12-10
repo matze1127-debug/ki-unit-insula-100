@@ -1,0 +1,68 @@
+{
+  "license": "MIT",
+  "sourceUrls": [
+    "https://github.com/mintplex-labs/anything-llm",
+    "https://github.com/mintplex-labs/anything-llm/blob/master/docker/.env.example",
+    "https://github.com/mintplex-labs/anything-llm/blob/master/docker/docker-entrypoint.sh"
+  ],
+  "notes": [
+    "Die Konfigurationsdatei wird vor dem Originalstart persistent verknüpft; App-Daten, Vektoren und hochgeladene Dokumente liegen im Datenvolume.",
+    "Erstes Laden des lokalen Embedding-Modells benötigt Netzwerkzugriff oder vorbereiteten Modellcache. Browser-Scraping ist von den Chromium-/Sandboxbedingungen der Appliance abhängig; kein SYS_ADMIN oder Docker-Socket wird freigegeben."
+  ],
+  "setupSteps": [
+    "Mit dem generierten AUTH_TOKEN anmelden, Workspace erstellen und Dokumente hochladen.",
+    "Der lokale Ollama-Endpunkt und die Modell-ID werden im Angebot hinterlegt; kein externer Modell-API-Key ist nötig."
+  ],
+  "mcp": {
+    "status": "native",
+    "description": "AnythingLLM enthält einen MCP-Client; freigegebene MCP-Server in der App konfigurieren. Dieser Eintrag behauptet keinen eigenen universellen MCP-Server.",
+    "sourceUrls": [
+      "https://docs.anythingllm.com/mcp-compatibility/overview"
+    ]
+  },
+  "verifiedImages": [
+    "mintplexlabs/anythingllm:latest@sha256:98da7eaf1dcac3bc684556c340eeec69a056dc6d0133795d65c0189a5332e42a"
+  ],
+  "imageEvidence": [
+    {
+      "reference": "mintplexlabs/anythingllm:latest",
+      "pinned": "mintplexlabs/anythingllm:latest@sha256:98da7eaf1dcac3bc684556c340eeec69a056dc6d0133795d65c0189a5332e42a",
+      "digest": "sha256:98da7eaf1dcac3bc684556c340eeec69a056dc6d0133795d65c0189a5332e42a",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "checkedAt": "2026-12-04T13:44:02.868119+00:00",
+      "method": "OCI registry manifest and image config, no execution",
+      "config": {
+        "Entrypoint": [
+          "/bin/bash",
+          "/usr/local/bin/docker-entrypoint.sh"
+        ],
+        "Cmd": null,
+        "User": "anythingllm",
+        "WorkingDir": "/app",
+        "ExposedPorts": null,
+        "Volumes": null,
+        "Labels": {
+          "org.opencontainers.image.created": "2026-11-24T17:58:44.657Z",
+          "org.opencontainers.image.description": "Stop renting your intelligence. Own it with AnythingLLM. Everything you need for a powerful local-first agent experience",
+          "org.opencontainers.image.licenses": "MIT",
+          "org.opencontainers.image.ref.name": "ubuntu",
+          "org.opencontainers.image.revision": "b01447009150507ae0cfd1304e3492fcaf2a92d8",
+          "org.opencontainers.image.source": "https://github.com/Mintplex-Labs/anything-llm",
+          "org.opencontainers.image.title": "anything-llm",
+          "org.opencontainers.image.url": "https://github.com/Mintplex-Labs/anything-llm",
+          "org.opencontainers.image.version": "master"
+        }
+      }
+    }
+  ],
+  "pinnedPackages": [],
+  "entryKind": "application",
+  "readiness": "native-template",
+  "standardApprovalEligible": true,
+  "runtimeTested": false,
+  "provenance": "Originales Insula-Rezept auf Grundlage der aufgeführten Primärquellen; OCI-Manifeste und Imagekonfigurationen gelesen.",
+  "oneClickScope": "Vollständiger aufgeführter Stack; Modell-/Datenquellen und individuelle App-Ersteinrichtung werden ausdrücklich genannt."
+}

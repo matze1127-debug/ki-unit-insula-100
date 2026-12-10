@@ -1,0 +1,46 @@
+{
+  "license": "GPL-3.0",
+  "sourceUrls": [
+    "https://github.com/opf/openproject",
+    "https://github.com/opf/openproject-docker-compose/blob/stable/17/docker-compose.yml",
+    "https://github.com/opf/openproject/blob/stable/17/docker/prod/entrypoint-slim.sh",
+    "https://github.com/opf/openproject/blob/stable/17/docker/prod/seeder",
+    "https://www.openproject.org/docs/installation-and-operations/configuration/",
+    "https://github.com/opf/openproject/blob/stable/17/LICENSE",
+    "https://github.com/Dokploy/templates/blob/508eccf9ee1cca2067242bbd2133d8c92c13d152/blueprints/openproject/docker-compose.yml"
+  ],
+  "notes": [
+    "Der Stack enthält Webserver, Worker, Cron, Seeder, PostgreSQL und Memcached. Hocuspocus und simultane gemeinsame Rich-Text-Bearbeitung sind in diesem Profil deaktiviert; normale Projektarbeit ist enthalten.",
+    "Nur die Community-Funktionen werden aktiviert. Ein Enterprise-Token wird weder mitgeliefert noch gesetzt.",
+    "Bei einem späteren Versionsupgrade muss der Operator den Bootstrap-Job kontrolliert erneut ausführen. Der aktuelle Insula-Renderer ersetzt abgeschlossene Jobs nicht automatisch.",
+    "Seeder, Web, Worker und Cron teilen ein Volume. Die StorageClass/Pod-Platzierung muss gemeinsamen Zugriff ermöglichen.",
+    "Staging-Vorlage: OCI-Images und Konfiguration sind statisch geprüft. Kein Containerstart, kein erfolgreicher Insula-Lauf und kein Wiederherstellungstest werden behauptet.",
+    "Eine Instanz je Kunde, jeweils ein Replikat je Dienst. Datenbank und alle aufgeführten Dateivolumes konsistent gemeinsam sichern; generierte Schlüssel bei Wiederherstellung beibehalten.",
+    "Der aktuelle native Insula-Renderer gibt die top-level ENV an alle Rollen weiter. Rollenabweichungen werden in vollständigen command-Arrays gesetzt; component.env_vars wird nicht vorausgesetzt.",
+    "TLS und Domainzuordnung erfolgen durch Insula. Interne Datenbank-/Cache-Dienste erhalten keinen öffentlichen Ingress. Kein Docker-Socket, Host-Netzwerk oder privileged-Modus wird eingerichtet.",
+    "Die Lizenzangabe bezieht sich auf die konkrete freie Anwendungsedition. Optionale kommerzielle Plugins, Cloud-Abonnements und Enterprise-Upgrades sind nicht Bestandteil dieser Vorlage; eine transitive SBOM-Prüfung aller Image-Pakete ist nicht erfolgt."
+  ],
+  "setupSteps": [
+    "Admin legt die Instanz mit den erforderlichen Parametern an und ordnet die gleiche HTTPS-Domain in Insula zu.",
+    "Bootstrap-Job mit Migration und Seed abwarten. Erst danach starten Web, Worker und Cron ihre eigentlichen Prozesse.",
+    "Mit admin und OPENPROJECT_SEED__ADMIN__USER__PASSWORD anmelden; Passwortwechsel beim ersten Login ausführen.",
+    "Für Benachrichtigungen SMTP und für externe Einladungen die gewünschten Regeln in OpenProject einrichten.",
+    "Vor der Benutzerfreigabe Anmeldung, Speichern, Neustart und eine Wiederherstellung mit Testdaten abnehmen."
+  ],
+  "mcp": {
+    "status": "none",
+    "description": "Kein MCP-Server in diesem Manifest installiert. Eine App-API allein ist keine MCP-Integration.",
+    "sourceUrls": []
+  },
+  "verifiedImages": [
+    "postgres:17-alpine@sha256:f9cf3e1f0066f0eb0c48707d864f0ac5941e9ff454a072077d97a4d278d07d73",
+    "memcached:1.6-alpine@sha256:084fb554292d1447bc2c68b80c2331b98834514f56c866bc21a61be3c2ee376d",
+    "openproject/openproject:17-slim@sha256:ab00f7b66207ba98b92f8d02a420e1003bb08c74ca5f698ac5b4e79d9d5910ea"
+  ],
+  "runtimeTested": false,
+  "runtimeValidation": "not-run",
+  "status": "native-staging",
+  "bootstrapMode": "migration-and-seeder-job-with-role-gating",
+  "reviewCandidateId": "review-openproject",
+  "licenseEvidence": "Concrete OSS image identity, primary project license and official/maintainer deployment sources; no transitive SBOM audit."
+}

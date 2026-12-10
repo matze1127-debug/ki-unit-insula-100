@@ -1,0 +1,44 @@
+{
+  "reference": "lscr.io/linuxserver/syncthing:latest",
+  "pinned": "lscr.io/linuxserver/syncthing:latest@sha256:91e5a75d719b4f9919fc5332c7350d1477cf07bd62143506cec88694e94fbbc9",
+  "digest": "sha256:91e5a75d719b4f9919fc5332c7350d1477cf07bd62143506cec88694e94fbbc9",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "checkedAt": "2026-12-04T13:56:06.067675+00:00",
+  "method": "OCI registry manifest and image config, no execution",
+  "config": {
+    "Entrypoint": [
+      "/init"
+    ],
+    "Cmd": null,
+    "User": null,
+    "WorkingDir": "/",
+    "ExposedPorts": {
+      "21027/udp": {},
+      "22000/tcp": {},
+      "22000/udp": {},
+      "8384/tcp": {}
+    },
+    "Volumes": {
+      "/config": {}
+    },
+    "Labels": {
+      "build_version": "Linuxserver.io version:- v2.1.7-ls238 Build-date:- 2026-11-21T07:36:07+00:00",
+      "maintainer": "thelamer",
+      "org.opencontainers.image.authors": "linuxserver.io",
+      "org.opencontainers.image.created": "2026-11-21T07:36:07+00:00",
+      "org.opencontainers.image.description": "[Syncthing](https://syncthing.net) replaces proprietary sync and cloud services with something open, trustworthy and decentralized. Your data is your data alone and you deserve to choose where it is stored, if it is shared with some third party and how it's transmitted over the Internet.",
+      "org.opencontainers.image.documentation": "https://docs.linuxserver.io/images/docker-syncthing",
+      "org.opencontainers.image.licenses": "GPL-3.0-only",
+      "org.opencontainers.image.ref.name": "3efaf77c7fb170facdc229e8f5840358cc3bed74",
+      "org.opencontainers.image.revision": "3efaf77c7fb170facdc229e8f5840358cc3bed74",
+      "org.opencontainers.image.source": "https://github.com/linuxserver/docker-syncthing",
+      "org.opencontainers.image.title": "Syncthing",
+      "org.opencontainers.image.url": "https://github.com/linuxserver/docker-syncthing/packages",
+      "org.opencontainers.image.vendor": "linuxserver.io",
+      "org.opencontainers.image.version": "v2.1.7-ls238"
+    }
+  }
+}

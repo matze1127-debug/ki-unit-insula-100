@@ -1,0 +1,23 @@
+{
+  "license": "Apache-2.0",
+  "sourceUrls": [
+    "https://github.com/grafana/mcp-grafana",
+    "https://github.com/grafana/mcp-grafana"
+  ],
+  "notes": [],
+  "setupSteps": [
+    "Admin: Grafana-Servicekonto und Token einmalig konfigurieren.",
+    "Hermes verbindet sich mit http://<Deployment-Service>:8000/mcp und sendet den generierten MCP_GRAFANA_SERVER_TOKEN als Bearer-Token."
+  ],
+  "mcp": {
+    "status": "native",
+    "description": "MCP Streamable HTTP unter /mcp, separater Caller-Token; App-Servicekonto bestimmt die tatsächlichen Grafana-Rechte.",
+    "sourceUrls": [
+      "https://github.com/grafana/mcp-grafana"
+    ]
+  },
+  "verifiedImages": [],
+  "provenance": "Originales KI-Unit-Rezept; keine Laufzeitabnahme in einem Cluster.",
+  "readiness": "native-template",
+  "oneClickScope": "Stack-Bereitstellung nach Admin-Konfiguration; App-Ersteinrichtung siehe README."
+}

@@ -1,0 +1,110 @@
+{
+  "license": "AGPL-3.0",
+  "sourceUrls": [
+    "https://readeck.org/",
+    "https://codeberg.org/readeck/readeck",
+    "https://readeck.org/en/docs/installation"
+  ],
+  "notes": [
+    "Vorhandene Artikel sind lokal lesbar; das erstmalige Abrufen externer Websites benötigt Internet."
+  ],
+  "setupSteps": [
+    "Mit dem generierten Portalzugang öffnen und den Ersteinrichtungsdialog für das App-Konto abschließen."
+  ],
+  "mcp": {
+    "status": "none",
+    "description": "Kein nativer MCP-Server für diese Anwendung behauptet.",
+    "sourceUrls": []
+  },
+  "verifiedImages": [
+    "caddy:2-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0",
+    "codeberg.org/readeck/readeck:0.23.6@sha256:1bc8b0ad2c43fff8bababce4b586e5eaa1a0ad835abdbfadeeaef3330956d90d"
+  ],
+  "imageEvidence": [
+    {
+      "reference": "caddy:2-alpine",
+      "pinned": "caddy:2-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0",
+      "digest": "sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0",
+      "architectures": [
+        "amd64",
+        "arm",
+        "arm64",
+        "ppc64le",
+        "riscv64",
+        "s390x"
+      ],
+      "checkedAt": "2026-12-04T13:43:01.160391+00:00",
+      "method": "OCI registry manifest and image config, no execution",
+      "config": {
+        "Entrypoint": null,
+        "Cmd": [
+          "caddy",
+          "run",
+          "--config",
+          "/etc/caddy/Caddyfile",
+          "--adapter",
+          "caddyfile"
+        ],
+        "User": null,
+        "WorkingDir": "/srv",
+        "ExposedPorts": {
+          "2019/tcp": {},
+          "443/tcp": {},
+          "443/udp": {},
+          "80/tcp": {}
+        },
+        "Volumes": null,
+        "Labels": {
+          "org.opencontainers.image.description": "a powerful, enterprise-ready, open source web server with automatic HTTPS written in Go",
+          "org.opencontainers.image.documentation": "https://caddyserver.com/docs",
+          "org.opencontainers.image.licenses": "Apache-2.0",
+          "org.opencontainers.image.source": "https://github.com/caddyserver/caddy-docker",
+          "org.opencontainers.image.title": "Caddy",
+          "org.opencontainers.image.url": "https://caddyserver.com",
+          "org.opencontainers.image.vendor": "Light Code Labs",
+          "org.opencontainers.image.version": "v2.11.9"
+        }
+      }
+    },
+    {
+      "reference": "codeberg.org/readeck/readeck:0.23.6",
+      "pinned": "codeberg.org/readeck/readeck:0.23.6@sha256:1bc8b0ad2c43fff8bababce4b586e5eaa1a0ad835abdbfadeeaef3330956d90d",
+      "digest": "sha256:1bc8b0ad2c43fff8bababce4b586e5eaa1a0ad835abdbfadeeaef3330956d90d",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "checkedAt": "2026-12-04T13:42:56.945393+00:00",
+      "method": "OCI registry manifest and image config, no execution",
+      "config": {
+        "Entrypoint": null,
+        "Cmd": [
+          "/bin/readeck",
+          "serve",
+          "-config",
+          "config.toml"
+        ],
+        "User": null,
+        "WorkingDir": "/readeck",
+        "ExposedPorts": {
+          "8000/tcp": {}
+        },
+        "Volumes": {
+          "/readeck": {}
+        },
+        "Labels": {
+          "io.buildah.version": "1.39.3",
+          "org.opencontainers.image.authors": "olivier@readeck.com",
+          "version": "0.23.6"
+        }
+      }
+    }
+  ],
+  "pinnedPackages": [],
+  "entryKind": "application",
+  "readiness": "native-template",
+  "standardApprovalEligible": true,
+  "runtimeTested": false,
+  "provenance": "Originales Insula-Rezept auf Grundlage der aufgeführten Primärquellen; OCI-Manifeste und Imagekonfigurationen gelesen.",
+  "oneClickScope": "Vollständiger aufgeführter Stack; Modell-/Datenquellen und individuelle App-Ersteinrichtung werden ausdrücklich genannt."
+}

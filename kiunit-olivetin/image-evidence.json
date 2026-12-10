@@ -1,0 +1,111 @@
+{
+  "jamesread/olivetin:latest@sha256:fc4c6cc4df8875393a66fc44a25eb1eb681f195f13a034fb9c60376a21035652": {
+    "reference": "jamesread/olivetin:latest",
+    "pinned": "jamesread/olivetin:latest@sha256:fc4c6cc4df8875393a66fc44a25eb1eb681f195f13a034fb9c60376a21035652",
+    "digest": "sha256:fc4c6cc4df8875393a66fc44a25eb1eb681f195f13a034fb9c60376a21035652",
+    "architectures": [
+      "amd64",
+      "arm64"
+    ],
+    "imageLayers": [
+      {
+        "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+        "digest": "sha256:0e4e9058932bfcf3598bfd34797a6f4236672fb8902b5bc865cf07aff55efce0",
+        "size": 56787621
+      },
+      {
+        "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+        "digest": "sha256:742e97010f8fd4f98ce9c4377ac5acae5dc3472dc5398764c91353bd6397348e",
+        "size": 74884334
+      },
+      {
+        "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+        "digest": "sha256:abcbd4d6cf7ad02fbdd65f917b9e34977b4bd074ab9ee7096fb157a36aa4b940",
+        "size": 11896242
+      },
+      {
+        "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+        "digest": "sha256:3038afd31525c9afe4ee0a7394c90ceb0e41567cf98fca3d2d1ab0d951b56805",
+        "size": 11847635
+      },
+      {
+        "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+        "digest": "sha256:fde52ba096cd145226844e183d8a9b39a644c245c5091ff37a07f2a94fa9ef51",
+        "size": 1430
+      },
+      {
+        "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+        "digest": "sha256:e3bf6561d9e30610f01e6da0b9bfc56c43e0695fc27e0689bc62a30f40c28960",
+        "size": 6379
+      },
+      {
+        "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+        "digest": "sha256:c5fca367c1ac8681ff7b06cc767f96cab7b58da3b7dd4adf29b9e3576d9641d5",
+        "size": 619
+      },
+      {
+        "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+        "digest": "sha256:79d8bd1595f72dd63c299bb0b069aabfbaa11764f698fbe48afbf47b13e1044b",
+        "size": 406
+      },
+      {
+        "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+        "digest": "sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1",
+        "size": 32
+      },
+      {
+        "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+        "digest": "sha256:954d016d1165173dd3a7da15989fc8d1185d5e57f04229706fadc6ab42237a69",
+        "size": 6445826
+      },
+      {
+        "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+        "digest": "sha256:f6a52f2ec32c7ea943a82c2775a6c0184e6c06a5286d9aa9905de796e60ad443",
+        "size": 353320
+      },
+      {
+        "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+        "digest": "sha256:e5143125ae7298e8c73c88bed614203cc4cb82510d50bb373a31aa72cddde178",
+        "size": 1098
+      }
+    ],
+    "configDigest": "sha256:573598ceff9dc93c388ddd6a3ccbd77dc0341fbbed728f9cee3e650cb6e2d38f",
+    "checkedAt": "2026-12-04T13:47:42.670834+00:00",
+    "method": "OCI registry manifest and image config, no execution",
+    "config": {
+      "Entrypoint": [
+        "/usr/bin/OliveTin"
+      ],
+      "Cmd": null,
+      "User": "olivetin",
+      "WorkingDir": "/",
+      "ExposedPorts": {
+        "1337/tcp": {}
+      },
+      "Volumes": {
+        "/config": {}
+      },
+      "Labels": {
+        "io.buildah.version": "1.43.5",
+        "org.opencontainers.image.licenses": "MIT",
+        "org.opencontainers.image.revision": "2e699fc08d63a933196f3b2dcd543163bcf928b6",
+        "org.opencontainers.image.source": "https://github.com/OliveTin/OliveTin",
+        "org.opencontainers.image.title": "OliveTin",
+        "org.opencontainers.image.url": "https://fedoraproject.org/",
+        "org.opencontainers.image.vendor": "Fedora Project",
+        "org.opencontainers.image.version": "3000.24.0"
+      },
+      "Env": [
+        "PATH=/usr/local/bin:/usr/bin",
+        "container=oci"
+      ],
+      "Shell": null,
+      "Healthcheck": {
+        "Test": [
+          "CMD-SHELL",
+          "curl -fsS \"http://127.0.0.1:${PORT:-1337}/readyz\""
+        ]
+      }
+    }
+  }
+}

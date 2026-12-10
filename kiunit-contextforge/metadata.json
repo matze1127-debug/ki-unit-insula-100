@@ -1,0 +1,94 @@
+{
+  "license": "Apache-2.0",
+  "sourceUrls": [
+    "https://github.com/IBM/mcp-context-forge",
+    "https://github.com/IBM/mcp-context-forge/blob/main/.env.example",
+    "https://github.com/IBM/mcp-context-forge/blob/main/README.md"
+  ],
+  "notes": [
+    "SQLite und Memory-Cache sind für genau diese einzelne Gateway-Instanz vorgesehen. Kein nicht mitgelieferter Redis- oder PostgreSQL-Dienst wird vorausgesetzt.",
+    "Private Netzwerkziele sind für die ausdrücklich registrierten Appliance-Dienste erlaubt; Loopback bleibt gesperrt. Gateway-Verwaltung nur berechtigten Administratoren geben.",
+    "Verschlüsselungs- und JWT-Schlüssel mit der Datenbank sichern und bei Updates erhalten.",
+    "Die native Benutzerverwaltung schützt die App; keine öffentliche Registrierung. Kundenspezifische virtuelle Server entstehen erst durch die Administratorfreigabe."
+  ],
+  "setupSteps": [
+    "Öffentliche HTTPS-Basisadresse und Administrator-E-Mail beim Bereitstellen setzen.",
+    "/admin öffnen und mit PLATFORM_ADMIN_EMAIL sowie dem generierten PLATFORM_ADMIN_PASSWORD anmelden. Die App kann anschließend einen individuellen Passwortwechsel verlangen.",
+    "Gewünschte interne MCP-Dienste mit ihren Tokens registrieren, virtuelle Server erstellen und die von ContextForge ausgegebenen Endpunkte/Tokens an berechtigte Clients verteilen."
+  ],
+  "mcp": {
+    "status": "native",
+    "description": "Native MCP-Verwaltung und Proxyfunktion. Nach Registrierung und Freigabe lautet der virtuelle Client-Endpunkt /servers/<Server-ID>/mcp; ein individueller Gateway-Token ist erforderlich.",
+    "sourceUrls": [
+      "https://github.com/IBM/mcp-context-forge"
+    ]
+  },
+  "verifiedImages": [
+    "ghcr.io/ibm/mcp-context-forge:latest@sha256:63eaf2348f4008ba5427dd2e52da7321dcfb4f89b97ddbfef111deb8f6e41ef2"
+  ],
+  "imageEvidence": [
+    {
+      "reference": "ghcr.io/ibm/mcp-context-forge:latest",
+      "pinned": "ghcr.io/ibm/mcp-context-forge:latest@sha256:63eaf2348f4008ba5427dd2e52da7321dcfb4f89b97ddbfef111deb8f6e41ef2",
+      "digest": "sha256:63eaf2348f4008ba5427dd2e52da7321dcfb4f89b97ddbfef111deb8f6e41ef2",
+      "architectures": [
+        "amd64",
+        "arm64",
+        "ppc64le",
+        "s390x"
+      ],
+      "checkedAt": "2026-12-04T13:43:28.360599+00:00",
+      "method": "OCI registry manifest and image config, no execution",
+      "config": {
+        "Entrypoint": null,
+        "Cmd": [
+          "./docker-entrypoint.sh"
+        ],
+        "User": "10001:10001",
+        "WorkingDir": "/app",
+        "ExposedPorts": {
+          "4444/tcp": {}
+        },
+        "Volumes": null,
+        "Labels": {
+          "architecture": "x86_64",
+          "build-date": "2026-11-18T11:54:48Z",
+          "com.redhat.component": "ubi10-minimal-container",
+          "com.redhat.license_terms": "https://www.redhat.com/en/about/red-hat-end-user-license-agreements#UBI",
+          "cpe": "cpe:/o:redhat:enterprise_linux:10.3",
+          "description": "The Universal Base Image Minimal is a stripped down image that uses microdnf as a package manager. This base image is freely redistributable, but Red Hat only supports Red Hat technologies through subscriptions for Red Hat products. This image is maintained by Red Hat and updated regularly.",
+          "distribution-scope": "public",
+          "io.buildah.version": "1.45.0",
+          "io.k8s.description": "The Universal Base Image Minimal is a stripped down image that uses microdnf as a package manager. This base image is freely redistributable, but Red Hat only supports Red Hat technologies through subscriptions for Red Hat products. This image is maintained by Red Hat and updated regularly.",
+          "io.k8s.display-name": "Red Hat Universal Base Image 10 Minimal",
+          "io.openshift.expose-services": "",
+          "io.openshift.tags": "minimal rhel10",
+          "maintainer": "Mihai Criveti",
+          "name": "ubi10/ubi-minimal",
+          "org.opencontainers.image.created": "2026-11-25T10:15:21.226Z",
+          "org.opencontainers.image.description": "An AI Gateway, registry, and proxy that sits in front of any MCP, A2A, or REST/gRPC APIs, exposing a unified endpoint with centralized discovery, guardrails and management. Optimizes Agent & Tool calling, and supports plugins.",
+          "org.opencontainers.image.licenses": "Apache-2.0",
+          "org.opencontainers.image.revision": "ddc60dad6a825646bfb149c72d9d835fac80fceb",
+          "org.opencontainers.image.source": "https://github.com/IBM/mcp-context-forge",
+          "org.opencontainers.image.title": "mcp-context-forge",
+          "org.opencontainers.image.url": "https://github.com/IBM/mcp-context-forge",
+          "org.opencontainers.image.version": "amd64-ddc60dad6a825646bfb149c72d9d835fac80fceb",
+          "release": "1795002774",
+          "summary": "Provides the latest release of the minimal Red Hat Universal Base Image 10.",
+          "url": "https://catalog.redhat.com/en/search?searchType=containers",
+          "vcs-ref": "abb4a79265edbba658fcae1aeec48135facd6dcb",
+          "vcs-type": "git",
+          "vendor": "Red Hat, Inc.",
+          "version": "10.3"
+        }
+      }
+    }
+  ],
+  "pinnedPackages": [],
+  "entryKind": "application",
+  "readiness": "native-template",
+  "standardApprovalEligible": true,
+  "runtimeTested": false,
+  "provenance": "Originales Insula-Rezept auf Grundlage der aufgeführten Primärquellen; OCI-Manifeste und Imagekonfigurationen gelesen.",
+  "oneClickScope": "Vollständiger aufgeführter Stack; Modell-/Datenquellen und individuelle App-Ersteinrichtung werden ausdrücklich genannt."
+}

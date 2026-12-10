@@ -1,0 +1,32 @@
+{
+  "reference": "ghcr.io/zammad/zammad:7.3.1-0000",
+  "pinned": "ghcr.io/zammad/zammad:7.3.1-0000@sha256:46921a3fdbcd9be8171d98347ff314892f354eee6fcde8bd11245d63200ddbf3",
+  "digest": "sha256:46921a3fdbcd9be8171d98347ff314892f354eee6fcde8bd11245d63200ddbf3",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "checkedAt": "2026-12-04T13:38:27.359822+00:00",
+  "method": "OCI registry manifest and image config, no execution",
+  "config": {
+    "Entrypoint": [
+      "/opt/zammad/bin/docker-entrypoint"
+    ],
+    "Cmd": null,
+    "User": "1000:1000",
+    "WorkingDir": "/opt/zammad",
+    "ExposedPorts": null,
+    "Volumes": null,
+    "Labels": {
+      "io.portainer.commands.rails-console": "bundle exec rails c",
+      "org.opencontainers.image.created": "2026-12-02T05:45:52.471Z",
+      "org.opencontainers.image.description": "Zammad is a web based open source helpdesk/customer support system.",
+      "org.opencontainers.image.licenses": "AGPL-3.0",
+      "org.opencontainers.image.revision": "4da8472dda2ec0fc509b9be51b7c2981b09c3e9b",
+      "org.opencontainers.image.source": "https://github.com/zammad/zammad",
+      "org.opencontainers.image.title": "zammad",
+      "org.opencontainers.image.url": "https://github.com/zammad/zammad",
+      "org.opencontainers.image.version": "sha-4da8472-amd64"
+    }
+  }
+}

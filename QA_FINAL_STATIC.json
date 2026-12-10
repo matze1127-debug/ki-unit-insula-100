@@ -1,0 +1,924 @@
+{
+  "validatorVersion": "1.1.0",
+  "generatedAt": "2026-12-10T11:43:23.865387+00:00",
+  "root": "/mnt/data/KI_Unit_100_ReleaseCandidate",
+  "status": "passed",
+  "validationLevel": "static-only",
+  "indexMode": "catalog.json",
+  "counts": {
+    "manifests": 100,
+    "indexed": 100,
+    "available": 100,
+    "errors": 0,
+    "warnings": 2,
+    "nativeCases": 0
+  },
+  "schema": {
+    "status": "not_run",
+    "referenceCommit": "e935e740aa11d77c991cd069e0962319aa2701df"
+  },
+  "platform": {
+    "referenceCommit": "66f7b20224e30354e89a50aacb0e191942dfbfef",
+    "observedCommit": null
+  },
+  "nativeRenderer": {
+    "status": "not_run",
+    "reason": "Explicitly disabled",
+    "cases": []
+  },
+  "entries": [
+    {
+      "code": "kiunit-agent-zero",
+      "path": "kiunit-agent-zero/manifest.json",
+      "indexed": true,
+      "available": true,
+      "staticStatus": "passed"
+    },
+    {
+      "code": "kiunit-anythingllm",
+      "path": "kiunit-anythingllm/manifest.json",
+      "indexed": true,
+      "available": true,
+      "staticStatus": "passed"
+    },
+    {
+      "code": "kiunit-apprise-api",
+      "path": "kiunit-apprise-api/manifest.json",
+      "indexed": true,
+      "available": true,
+      "staticStatus": "passed"
+    },
+    {
+      "code": "kiunit-archivebox",
+      "path": "kiunit-archivebox/manifest.json",
+      "indexed": true,
+      "available": true,
+      "staticStatus": "passed"
+    },
+    {
+      "code": "kiunit-ark-core",
+      "path": "kiunit-ark-core/manifest.json",
+      "indexed": true,
+      "available": true,
+      "staticStatus": "passed"
+    },
+    {
+      "code": "kiunit-autogen-studio",
+      "path": "kiunit-autogen-studio/manifest.json",
+      "indexed": true,
+      "available": true,
+      "staticStatus": "passed"
+    },
+    {
+      "code": "kiunit-bentopdf",
+      "path": "kiunit-bentopdf/manifest.json",
+      "indexed": true,
+      "available": true,
+      "staticStatus": "passed"
+    },
+    {
+      "code": "kiunit-bonsai-bim",
+      "path": "kiunit-bonsai-bim/manifest.json",
+      "indexed": true,
+      "available": true,
+      "staticStatus": "passed"
+    },
+    {
+      "code": "kiunit-booklore",
+      "path": "kiunit-booklore/manifest.json",
+      "indexed": true,
+      "available": true,
+      "staticStatus": "passed"
+    },
+    {
+      "code": "kiunit-bookstack",
+      "path": "kiunit-bookstack/manifest.json",
+      "indexed": true,
+      "available": true,
+      "staticStatus": "passed"
+    },
+    {
+      "code": "kiunit-calibre-web",
+      "path": "kiunit-calibre-web/manifest.json",
+      "indexed": true,
+      "available": true,
+      "staticStatus": "passed"
+    },
+    {
+      "code": "kiunit-calnode",
+      "path": "kiunit-calnode/manifest.json",
+      "indexed": true,
+      "available": true,
+      "staticStatus": "passed"
+    },
+    {
+      "code": "kiunit-carstio",
+      "path": "kiunit-carstio/manifest.json",
+      "indexed": true,
+      "available": true,
+      "staticStatus": "passed"
+    },
+    {
+      "code": "kiunit-changedetection",
+      "path": "kiunit-changedetection/manifest.json",
+      "indexed": true,
+      "available": true,
+      "staticStatus": "passed"
+    },
+    {
+      "code": "kiunit-code-server",
+      "path": "kiunit-code-server/manifest.json",
+      "indexed": true,
+      "available": true,
+      "staticStatus": "passed"
+    },
+    {
+      "code": "kiunit-contextforge",
+      "path": "kiunit-contextforge/manifest.json",
+      "indexed": true,
+      "available": true,
+      "staticStatus": "passed"
+    },
+    {
+      "code": "kiunit-cyberchef",
+      "path": "kiunit-cyberchef/manifest.json",
+      "indexed": true,
+      "available": true,
+      "staticStatus": "passed"
+    },
+    {
+      "code": "kiunit-dagu",
+      "path": "kiunit-dagu/manifest.json",
+      "indexed": true,
+      "available": true,
+      "staticStatus": "passed"
+    },
+    {
+      "code": "kiunit-docling-serve",
+      "path": "kiunit-docling-serve/manifest.json",
+      "indexed": true,
+      "available": true,
+      "staticStatus": "passed"
+    },
+    {
+      "code": "kiunit-docuseal",
+      "path": "kiunit-docuseal/manifest.json",
+      "indexed": true,
+      "available": true,
+      "staticStatus": "passed"
+    },
+    {
+      "code": "kiunit-drawio",
+      "path": "kiunit-drawio/manifest.json",
+      "indexed": true,
+      "available": true,
+      "staticStatus": "passed"
+    },
+    {
+      "code": "kiunit-easyappointments",
+      "path": "kiunit-easyappointments/manifest.json",
+      "indexed": true,
+      "available": true,
+      "staticStatus": "passed"
+    },
+    {
+      "code": "kiunit-erp-handwerk",
+      "path": "kiunit-erp-handwerk/manifest.json",
+      "indexed": true,
+      "available": true,
+      "staticStatus": "passed"
+    },
+    {
+      "code": "kiunit-erpnext",
+      "path": "kiunit-erpnext/manifest.json",
+      "indexed": true,
+      "available": true,
+      "staticStatus": "passed"
+    },
+    {
+      "code": "kiunit-espocrm",
+      "path": "kiunit-espocrm/manifest.json",
+      "indexed": true,
+      "available": true,
+      "staticStatus": "passed"
+    },
+    {
+      "code": "kiunit-etherpad",
+      "path": "kiunit-etherpad/manifest.json",
+      "indexed": true,
+      "available": true,
+      "staticStatus": "passed"
+    },
+    {
+      "code": "kiunit-filebrowser",
+      "path": "kiunit-filebrowser/manifest.json",
+      "indexed": true,
+      "available": true,
+      "staticStatus": "passed"
+    },
+    {
+      "code": "kiunit-filesystem-mcp",
+      "path": "kiunit-filesystem-mcp/manifest.json",
+      "indexed": true,
+      "available": true,
+      "staticStatus": "passed"
+    },
+    {
+      "code": "kiunit-filezilla",
+      "path": "kiunit-filezilla/manifest.json",
+      "indexed": true,
+      "available": true,
+      "staticStatus": "passed"
+    },
+    {
+      "code": "kiunit-freecad",
+      "path": "kiunit-freecad/manifest.json",
+      "indexed": true,
+      "available": true,
+      "staticStatus": "passed"
+    },
+    {
+      "code": "kiunit-freescout",
+      "path": "kiunit-freescout/manifest.json",
+      "indexed": true,
+      "available": true,
+      "staticStatus": "passed"
+    },
+    {
+      "code": "kiunit-gimp",
+      "path": "kiunit-gimp/manifest.json",
+      "indexed": true,
+      "available": true,
+      "staticStatus": "passed"
+    },
+    {
+      "code": "kiunit-git-mcp",
+      "path": "kiunit-git-mcp/manifest.json",
+      "indexed": true,
+      "available": true,
+      "staticStatus": "passed"
+    },
+    {
+      "code": "kiunit-gitea",
+      "path": "kiunit-gitea/manifest.json",
+      "indexed": true,
+      "available": true,
+      "staticStatus": "passed"
+    },
+    {
+      "code": "kiunit-gitea-mcp",
+      "path": "kiunit-gitea-mcp/manifest.json",
+      "indexed": true,
+      "available": true,
+      "staticStatus": "passed"
+    },
+    {
+      "code": "kiunit-glpi",
+      "path": "kiunit-glpi/manifest.json",
+      "indexed": true,
+      "available": true,
+      "staticStatus": "passed"
+    },
+    {
+      "code": "kiunit-gotenberg",
+      "path": "kiunit-gotenberg/manifest.json",
+      "indexed": true,
+      "available": true,
+      "staticStatus": "passed"
+    },
+    {
+      "code": "kiunit-gotify",
+      "path": "kiunit-gotify/manifest.json",
+      "indexed": true,
+      "available": true,
+      "staticStatus": "passed"
+    },
+    {
+      "code": "kiunit-grafana",
+      "path": "kiunit-grafana/manifest.json",
+      "indexed": true,
+      "available": true,
+      "staticStatus": "passed"
+    },
+    {
+      "code": "kiunit-grafana-mcp",
+      "path": "kiunit-grafana-mcp/manifest.json",
+      "indexed": true,
+      "available": true,
+      "staticStatus": "passed"
+    },
+    {
+      "code": "kiunit-havewa",
+      "path": "kiunit-havewa/manifest.json",
+      "indexed": true,
+      "available": true,
+      "staticStatus": "passed"
+    },
+    {
+      "code": "kiunit-healthchecks",
+      "path": "kiunit-healthchecks/manifest.json",
+      "indexed": true,
+      "available": true,
+      "staticStatus": "passed"
+    },
+    {
+      "code": "kiunit-hedgedoc",
+      "path": "kiunit-hedgedoc/manifest.json",
+      "indexed": true,
+      "available": true,
+      "staticStatus": "passed"
+    },
+    {
+      "code": "kiunit-hermes",
+      "path": "kiunit-hermes/manifest.json",
+      "indexed": true,
+      "available": true,
+      "staticStatus": "passed"
+    },
+    {
+      "code": "kiunit-jitsi-meet",
+      "path": "kiunit-jitsi-meet/manifest.json",
+      "indexed": true,
+      "available": true,
+      "staticStatus": "passed"
+    },
+    {
+      "code": "kiunit-jupyterlab",
+      "path": "kiunit-jupyterlab/manifest.json",
+      "indexed": true,
+      "available": true,
+      "staticStatus": "passed"
+    },
+    {
+      "code": "kiunit-kestra",
+      "path": "kiunit-kestra/manifest.json",
+      "indexed": true,
+      "available": true,
+      "staticStatus": "passed"
+    },
+    {
+      "code": "kiunit-keycloak",
+      "path": "kiunit-keycloak/manifest.json",
+      "indexed": true,
+      "available": true,
+      "staticStatus": "passed"
+    },
+    {
+      "code": "kiunit-khoj",
+      "path": "kiunit-khoj/manifest.json",
+      "indexed": true,
+      "available": true,
+      "staticStatus": "passed"
+    },
+    {
+      "code": "kiunit-kimai",
+      "path": "kiunit-kimai/manifest.json",
+      "indexed": true,
+      "available": true,
+      "staticStatus": "passed"
+    },
+    {
+      "code": "kiunit-kiwix",
+      "path": "kiunit-kiwix/manifest.json",
+      "indexed": true,
+      "available": true,
+      "staticStatus": "passed"
+    },
+    {
+      "code": "kiunit-kokoro-web",
+      "path": "kiunit-kokoro-web/manifest.json",
+      "indexed": true,
+      "available": true,
+      "staticStatus": "passed"
+    },
+    {
+      "code": "kiunit-labelstudio",
+      "path": "kiunit-labelstudio/manifest.json",
+      "indexed": true,
+      "available": true,
+      "staticStatus": "passed"
+    },
+    {
+      "code": "kiunit-langflow",
+      "path": "kiunit-langflow/manifest.json",
+      "indexed": true,
+      "available": true,
+      "staticStatus": "passed"
+    },
+    {
+      "code": "kiunit-languagetool",
+      "path": "kiunit-languagetool/manifest.json",
+      "indexed": true,
+      "available": true,
+      "staticStatus": "passed"
+    },
+    {
+      "code": "kiunit-libreoffice",
+      "path": "kiunit-libreoffice/manifest.json",
+      "indexed": true,
+      "available": true,
+      "staticStatus": "passed"
+    },
+    {
+      "code": "kiunit-limesurvey",
+      "path": "kiunit-limesurvey/manifest.json",
+      "indexed": true,
+      "available": true,
+      "staticStatus": "passed"
+    },
+    {
+      "code": "kiunit-linkwarden",
+      "path": "kiunit-linkwarden/manifest.json",
+      "indexed": true,
+      "available": true,
+      "staticStatus": "passed"
+    },
+    {
+      "code": "kiunit-markitdown-mcp",
+      "path": "kiunit-markitdown-mcp/manifest.json",
+      "indexed": true,
+      "available": true,
+      "staticStatus": "passed"
+    },
+    {
+      "code": "kiunit-matomo",
+      "path": "kiunit-matomo/manifest.json",
+      "indexed": true,
+      "available": true,
+      "staticStatus": "passed"
+    },
+    {
+      "code": "kiunit-mautic",
+      "path": "kiunit-mautic/manifest.json",
+      "indexed": true,
+      "available": true,
+      "staticStatus": "passed"
+    },
+    {
+      "code": "kiunit-memory-mcp",
+      "path": "kiunit-memory-mcp/manifest.json",
+      "indexed": true,
+      "available": true,
+      "staticStatus": "passed"
+    },
+    {
+      "code": "kiunit-memos",
+      "path": "kiunit-memos/manifest.json",
+      "indexed": true,
+      "available": true,
+      "staticStatus": "passed"
+    },
+    {
+      "code": "kiunit-metabase",
+      "path": "kiunit-metabase/manifest.json",
+      "indexed": true,
+      "available": true,
+      "staticStatus": "passed"
+    },
+    {
+      "code": "kiunit-moodle",
+      "path": "kiunit-moodle/manifest.json",
+      "indexed": true,
+      "available": true,
+      "staticStatus": "passed"
+    },
+    {
+      "code": "kiunit-n8n",
+      "path": "kiunit-n8n/manifest.json",
+      "indexed": true,
+      "available": true,
+      "staticStatus": "passed"
+    },
+    {
+      "code": "kiunit-nextcloud",
+      "path": "kiunit-nextcloud/manifest.json",
+      "indexed": true,
+      "available": true,
+      "staticStatus": "passed"
+    },
+    {
+      "code": "kiunit-node-red",
+      "path": "kiunit-node-red/manifest.json",
+      "indexed": true,
+      "available": true,
+      "staticStatus": "passed"
+    },
+    {
+      "code": "kiunit-ntfy",
+      "path": "kiunit-ntfy/manifest.json",
+      "indexed": true,
+      "available": true,
+      "staticStatus": "passed"
+    },
+    {
+      "code": "kiunit-olivetin",
+      "path": "kiunit-olivetin/manifest.json",
+      "indexed": true,
+      "available": true,
+      "staticStatus": "passed"
+    },
+    {
+      "code": "kiunit-omni-tools",
+      "path": "kiunit-omni-tools/manifest.json",
+      "indexed": true,
+      "available": true,
+      "staticStatus": "passed"
+    },
+    {
+      "code": "kiunit-open-webui",
+      "path": "kiunit-open-webui/manifest.json",
+      "indexed": true,
+      "available": true,
+      "staticStatus": "passed"
+    },
+    {
+      "code": "kiunit-openapi-mcp",
+      "path": "kiunit-openapi-mcp/manifest.json",
+      "indexed": true,
+      "available": true,
+      "staticStatus": "passed"
+    },
+    {
+      "code": "kiunit-openecraft",
+      "path": "kiunit-openecraft/manifest.json",
+      "indexed": true,
+      "available": true,
+      "staticStatus": "passed"
+    },
+    {
+      "code": "kiunit-openems",
+      "path": "kiunit-openems/manifest.json",
+      "indexed": true,
+      "available": true,
+      "staticStatus": "passed"
+    },
+    {
+      "code": "kiunit-openfront-dealership",
+      "path": "kiunit-openfront-dealership/manifest.json",
+      "indexed": true,
+      "available": true,
+      "staticStatus": "passed"
+    },
+    {
+      "code": "kiunit-opengewerk",
+      "path": "kiunit-opengewerk/manifest.json",
+      "indexed": true,
+      "available": true,
+      "staticStatus": "passed"
+    },
+    {
+      "code": "kiunit-openheatloss",
+      "path": "kiunit-openheatloss/manifest.json",
+      "indexed": true,
+      "available": true,
+      "staticStatus": "passed"
+    },
+    {
+      "code": "kiunit-openobserve",
+      "path": "kiunit-openobserve/manifest.json",
+      "indexed": true,
+      "available": true,
+      "staticStatus": "passed"
+    },
+    {
+      "code": "kiunit-openproject",
+      "path": "kiunit-openproject/manifest.json",
+      "indexed": true,
+      "available": true,
+      "staticStatus": "passed"
+    },
+    {
+      "code": "kiunit-pairdrop",
+      "path": "kiunit-pairdrop/manifest.json",
+      "indexed": true,
+      "available": true,
+      "staticStatus": "passed"
+    },
+    {
+      "code": "kiunit-paperless",
+      "path": "kiunit-paperless/manifest.json",
+      "indexed": true,
+      "available": true,
+      "staticStatus": "passed"
+    },
+    {
+      "code": "kiunit-paperless-ai",
+      "path": "kiunit-paperless-ai/manifest.json",
+      "indexed": true,
+      "available": true,
+      "staticStatus": "passed"
+    },
+    {
+      "code": "kiunit-perplexica",
+      "path": "kiunit-perplexica/manifest.json",
+      "indexed": true,
+      "available": true,
+      "staticStatus": "passed"
+    },
+    {
+      "code": "kiunit-playwright-mcp",
+      "path": "kiunit-playwright-mcp/manifest.json",
+      "indexed": true,
+      "available": true,
+      "staticStatus": "passed"
+    },
+    {
+      "code": "kiunit-pretix",
+      "path": "kiunit-pretix/manifest.json",
+      "indexed": true,
+      "available": true,
+      "staticStatus": "passed"
+    },
+    {
+      "code": "kiunit-privatebin",
+      "path": "kiunit-privatebin/manifest.json",
+      "indexed": true,
+      "available": true,
+      "staticStatus": "passed"
+    },
+    {
+      "code": "kiunit-qdrant-mcp",
+      "path": "kiunit-qdrant-mcp/manifest.json",
+      "indexed": true,
+      "available": true,
+      "staticStatus": "passed"
+    },
+    {
+      "code": "kiunit-readeck",
+      "path": "kiunit-readeck/manifest.json",
+      "indexed": true,
+      "available": true,
+      "staticStatus": "passed"
+    },
+    {
+      "code": "kiunit-searxng",
+      "path": "kiunit-searxng/manifest.json",
+      "indexed": true,
+      "available": true,
+      "staticStatus": "passed"
+    },
+    {
+      "code": "kiunit-searxng-mcp",
+      "path": "kiunit-searxng-mcp/manifest.json",
+      "indexed": true,
+      "available": true,
+      "staticStatus": "passed"
+    },
+    {
+      "code": "kiunit-snipe-it",
+      "path": "kiunit-snipe-it/manifest.json",
+      "indexed": true,
+      "available": true,
+      "staticStatus": "passed"
+    },
+    {
+      "code": "kiunit-syncthing",
+      "path": "kiunit-syncthing/manifest.json",
+      "indexed": true,
+      "available": true,
+      "staticStatus": "passed"
+    },
+    {
+      "code": "kiunit-tika",
+      "path": "kiunit-tika/manifest.json",
+      "indexed": true,
+      "available": true,
+      "staticStatus": "passed"
+    },
+    {
+      "code": "kiunit-unstructured",
+      "path": "kiunit-unstructured/manifest.json",
+      "indexed": true,
+      "available": true,
+      "staticStatus": "passed"
+    },
+    {
+      "code": "kiunit-uptime-kuma",
+      "path": "kiunit-uptime-kuma/manifest.json",
+      "indexed": true,
+      "available": true,
+      "staticStatus": "passed"
+    },
+    {
+      "code": "kiunit-vaultwarden",
+      "path": "kiunit-vaultwarden/manifest.json",
+      "indexed": true,
+      "available": true,
+      "staticStatus": "passed"
+    },
+    {
+      "code": "kiunit-wordpress",
+      "path": "kiunit-wordpress/manifest.json",
+      "indexed": true,
+      "available": true,
+      "staticStatus": "passed"
+    },
+    {
+      "code": "kiunit-zammad",
+      "path": "kiunit-zammad/manifest.json",
+      "indexed": true,
+      "available": true,
+      "staticStatus": "passed"
+    },
+    {
+      "code": "kiunit-zotero",
+      "path": "kiunit-zotero/manifest.json",
+      "indexed": true,
+      "available": true,
+      "staticStatus": "passed"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "warning",
+      "code": "SCHEMA_UNAVAILABLE",
+      "entry": null,
+      "path": "",
+      "message": "Original schema was not supplied; native checks alone do not prove schema compatibility."
+    },
+    {
+      "severity": "info",
+      "code": "REDUNDANT_GENERATED_ALLOWLIST",
+      "entry": "kiunit-easyappointments",
+      "path": "KIUNIT_ADMIN_PASSWORD",
+      "message": "Native resolution already adds generated keys to the ENV allowlist; configurable is redundant for this key."
+    },
+    {
+      "severity": "info",
+      "code": "REDUNDANT_GENERATED_ALLOWLIST",
+      "entry": "kiunit-easyappointments",
+      "path": "MYSQL_PASSWORD",
+      "message": "Native resolution already adds generated keys to the ENV allowlist; configurable is redundant for this key."
+    },
+    {
+      "severity": "info",
+      "code": "REDUNDANT_GENERATED_ALLOWLIST",
+      "entry": "kiunit-easyappointments",
+      "path": "MYSQL_ROOT_PASSWORD",
+      "message": "Native resolution already adds generated keys to the ENV allowlist; configurable is redundant for this key."
+    },
+    {
+      "severity": "info",
+      "code": "REDUNDANT_GENERATED_ALLOWLIST",
+      "entry": "kiunit-erpnext",
+      "path": "REDIS_PASSWORD",
+      "message": "Native resolution already adds generated keys to the ENV allowlist; configurable is redundant for this key."
+    },
+    {
+      "severity": "info",
+      "code": "REDUNDANT_GENERATED_ALLOWLIST",
+      "entry": "kiunit-erpnext",
+      "path": "FRAPPE_DB_PASSWORD",
+      "message": "Native resolution already adds generated keys to the ENV allowlist; configurable is redundant for this key."
+    },
+    {
+      "severity": "info",
+      "code": "REDUNDANT_GENERATED_ALLOWLIST",
+      "entry": "kiunit-erpnext",
+      "path": "MYSQL_ROOT_PASSWORD",
+      "message": "Native resolution already adds generated keys to the ENV allowlist; configurable is redundant for this key."
+    },
+    {
+      "severity": "info",
+      "code": "REDUNDANT_GENERATED_ALLOWLIST",
+      "entry": "kiunit-erpnext",
+      "path": "FRAPPE_ADMIN_PASSWORD",
+      "message": "Native resolution already adds generated keys to the ENV allowlist; configurable is redundant for this key."
+    },
+    {
+      "severity": "info",
+      "code": "REDUNDANT_GENERATED_ALLOWLIST",
+      "entry": "kiunit-freecad",
+      "path": "PASSWORD",
+      "message": "Native resolution already adds generated keys to the ENV allowlist; configurable is redundant for this key."
+    },
+    {
+      "severity": "info",
+      "code": "REDUNDANT_GENERATED_ALLOWLIST",
+      "entry": "kiunit-gimp",
+      "path": "PASSWORD",
+      "message": "Native resolution already adds generated keys to the ENV allowlist; configurable is redundant for this key."
+    },
+    {
+      "severity": "info",
+      "code": "REDUNDANT_GENERATED_ALLOWLIST",
+      "entry": "kiunit-havewa",
+      "path": "POSTGRES_PASSWORD",
+      "message": "Native resolution already adds generated keys to the ENV allowlist; configurable is redundant for this key."
+    },
+    {
+      "severity": "info",
+      "code": "REDUNDANT_GENERATED_ALLOWLIST",
+      "entry": "kiunit-havewa",
+      "path": "AUTH_SECRET",
+      "message": "Native resolution already adds generated keys to the ENV allowlist; configurable is redundant for this key."
+    },
+    {
+      "severity": "info",
+      "code": "REDUNDANT_GENERATED_ALLOWLIST",
+      "entry": "kiunit-havewa",
+      "path": "ADMIN_PASSWORD",
+      "message": "Native resolution already adds generated keys to the ENV allowlist; configurable is redundant for this key."
+    },
+    {
+      "severity": "info",
+      "code": "REDUNDANT_GENERATED_ALLOWLIST",
+      "entry": "kiunit-hedgedoc",
+      "path": "KIUNIT_OWNER_PASSWORD",
+      "message": "Native resolution already adds generated keys to the ENV allowlist; configurable is redundant for this key."
+    },
+    {
+      "severity": "info",
+      "code": "REDUNDANT_GENERATED_ALLOWLIST",
+      "entry": "kiunit-hedgedoc",
+      "path": "CMD_SESSION_SECRET",
+      "message": "Native resolution already adds generated keys to the ENV allowlist; configurable is redundant for this key."
+    },
+    {
+      "severity": "info",
+      "code": "REDUNDANT_GENERATED_ALLOWLIST",
+      "entry": "kiunit-hedgedoc",
+      "path": "POSTGRES_PASSWORD",
+      "message": "Native resolution already adds generated keys to the ENV allowlist; configurable is redundant for this key."
+    },
+    {
+      "severity": "warning",
+      "code": "HOST_PORT_ADMIN_GATE",
+      "entry": "kiunit-jitsi-meet",
+      "path": "",
+      "message": "Host-port deployment requires Insula's separate operator permission and firewall configuration."
+    },
+    {
+      "severity": "info",
+      "code": "PUBLIC_SDK_PLACEHOLDER",
+      "entry": "kiunit-khoj",
+      "path": "OPENAI_API_KEY",
+      "message": "Explicit local-no-auth SDK placeholder is not treated as a credential; target authentication is not verified."
+    },
+    {
+      "severity": "info",
+      "code": "REDUNDANT_GENERATED_ALLOWLIST",
+      "entry": "kiunit-libreoffice",
+      "path": "PASSWORD",
+      "message": "Native resolution already adds generated keys to the ENV allowlist; configurable is redundant for this key."
+    },
+    {
+      "severity": "info",
+      "code": "REDUNDANT_GENERATED_ALLOWLIST",
+      "entry": "kiunit-limesurvey",
+      "path": "MYSQL_PASSWORD",
+      "message": "Native resolution already adds generated keys to the ENV allowlist; configurable is redundant for this key."
+    },
+    {
+      "severity": "info",
+      "code": "REDUNDANT_GENERATED_ALLOWLIST",
+      "entry": "kiunit-limesurvey",
+      "path": "MYSQL_ROOT_PASSWORD",
+      "message": "Native resolution already adds generated keys to the ENV allowlist; configurable is redundant for this key."
+    },
+    {
+      "severity": "info",
+      "code": "REDUNDANT_GENERATED_ALLOWLIST",
+      "entry": "kiunit-limesurvey",
+      "path": "ADMIN_PASSWORD",
+      "message": "Native resolution already adds generated keys to the ENV allowlist; configurable is redundant for this key."
+    },
+    {
+      "severity": "info",
+      "code": "REDUNDANT_GENERATED_ALLOWLIST",
+      "entry": "kiunit-snipe-it",
+      "path": "KIUNIT_ADMIN_PASSWORD",
+      "message": "Native resolution already adds generated keys to the ENV allowlist; configurable is redundant for this key."
+    },
+    {
+      "severity": "info",
+      "code": "REDUNDANT_GENERATED_ALLOWLIST",
+      "entry": "kiunit-snipe-it",
+      "path": "MYSQL_PASSWORD",
+      "message": "Native resolution already adds generated keys to the ENV allowlist; configurable is redundant for this key."
+    },
+    {
+      "severity": "info",
+      "code": "REDUNDANT_GENERATED_ALLOWLIST",
+      "entry": "kiunit-snipe-it",
+      "path": "MYSQL_ROOT_PASSWORD",
+      "message": "Native resolution already adds generated keys to the ENV allowlist; configurable is redundant for this key."
+    },
+    {
+      "severity": "info",
+      "code": "REDUNDANT_GENERATED_ALLOWLIST",
+      "entry": "kiunit-snipe-it",
+      "path": "KIUNIT_APP_KEY_SEED",
+      "message": "Native resolution already adds generated keys to the ENV allowlist; configurable is redundant for this key."
+    }
+  ],
+  "approvalSemantics": "New native imports are enabled by default; metadata and manifest fields do not provide an admin-only staging gate.",
+  "notChecked": [
+    "Container image existence, signatures, vulnerabilities and CPU architecture",
+    "Application startup, migrations, first login, upgrade and backup/restore",
+    "Live Insula import, Kubernetes admission, DNS, TLS and network reachability",
+    "Application licenses, commercial/OEM rights and metadata claims",
+    "MCP implementation, authentication, tool behavior and metadata MCP status",
+    "GPU support or effectiveness of Helm-only configuration"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "license": "Zlib",
+  "sourceUrls": [
+    "https://github.com/PrivateBin/PrivateBin",
+    "https://github.com/PrivateBin/docker-nginx-fpm-alpine"
+  ],
+  "notes": [],
+  "setupSteps": [
+    "Text im Browser eintragen; Schlüssel verbleibt im Linkfragment.",
+    "Eine geeignete Ablaufzeit wählen."
+  ],
+  "mcp": {
+    "status": "none",
+    "description": "Kein geprüfter MCP-Server in diesem Paket.",
+    "sourceUrls": []
+  },
+  "verifiedImages": [],
+  "provenance": "Originales KI-Unit-Rezept; keine Laufzeitabnahme in einem Cluster.",
+  "readiness": "native-template",
+  "oneClickScope": "Stack-Bereitstellung nach Admin-Konfiguration; App-Ersteinrichtung siehe README."
+}

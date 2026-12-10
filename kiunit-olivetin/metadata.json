@@ -1,0 +1,55 @@
+{
+  "license": "AGPL-3.0",
+  "licenseUrl": "https://raw.githubusercontent.com/olivetin/olivetin/HEAD/LICENSE",
+  "sourceUrls": [
+    "https://github.com/olivetin/olivetin",
+    "https://github.com/runtipi/runtipi-appstore/blob/59bfa921600df08e6737cdf45e58f0639b195cee/apps/olivetin/docker-compose.yml",
+    "https://raw.githubusercontent.com/olivetin/olivetin/HEAD/LICENSE"
+  ],
+  "notes": [
+    "Schema und native Insula-Vertragsregeln statisch geprüft; kein Container-/Cluster-Lauf.",
+    "Startprogramm aus dem öffentlich geprüften OCI-Image übernommen; Compose command wird als Argumentteil zum OCI Entrypoint abgebildet.",
+    "health_check ist Insula-Metadatum; es wird keine zusätzliche Kubernetes-Probe behauptet."
+  ],
+  "setupSteps": [
+    "Erforderliche Parameter vor dem Start ausfüllen.",
+    "Website/Domain in Insula zuordnen.",
+    "Ersteinrichtung in der Anwendung durchführen; danach Backup und Wiederherstellung prüfen."
+  ],
+  "mcp": {
+    "status": "unreviewed",
+    "description": "Kein MCP-Server in diesem Anwendungsmanifest enthalten.",
+    "sourceUrls": []
+  },
+  "readiness": "native-template",
+  "runtimeTested": false,
+  "oneClickScope": "Vollständige native Stack-Vorlage; Pflichtparameter und App-Ersteinrichtung bleiben anwendungsspezifisch.",
+  "provenance": "Aus überprüftem Compose-Rezept übersetzt; keine Laufzeitabnahme in einem Cluster.",
+  "recipeLicense": "GPL-3.0",
+  "templateLicense": "GPL-3.0",
+  "recipeAttribution": "Runtipi appstore contributors",
+  "recipeCommit": "59bfa921600df08e6737cdf45e58f0639b195cee",
+  "metadataAttribution": "awesome-selfhosted contributors (CC-BY-SA-3.0)",
+  "conversion": {
+    "provider": "runtipi",
+    "source": "https://github.com/runtipi/runtipi-appstore/blob/59bfa921600df08e6737cdf45e58f0639b195cee/apps/olivetin/docker-compose.yml",
+    "sha256": "bf6e177421303eeea5ac66c6fd9b36ae4b625aa0d1617be0cac7e05c364495a6",
+    "nativePlatformCommit": "66f7b20224e30354e89a50aacb0e191942dfbfef",
+    "volumeReview": {
+      "initialFilesReplacedByReviewedBootstrap": true,
+      "bootstrap": {
+        "olivetin": {
+          "files": [
+            {
+              "path": "/config/config.yaml",
+              "content": "listenAddressSingleHTTPFrontend: 0.0.0.0:1337\nlogLevel: INFO\nactions:\n  - title: Dienststatus\n    shell: echo \"OliveTin ist bereit.\"\n    icon: smile\n"
+            }
+          ]
+        }
+      },
+      "reviewedAt": "2026-12-04",
+      "reason": "Eigenständige Startkonfiguration ersetzt die Runtipi-Beispielaktionen für einen nicht vorhandenen Plex-Docker-Socket. Administratoren ergänzen danach eigene Aktionen."
+    },
+    "entrypointVerified": true
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "license": "Apache-2.0",
+  "sourceUrls": [
+    "https://github.com/jgraph/drawio",
+    "https://github.com/jgraph/docker-drawio"
+  ],
+  "notes": [],
+  "setupSteps": [
+    "Website öffnen und Diagramme lokal oder über eine eingerichtete Speicherintegration speichern."
+  ],
+  "mcp": {
+    "status": "file-workflow",
+    "description": "Hermes kann .drawio/XML-Dateien erzeugen und bearbeiten; keine geprüfte Fernbedienung der gesamten Oberfläche.",
+    "sourceUrls": [
+      "https://github.com/jgraph/drawio"
+    ]
+  },
+  "verifiedImages": [],
+  "provenance": "Originales KI-Unit-Rezept; keine Laufzeitabnahme in einem Cluster.",
+  "readiness": "native-template",
+  "oneClickScope": "Stack-Bereitstellung nach Admin-Konfiguration; App-Ersteinrichtung siehe README."
+}

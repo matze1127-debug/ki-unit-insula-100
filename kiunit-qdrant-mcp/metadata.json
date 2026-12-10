@@ -1,0 +1,124 @@
+{
+  "license": "Apache-2.0",
+  "sourceUrls": [
+    "https://github.com/qdrant/mcp-server-qdrant",
+    "https://pypi.org/project/mcp-server-qdrant/0.8.1/"
+  ],
+  "notes": [
+    "Keine zweite Qdrant-Datenbank: dieser Eintrag stellt ausschließlich den Konnektor bereit.",
+    "Der gepinnte Release verwendet die älteren FASTMCP_SERVER_HOST/PORT-Namen. Eine kompatible MCP-SDK-Version ist zusätzlich festgelegt.",
+    "Der erste Embedding-Download benötigt Netzwerk oder vorbereiteten persistenten Cache; das Modell muss zur vorhandenen Collection passen."
+  ],
+  "setupSteps": [
+    "Qdrant-Verbindung, Collection und dazu passendes Embedding-Modell hinterlegen.",
+    "Hermes am authentifizierten /mcp-Endpunkt verbinden. Der Standardzugriff ist lesend."
+  ],
+  "mcp": {
+    "status": "official-server",
+    "description": "Offizieller Qdrant-MCP-Server unter /mcp; lesender Zugriff auf die ausdrücklich konfigurierte Collection.",
+    "endpoint": "/mcp",
+    "sourceUrls": [
+      "https://github.com/qdrant/mcp-server-qdrant"
+    ],
+    "config": {
+      "url": "https://<App-Hostname>/mcp",
+      "headers": {
+        "Authorization": "Bearer <MCP_ACCESS_TOKEN>"
+      }
+    }
+  },
+  "verifiedImages": [
+    "caddy:2-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0",
+    "python:3.12-bookworm@sha256:5f0cc9bc924d72614831d2b1575de5d7c4114609a0d42ca60dfc2f0abca10dd6"
+  ],
+  "imageEvidence": [
+    {
+      "reference": "caddy:2-alpine",
+      "pinned": "caddy:2-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0",
+      "digest": "sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0",
+      "architectures": [
+        "amd64",
+        "arm",
+        "arm64",
+        "ppc64le",
+        "riscv64",
+        "s390x"
+      ],
+      "checkedAt": "2026-12-04T13:43:01.160391+00:00",
+      "method": "OCI registry manifest and image config, no execution",
+      "config": {
+        "Entrypoint": null,
+        "Cmd": [
+          "caddy",
+          "run",
+          "--config",
+          "/etc/caddy/Caddyfile",
+          "--adapter",
+          "caddyfile"
+        ],
+        "User": null,
+        "WorkingDir": "/srv",
+        "ExposedPorts": {
+          "2019/tcp": {},
+          "443/tcp": {},
+          "443/udp": {},
+          "80/tcp": {}
+        },
+        "Volumes": null,
+        "Labels": {
+          "org.opencontainers.image.description": "a powerful, enterprise-ready, open source web server with automatic HTTPS written in Go",
+          "org.opencontainers.image.documentation": "https://caddyserver.com/docs",
+          "org.opencontainers.image.licenses": "Apache-2.0",
+          "org.opencontainers.image.source": "https://github.com/caddyserver/caddy-docker",
+          "org.opencontainers.image.title": "Caddy",
+          "org.opencontainers.image.url": "https://caddyserver.com",
+          "org.opencontainers.image.vendor": "Light Code Labs",
+          "org.opencontainers.image.version": "v2.11.9"
+        }
+      }
+    },
+    {
+      "reference": "python:3.12-bookworm",
+      "pinned": "python:3.12-bookworm@sha256:5f0cc9bc924d72614831d2b1575de5d7c4114609a0d42ca60dfc2f0abca10dd6",
+      "digest": "sha256:5f0cc9bc924d72614831d2b1575de5d7c4114609a0d42ca60dfc2f0abca10dd6",
+      "architectures": [
+        "386",
+        "amd64",
+        "arm",
+        "arm64",
+        "ppc64le"
+      ],
+      "checkedAt": "2026-12-04T13:44:10.688482+00:00",
+      "method": "OCI registry manifest and image config, no execution",
+      "config": {
+        "Entrypoint": null,
+        "Cmd": [
+          "python3"
+        ],
+        "User": null,
+        "WorkingDir": null,
+        "ExposedPorts": null,
+        "Volumes": null,
+        "Labels": null
+      }
+    }
+  ],
+  "pinnedPackages": [
+    {
+      "manager": "pip",
+      "name": "mcp-server-qdrant",
+      "version": "0.8.1"
+    },
+    {
+      "manager": "pip",
+      "name": "mcp",
+      "version": "1.26.0"
+    }
+  ],
+  "entryKind": "mcp-connector",
+  "readiness": "native-template",
+  "standardApprovalEligible": true,
+  "runtimeTested": false,
+  "provenance": "Originales Insula-Rezept auf Grundlage der aufgeführten Primärquellen; OCI-Manifeste und Imagekonfigurationen gelesen.",
+  "oneClickScope": "Vollständiger aufgeführter Stack; Modell-/Datenquellen und individuelle App-Ersteinrichtung werden ausdrücklich genannt."
+}

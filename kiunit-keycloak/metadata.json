@@ -1,0 +1,23 @@
+{
+  "license": "Apache-2.0",
+  "sourceUrls": [
+    "https://github.com/keycloak/keycloak",
+    "https://www.keycloak.org/server/containers"
+  ],
+  "notes": [],
+  "setupSteps": [
+    "Bootstrap-Administrator verwenden und ein dauerhaftes Administratorkonto anlegen.",
+    "Je Kunde einen Realm und je Anwendung einen eigenen Client konfigurieren."
+  ],
+  "mcp": {
+    "status": "api-adapter",
+    "description": "Admin REST-API technisch anbindbar; Benutzerverwaltung ist eine gesondert berechtigte Administrationsfunktion.",
+    "sourceUrls": [
+      "https://www.keycloak.org/docs-api/latest/rest-api/index.html"
+    ]
+  },
+  "verifiedImages": [],
+  "provenance": "Originales KI-Unit-Rezept; keine Laufzeitabnahme in einem Cluster.",
+  "readiness": "native-template",
+  "oneClickScope": "Stack-Bereitstellung nach Admin-Konfiguration; App-Ersteinrichtung siehe README."
+}

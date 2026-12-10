@@ -1,0 +1,80 @@
+{
+  "collabora/languagetool:6.6@sha256:a93a2470a49c28e36b0e3b73f4562dab21a532ad10819ddc50bf69f80e98240d": {
+    "reference": "collabora/languagetool:6.6",
+    "pinned": "collabora/languagetool:6.6@sha256:a93a2470a49c28e36b0e3b73f4562dab21a532ad10819ddc50bf69f80e98240d",
+    "digest": "sha256:a93a2470a49c28e36b0e3b73f4562dab21a532ad10819ddc50bf69f80e98240d",
+    "architectures": [
+      "amd64",
+      "arm",
+      "arm64"
+    ],
+    "imageLayers": [
+      {
+        "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+        "digest": "sha256:74ac377868f863e123f24c409f79709f7563fa464557c36a09cf6f85c8b92b7f",
+        "size": 30429963
+      },
+      {
+        "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+        "digest": "sha256:a182a611d05b01879f065473c49fb968b8d30312f931350ea07af1c46aa8b4f9",
+        "size": 16975402
+      },
+      {
+        "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+        "digest": "sha256:426329e266e460bc5ce7cd2ad6d6841e68381cc09efc53c243182eb221cce102",
+        "size": 201116542
+      },
+      {
+        "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+        "digest": "sha256:5f4059624ea044152b112a63a260d905e9e04009d3d4bdc57dd873c36824574d",
+        "size": 174
+      },
+      {
+        "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+        "digest": "sha256:28da5f0ea62c7532c69728c62c27e43af97adbe4ef5dd318ebeee5245fcde9a1",
+        "size": 253289338
+      },
+      {
+        "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+        "digest": "sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1",
+        "size": 32
+      },
+      {
+        "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+        "digest": "sha256:01ddf37064bef5bf75a53304bbb22f8f2760209d34dc75d5ef0dd7c4f8d75875",
+        "size": 576
+      }
+    ],
+    "configDigest": "sha256:2a55fc4c49a22c4133e3d2e57ac03cc09990fcade8bc661077509b9ff8abac91",
+    "checkedAt": "2026-12-04T14:01:02.480305+00:00",
+    "method": "OCI registry manifest and image config, no execution",
+    "config": {
+      "Entrypoint": null,
+      "Cmd": [
+        "bash",
+        "start.sh"
+      ],
+      "User": "nobody",
+      "WorkingDir": "/LanguageTool-6.6",
+      "ExposedPorts": {
+        "8010/tcp": {}
+      },
+      "Volumes": null,
+      "Labels": {
+        "maintainer": "Silvio Fricke <silvio.fricke@gmail.com>",
+        "org.opencontainers.image.ref.name": "ubuntu",
+        "org.opencontainers.image.version": "22.04"
+      },
+      "Env": [
+        "PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+        "JAVA_HOME=/opt/java/openjdk",
+        "LANG=en_US.UTF-8",
+        "LANGUAGE=en_US:en",
+        "LC_ALL=en_US.UTF-8",
+        "JAVA_VERSION=jdk-19.0.2+7"
+      ],
+      "Shell": null,
+      "Healthcheck": null
+    }
+  }
+}

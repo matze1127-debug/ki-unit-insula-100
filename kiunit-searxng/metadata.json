@@ -1,0 +1,119 @@
+{
+  "license": "AGPL-3.0",
+  "sourceUrls": [
+    "https://github.com/searxng/searxng",
+    "https://docs.searxng.org/admin/installation-docker.html",
+    "https://github.com/searxng/searxng/blob/master/container/entrypoint.sh"
+  ],
+  "notes": [
+    "Öffentliche Suchmaschinen benötigen Netzwerkzugriff und können Anfragen begrenzen. Lokaler Betrieb allein erzeugt keinen Offline-Webindex.",
+    "Der interne SearXNG-Port hat keine eigene Anmeldung; ausschließlich den authentifizierten app-Service veröffentlichen."
+  ],
+  "setupSteps": [
+    "Mit dem generierten Portalzugang anmelden und Suchbegriff eingeben.",
+    "Die App ist privat geschützt; JSON-Ausgabe ist für Integrationen aktiviert."
+  ],
+  "mcp": {
+    "status": "api-adapter",
+    "description": "JSON-Such-API. Das separate SearXNG-MCP-Modul kann eine berechtigte SearXNG-Verbindung nutzen.",
+    "sourceUrls": [
+      "https://docs.searxng.org/dev/search_api.html"
+    ]
+  },
+  "verifiedImages": [
+    "caddy:2-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0",
+    "searxng/searxng:latest@sha256:a20a461d9fc6b6ac3715291d8aa2b180ba0ce479a0663cbe068a5ee95e77f7b9"
+  ],
+  "imageEvidence": [
+    {
+      "reference": "caddy:2-alpine",
+      "pinned": "caddy:2-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0",
+      "digest": "sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0",
+      "architectures": [
+        "amd64",
+        "arm",
+        "arm64",
+        "ppc64le",
+        "riscv64",
+        "s390x"
+      ],
+      "checkedAt": "2026-12-04T13:43:01.160391+00:00",
+      "method": "OCI registry manifest and image config, no execution",
+      "config": {
+        "Entrypoint": null,
+        "Cmd": [
+          "caddy",
+          "run",
+          "--config",
+          "/etc/caddy/Caddyfile",
+          "--adapter",
+          "caddyfile"
+        ],
+        "User": null,
+        "WorkingDir": "/srv",
+        "ExposedPorts": {
+          "2019/tcp": {},
+          "443/tcp": {},
+          "443/udp": {},
+          "80/tcp": {}
+        },
+        "Volumes": null,
+        "Labels": {
+          "org.opencontainers.image.description": "a powerful, enterprise-ready, open source web server with automatic HTTPS written in Go",
+          "org.opencontainers.image.documentation": "https://caddyserver.com/docs",
+          "org.opencontainers.image.licenses": "Apache-2.0",
+          "org.opencontainers.image.source": "https://github.com/caddyserver/caddy-docker",
+          "org.opencontainers.image.title": "Caddy",
+          "org.opencontainers.image.url": "https://caddyserver.com",
+          "org.opencontainers.image.vendor": "Light Code Labs",
+          "org.opencontainers.image.version": "v2.11.9"
+        }
+      }
+    },
+    {
+      "reference": "searxng/searxng:latest",
+      "pinned": "searxng/searxng:latest@sha256:a20a461d9fc6b6ac3715291d8aa2b180ba0ce479a0663cbe068a5ee95e77f7b9",
+      "digest": "sha256:a20a461d9fc6b6ac3715291d8aa2b180ba0ce479a0663cbe068a5ee95e77f7b9",
+      "architectures": [
+        "amd64",
+        "arm",
+        "arm64"
+      ],
+      "checkedAt": "2026-12-04T13:44:17.136225+00:00",
+      "method": "OCI registry manifest and image config, no execution",
+      "config": {
+        "Entrypoint": [
+          "/usr/local/searxng/entrypoint.sh"
+        ],
+        "Cmd": null,
+        "User": null,
+        "WorkingDir": "/usr/local/searxng",
+        "ExposedPorts": {
+          "8080/tcp": {}
+        },
+        "Volumes": {
+          "/etc/searxng": {},
+          "/var/cache/searxng": {}
+        },
+        "Labels": {
+          "org.opencontainers.image.created": "2026-12-04T13:05:02Z",
+          "org.opencontainers.image.description": "SearXNG is a metasearch engine. Users are neither tracked nor profiled.",
+          "org.opencontainers.image.documentation": "https://docs.searxng.org/admin/installation-docker",
+          "org.opencontainers.image.licenses": "AGPL-3.0-or-later",
+          "org.opencontainers.image.revision": "e734a72f5e87de5ab424006fb40b745c93dc9bbe",
+          "org.opencontainers.image.source": "https://github.com/searxng/searxng",
+          "org.opencontainers.image.title": "SearXNG",
+          "org.opencontainers.image.url": "https://searxng.org",
+          "org.opencontainers.image.version": "2026.12.4-e734a72f5"
+        }
+      }
+    }
+  ],
+  "pinnedPackages": [],
+  "entryKind": "application",
+  "readiness": "native-template",
+  "standardApprovalEligible": true,
+  "runtimeTested": false,
+  "provenance": "Originales Insula-Rezept auf Grundlage der aufgeführten Primärquellen; OCI-Manifeste und Imagekonfigurationen gelesen.",
+  "oneClickScope": "Vollständiger aufgeführter Stack; Modell-/Datenquellen und individuelle App-Ersteinrichtung werden ausdrücklich genannt."
+}

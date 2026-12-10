@@ -1,0 +1,52 @@
+{
+  "license": "GPL-3.0",
+  "licenseUrl": "https://raw.githubusercontent.com/dagucloud/dagu/HEAD/LICENSE",
+  "sourceUrls": [
+    "https://github.com/dagucloud/dagu",
+    "https://github.com/Dokploy/templates/blob/508eccf9ee1cca2067242bbd2133d8c92c13d152/blueprints/dagu/docker-compose.yml",
+    "https://raw.githubusercontent.com/dagucloud/dagu/HEAD/LICENSE"
+  ],
+  "notes": [
+    "Schema und native Insula-Vertragsregeln statisch geprüft; kein Container-/Cluster-Lauf.",
+    "Startprogramm aus dem öffentlich geprüften OCI-Image übernommen; Compose command wird als Argumentteil zum OCI Entrypoint abgebildet.",
+    "health_check ist Insula-Metadatum; es wird keine zusätzliche Kubernetes-Probe behauptet."
+  ],
+  "setupSteps": [
+    "Erforderliche Parameter vor dem Start ausfüllen.",
+    "Website/Domain in Insula zuordnen.",
+    "Ersteinrichtung in der Anwendung durchführen; danach Backup und Wiederherstellung prüfen."
+  ],
+  "mcp": {
+    "status": "unreviewed",
+    "description": "Kein MCP-Server in diesem Anwendungsmanifest enthalten.",
+    "sourceUrls": []
+  },
+  "readiness": "native-template",
+  "runtimeTested": false,
+  "oneClickScope": "Vollständige native Stack-Vorlage; Pflichtparameter und App-Ersteinrichtung bleiben anwendungsspezifisch.",
+  "provenance": "Aus überprüftem Compose-Rezept übersetzt; keine Laufzeitabnahme in einem Cluster.",
+  "recipeLicense": "MIT",
+  "templateLicense": "MIT",
+  "recipeAttribution": "Dokploy contributors",
+  "recipeCommit": "508eccf9ee1cca2067242bbd2133d8c92c13d152",
+  "metadataAttribution": "awesome-selfhosted contributors (CC-BY-SA-3.0)",
+  "conversion": {
+    "provider": "dokploy",
+    "source": "https://github.com/Dokploy/templates/blob/508eccf9ee1cca2067242bbd2133d8c92c13d152/blueprints/dagu/docker-compose.yml",
+    "sha256": "59217d1880267e2c14abd1baabdac46fe58e8d63820282fef8d2f0550284166f",
+    "nativePlatformCommit": "66f7b20224e30354e89a50aacb0e191942dfbfef",
+    "volumeReview": {
+      "volumePaths": {
+        "/var/lib/dagu": {
+          "strategy": "empty-directory-compatible",
+          "source": "https://raw.githubusercontent.com/dagucloud/dagu/HEAD/README.md",
+          "sourceSha256": "81a4008412b1739b45ab26d9ec7bf02da9b315f7100b8b2fa530ebf74b98a5fe",
+          "reason": "Offizielle Docker-Anleitung mountet ~/.dagu als Verzeichnis; der Scheduler initialisiert seinen eigenen Datenbestand."
+        }
+      },
+      "reviewedAt": "2026-12-04",
+      "runtimeTested": false
+    },
+    "entrypointVerified": true
+  }
+}

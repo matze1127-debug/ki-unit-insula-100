@@ -1,0 +1,47 @@
+{
+  "license": "Apache-2.0",
+  "sourceUrls": [
+    "https://github.com/kestra-io/kestra",
+    "https://kestra.io/docs/installation/docker-compose",
+    "https://github.com/kestra-io/kestra/tree/v2.1.0",
+    "https://github.com/kestra-io/kestra/blob/v2.1.0/docker-compose.yml"
+  ],
+  "notes": [
+    "Das öffentliche Portal ist durch generierte HTTP-Basic-Zugangsdaten geschützt. Dahinter läuft die freie Ausgabe; keine Enterprise-Lizenz wird benötigt.",
+    "Interner Verwaltungsport 8081 und Docker-Socket werden nicht veröffentlicht. Für lokale Skripte einen Process-Runner wählen; Docker-Runner benötigen zusätzliche Operator-Infrastruktur.",
+    "Der Prozess führt die normalen PostgreSQL-Migrationen aus; bei noch nicht bereiter Datenbank startet Kubernetes den Prozess erneut. Kein garantierter Startzeitpunkt wird behauptet.",
+    "Dies ist eine einzelne Instanz mit einem gemeinsamen Portalzugang, kein hochverfügbarer Cluster und kein Enterprise-Rollenmodell."
+  ],
+  "setupSteps": [
+    "Öffentliche HTTPS-Adresse angeben.",
+    "Das Portal mit admin und dem generierten KI_WEB_PASSWORD öffnen.",
+    "Einen Workflow anlegen; externe Dienste mit eigenen berechtigten Zugangsdaten konfigurieren."
+  ],
+  "mcp": {
+    "status": "api-only",
+    "description": "Kestra-API und Workflow-Integrationen sind vorhanden; einen MCP-Weg anhand der eingesetzten Plugin-Version gesondert aktivieren. Kein vorkonfigurierter MCP-Endpunkt in diesem Profil.",
+    "sourceUrls": [
+      "https://kestra.io/docs/installation/docker-compose"
+    ]
+  },
+  "verifiedImages": [
+    "postgres:16-alpine",
+    "kestra/kestra:v2.1.0",
+    "caddy:2-alpine"
+  ],
+  "provenance": "Originales KI-Unit-Rezept; keine Laufzeitabnahme in einem Cluster.",
+  "readiness": "native-template",
+  "oneClickScope": "Stack-Bereitstellung nach Admin-Konfiguration; App-Ersteinrichtung siehe README.",
+  "runtimeTested": false,
+  "entryKind": "application",
+  "applicationSource": "https://github.com/kestra-io/kestra",
+  "applicationVersion": "2.1.0",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "licenseEvidence": {
+    "url": "https://raw.githubusercontent.com/kestra-io/kestra/HEAD/LICENSE",
+    "review": "Primäre Anwendungslizenz, offizielles Image und konkrete Startkonfiguration geprüft."
+  }
+}

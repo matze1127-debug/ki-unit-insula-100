@@ -1,0 +1,32 @@
+{
+  "reference": "mautic/mautic:6-apache",
+  "pinned": "mautic/mautic:6-apache@sha256:be53deeadd15bbefab211cc7218467cb598bfdbd1dbb9406614ab03ede080017",
+  "digest": "sha256:be53deeadd15bbefab211cc7218467cb598bfdbd1dbb9406614ab03ede080017",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "checkedAt": "2026-12-04T13:38:52.523845+00:00",
+  "method": "OCI registry manifest and image config, no execution",
+  "config": {
+    "Entrypoint": [
+      "/entrypoint.sh"
+    ],
+    "Cmd": null,
+    "User": null,
+    "WorkingDir": "/var/www/html/docroot",
+    "ExposedPorts": {
+      "80/tcp": {}
+    },
+    "Volumes": {
+      "/var/www/html/config": {},
+      "/var/www/html/docroot/media/files": {},
+      "/var/www/html/docroot/media/images": {},
+      "/var/www/html/var/logs": {}
+    },
+    "Labels": {
+      "maintainer": "Mautic core team <>",
+      "vendor": "Mautic"
+    }
+  }
+}

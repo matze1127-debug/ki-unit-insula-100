@@ -1,0 +1,105 @@
+{
+  "license": "MIT",
+  "sourceUrls": [
+    "https://github.com/ItzCrazyKns/Vane",
+    "https://github.com/ItzCrazyKns/Vane/blob/master/README.md",
+    "https://github.com/ItzCrazyKns/Vane/blob/master/Dockerfile"
+  ],
+  "notes": [
+    "Das offizielle Standardimage enthält die Suchkomponente. Es wird kein zweiter Perplexica-Duplikateintrag erzeugt.",
+    "Aktuelle Webrecherche benötigt Internet; Modellaufrufe können lokal bleiben. Die zusätzlich enthaltene SearXNG-Komponente steht unter AGPL-3.0."
+  ],
+  "setupSteps": [
+    "Geschützten Portalzugang verwenden und im Setup den lokalen Ollama-/OpenAI-kompatiblen Modellanbieter auswählen."
+  ],
+  "mcp": {
+    "status": "none",
+    "description": "Kein nativer MCP-Server für diese Anwendung behauptet.",
+    "sourceUrls": []
+  },
+  "verifiedImages": [
+    "caddy:2-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0",
+    "itzcrazykns1337/vane:latest@sha256:a8555014a50eb23712ff3e49653872deb7517b44a72801440f136481eb436951"
+  ],
+  "imageEvidence": [
+    {
+      "reference": "caddy:2-alpine",
+      "pinned": "caddy:2-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0",
+      "digest": "sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0",
+      "architectures": [
+        "amd64",
+        "arm",
+        "arm64",
+        "ppc64le",
+        "riscv64",
+        "s390x"
+      ],
+      "checkedAt": "2026-12-04T13:43:01.160391+00:00",
+      "method": "OCI registry manifest and image config, no execution",
+      "config": {
+        "Entrypoint": null,
+        "Cmd": [
+          "caddy",
+          "run",
+          "--config",
+          "/etc/caddy/Caddyfile",
+          "--adapter",
+          "caddyfile"
+        ],
+        "User": null,
+        "WorkingDir": "/srv",
+        "ExposedPorts": {
+          "2019/tcp": {},
+          "443/tcp": {},
+          "443/udp": {},
+          "80/tcp": {}
+        },
+        "Volumes": null,
+        "Labels": {
+          "org.opencontainers.image.description": "a powerful, enterprise-ready, open source web server with automatic HTTPS written in Go",
+          "org.opencontainers.image.documentation": "https://caddyserver.com/docs",
+          "org.opencontainers.image.licenses": "Apache-2.0",
+          "org.opencontainers.image.source": "https://github.com/caddyserver/caddy-docker",
+          "org.opencontainers.image.title": "Caddy",
+          "org.opencontainers.image.url": "https://caddyserver.com",
+          "org.opencontainers.image.vendor": "Light Code Labs",
+          "org.opencontainers.image.version": "v2.11.9"
+        }
+      }
+    },
+    {
+      "reference": "itzcrazykns1337/vane:latest",
+      "pinned": "itzcrazykns1337/vane:latest@sha256:a8555014a50eb23712ff3e49653872deb7517b44a72801440f136481eb436951",
+      "digest": "sha256:a8555014a50eb23712ff3e49653872deb7517b44a72801440f136481eb436951",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "checkedAt": "2026-12-04T13:43:29.300152+00:00",
+      "method": "OCI registry manifest and image config, no execution",
+      "config": {
+        "Entrypoint": [
+          "docker-entrypoint.sh"
+        ],
+        "Cmd": [
+          "/home/vane/entrypoint.sh"
+        ],
+        "User": "root",
+        "WorkingDir": "/home/vane",
+        "ExposedPorts": {
+          "3000/tcp": {},
+          "8080/tcp": {}
+        },
+        "Volumes": null,
+        "Labels": null
+      }
+    }
+  ],
+  "pinnedPackages": [],
+  "entryKind": "application",
+  "readiness": "native-template",
+  "standardApprovalEligible": true,
+  "runtimeTested": false,
+  "provenance": "Originales Insula-Rezept auf Grundlage der aufgeführten Primärquellen; OCI-Manifeste und Imagekonfigurationen gelesen.",
+  "oneClickScope": "Vollständiger aufgeführter Stack; Modell-/Datenquellen und individuelle App-Ersteinrichtung werden ausdrücklich genannt."
+}

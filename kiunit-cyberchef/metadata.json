@@ -1,0 +1,19 @@
+{
+  "license": "Apache-2.0",
+  "sourceUrls": [
+    "https://github.com/gchq/CyberChef"
+  ],
+  "notes": [],
+  "setupSteps": [
+    "Website öffnen; die Verarbeitung findet im Browser statt."
+  ],
+  "mcp": {
+    "status": "none",
+    "description": "Kein geprüfter MCP-Server in diesem Paket.",
+    "sourceUrls": []
+  },
+  "verifiedImages": [],
+  "provenance": "Originales KI-Unit-Rezept; keine Laufzeitabnahme in einem Cluster.",
+  "readiness": "native-template",
+  "oneClickScope": "Stack-Bereitstellung nach Admin-Konfiguration; App-Ersteinrichtung siehe README."
+}

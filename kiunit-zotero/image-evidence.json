@@ -1,0 +1,42 @@
+{
+  "reference": "lscr.io/linuxserver/zotero:latest",
+  "pinned": "lscr.io/linuxserver/zotero:latest@sha256:1c5f94bbed470f282562af31972363807a7a825ad5be0d2c899f7151c0743af0",
+  "digest": "sha256:1c5f94bbed470f282562af31972363807a7a825ad5be0d2c899f7151c0743af0",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "checkedAt": "2026-12-04T13:56:53.872109+00:00",
+  "method": "OCI registry manifest and image config, no execution",
+  "config": {
+    "Entrypoint": [
+      "/init"
+    ],
+    "Cmd": null,
+    "User": null,
+    "WorkingDir": "/",
+    "ExposedPorts": {
+      "3000/tcp": {},
+      "3001/tcp": {}
+    },
+    "Volumes": {
+      "/config": {}
+    },
+    "Labels": {
+      "build_version": "Linuxserver.io version:- 10.0.8-ls161 Build-date:- 2026-11-24T18:27:18+00:00",
+      "maintainer": "thelamer",
+      "org.opencontainers.image.authors": "linuxserver.io",
+      "org.opencontainers.image.created": "2026-11-24T18:27:18+00:00",
+      "org.opencontainers.image.description": "[Zotero](https://www.zotero.org/) is a free, easy-to-use tool to help you collect, organize, annotate, cite, and share research.",
+      "org.opencontainers.image.documentation": "https://docs.linuxserver.io/images/docker-zotero",
+      "org.opencontainers.image.licenses": "GPL-3.0-only",
+      "org.opencontainers.image.ref.name": "a7679ff96708317a582d2b1b4a30b74bf569b2d1",
+      "org.opencontainers.image.revision": "a7679ff96708317a582d2b1b4a30b74bf569b2d1",
+      "org.opencontainers.image.source": "https://github.com/linuxserver/docker-zotero",
+      "org.opencontainers.image.title": "Zotero",
+      "org.opencontainers.image.url": "https://github.com/linuxserver/docker-zotero/packages",
+      "org.opencontainers.image.vendor": "linuxserver.io",
+      "org.opencontainers.image.version": "10.0.8-ls161"
+    }
+  }
+}

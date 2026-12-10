@@ -1,0 +1,22 @@
+{
+  "license": "AGPL-3.0",
+  "sourceUrls": [
+    "https://github.com/alam00000/bentopdf",
+    "https://bentopdf.com/docs/self-hosting/"
+  ],
+  "notes": [],
+  "setupSteps": [
+    "Website öffnen und Dateien im Browser bearbeiten."
+  ],
+  "mcp": {
+    "status": "file-workflow",
+    "description": "Kein belegter nativer MCP-Server. Für Dokumentinhalt MarkItDown nutzen; die PDF-Browserwerkzeuge bleiben eine eigene Oberfläche.",
+    "sourceUrls": [
+      "https://github.com/microsoft/markitdown"
+    ]
+  },
+  "verifiedImages": [],
+  "provenance": "Originales KI-Unit-Rezept; keine Laufzeitabnahme in einem Cluster.",
+  "readiness": "native-template",
+  "oneClickScope": "Stack-Bereitstellung nach Admin-Konfiguration; App-Ersteinrichtung siehe README."
+}

@@ -1,0 +1,42 @@
+{
+  "license": "AGPL-3.0-only",
+  "sourceUrls": [
+    "https://github.com/fgilde/hausverwaltung",
+    "https://github.com/fgilde/hausverwaltung/blob/main/docker-compose.registry.yml",
+    "https://github.com/fgilde/hausverwaltung/blob/main/Dockerfile",
+    "https://github.com/fgilde/hausverwaltung/blob/main/prisma/bootstrap.ts",
+    "https://github.com/fgilde/hausverwaltung/releases/tag/v0.4.6"
+  ],
+  "notes": [
+    "Der HaVeWa-Tag und der Multiarch-Digest wurden am 2026-12-04 direkt aus GHCR gelesen (amd64/arm64). PostgreSQL folgt dem dokumentierten 16-alpine-Channel.",
+    "Das Image führt Prisma-Migrationen und einen idempotenten Bootstrap beim Start aus. ADMIN_EMAIL und ADMIN_PASSWORD werden nur für ein leeres System verwendet; ein späterer ENV-Wechsel ändert kein bestehendes Kennwort.",
+    "SEED_DEMO=false verhindert das Anlegen der öffentlichen Demo-Zugänge. App- und Datenbankdaten gemeinsam sichern; AUTH_SECRET dauerhaft beibehalten.",
+    "Der offizielle Dockerfile setzt keinen USER. Das Manifest erzwingt deshalb keine unbelegte Nonroot-Konfiguration. Eine Instanz und ein Replikat verwenden; parallele Migrationen vermeiden.",
+    "OIDC ist optional. Ein vorhandener Portal-Login allein stellt noch keine automatische SSO-Konfiguration in HaVeWa her.",
+    "ADMIN_PASSWORD wird für den ersten Start individuell von Insula erzeugt. Den gespeicherten Wert in den Deployment-Einstellungen auslesen; er ist kein hartcodiertes Standardpasswort."
+  ],
+  "setupSteps": [
+    "APP_URL auf die tatsächliche HTTPS-Domain und ADMIN_EMAIL auf die E-Mail des ersten Administrators setzen. ADMIN_PASSWORD wird von Insula automatisch erzeugt.",
+    "Deployment starten. Datenbankinitialisierung, Prisma-Migration und Bootstrap abwarten; App kann währenddessen neu starten.",
+    "Anmelden, Firmen-/Objektdaten einrichten und eine Datei hochladen. Persistenz und Sicherung durch Wiederherstellung einer Testkopie prüfen.",
+    "Optional OIDC_ISSUER, OIDC_CLIENT_ID und OIDC_CLIENT_SECRET passend zum zentralen Identity Provider konfigurieren."
+  ],
+  "mcp": {
+    "status": "native",
+    "description": "Im gepinnten HaVeWa v0.4.6 ist /api/mcp als zustandslose Streamable-HTTP/JSON-RPC-Schnittstelle vorhanden. Persönlichen Token unter Einstellungen → AI & API erzeugen; Authorization: Bearer verwenden. Mandantenbindung und Benutzerrolle bestimmen den Zugriff; Schreiben benötigt eine schreibberechtigte Rolle, Konfiguration Adminrechte. Kein zusätzlicher MCP-Adapter erforderlich.",
+    "sourceUrls": [
+      "https://github.com/fgilde/hausverwaltung/blob/v0.4.6/README.md",
+      "https://github.com/fgilde/hausverwaltung/blob/v0.4.6/src/app/api/mcp/route.ts"
+    ],
+    "config": {
+      "transport": "streamable-http",
+      "endpoint": "/api/mcp",
+      "hermesFragment": "integrations/hermes-connectors/havewa.yaml",
+      "verifiedAppVersion": "0.4.6"
+    }
+  },
+  "verifiedImages": [
+    "ghcr.io/fgilde/hausverwaltung:0.4.6@sha256:0c56110ccba0b59682d17a66676bfea5f5ec5c73e753d76f4518a9bd90c0b0f8",
+    "postgres:16-alpine"
+  ]
+}

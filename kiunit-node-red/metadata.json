@@ -1,0 +1,42 @@
+{
+  "license": "Apache-2.0",
+  "sourceUrls": [
+    "https://nodered.org/docs/getting-started/docker",
+    "https://nodered.org/docs/user-guide/runtime/securing-node-red",
+    "https://github.com/node-red/node-red-docker/blob/main/docker-custom/scripts/entrypoint.sh",
+    "https://nodered.org/about/license/"
+  ],
+  "notes": [
+    "Editor und Admin-API sind mit adminAuth geschützt; HTTP-In- und Static-Endpunkte haben zusätzlich Basic-Auth.",
+    "Bcrypt-Hash wird beim Start aus dem Deployment-Secret berechnet; im Repository stehen keine Zugangspasswörter.",
+    "NODE_RED_CREDENTIAL_SECRET muss bei Updates erhalten bleiben, sonst können gespeicherte Flow-Credentials nicht entschlüsselt werden.",
+    "Offizielles Image nutzt UID 1000 und /data. Die Datei kiunit-settings.js ist verwaltet und wird beim Start neu geschrieben.",
+    "Zusätzliche Nodes besitzen eigene Lizenzen und können weitere Netzwerk-/Laufzeitanforderungen haben.",
+    "Image und Schema geprüft, kein Docker-/Kubernetes-Laufzeittest verfügbar."
+  ],
+  "setupSteps": [
+    "Anmeldename festlegen und generiertes NODE_RED_ADMIN_PASSWORD abrufen.",
+    "Editor öffnen und einen einfachen Testflow ausführen.",
+    "Bei HTTP-In-Flows Basic-Auth auf dem aufrufenden Client setzen; für Webhooks ggf. einen gezielt authentifizierten separaten Eingang entwerfen.",
+    "Daten-PVC und NODE_RED_CREDENTIAL_SECRET gemeinsam sichern."
+  ],
+  "mcp": {
+    "status": "api-adapter",
+    "description": "Node-RED-HTTP-Flows eignen sich als gezielte API-/MCP-Werkzeuge. Kein offizieller nativer MCP-Server ist in der Basisdistribution aktiviert; Drittanbieter-Nodes werden nicht ungeprüft installiert.",
+    "sourceUrls": [
+      "https://nodered.org/docs/user-guide/nodes",
+      "https://nodered.org/docs/api/admin/"
+    ]
+  },
+  "verifiedImages": [
+    {
+      "image": "nodered/node-red:5.0.10@sha256:3622786c15b6f57f61bf1d0ece59d06a18b742c5c8955f588d189b6bee8dc97d",
+      "verifiedAt": "2026-12-04",
+      "verification": "Tag und OCI-Manifest-Digest direkt in der offiziellen Registry geprüft; amd64 und arm64 vorhanden."
+    }
+  ],
+  "validation": {
+    "schema": "insula-community-upstream/schema/manifest.schema.json",
+    "runtimeTested": false
+  }
+}

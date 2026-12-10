@@ -1,0 +1,21 @@
+{
+  "runtimeTested": false,
+  "review": {
+    "slug": "filebrowser",
+    "decision": "volume-contract-suitable",
+    "imageSource": "https://github.com/hurlenko/filebrowser-docker",
+    "mounts": [
+      "/data",
+      "/config"
+    ],
+    "finding": "Actual hurlenko Dockerfile at image label revision 3b48d86 creates empty paths and executes /filebrowser with --root=/data and --database=/config/filebrowser.db. Do not substitute current upstream official image filesystem paths.",
+    "limits": [
+      "This review establishes mount/entrypoint contract, not the native account bootstrap for the downloaded Filebrowser binary version."
+    ],
+    "sources": [
+      "https://github.com/hurlenko/filebrowser-docker/blob/3b48d86/Dockerfile",
+      "https://github.com/hurlenko/filebrowser-docker/blob/3b48d86/README.md"
+    ]
+  },
+  "limitations": "Primärquellen-/OCI-Layer-Prüfung, kein gestarteter Anwendungscontainer."
+}

@@ -1,0 +1,40 @@
+{
+  "license": "MIT",
+  "sourceUrls": [
+    "https://github.com/caronc/apprise-api",
+    "https://docs.linuxserver.io/images/docker-apprise-api/",
+    "https://raw.githubusercontent.com/linuxserver/docker-apprise-api/main/Dockerfile",
+    "https://raw.githubusercontent.com/caronc/apprise-api/HEAD/LICENSE",
+    "https://github.com/linuxserver/docker-apprise-api/tree/2a2cc359e99821ec60c005d0373272a71cad3686"
+  ],
+  "notes": [],
+  "setupSteps": [
+    "Mit admin und dem generierten KI_WEB_PASSWORD öffnen.",
+    "Gewünschte Zustellziele mit deren Zugangsdaten konfigurieren."
+  ],
+  "mcp": {
+    "status": "api-adapter",
+    "description": "REST-API mit vorgeschaltetem Zugangsschutz. Im OpenAPI-MCP-Adapter nur ausdrücklich freigegebene Benachrichtigungsoperationen eintragen.",
+    "sourceUrls": [
+      "https://github.com/caronc/apprise-api"
+    ]
+  },
+  "verifiedImages": [
+    "lscr.io/linuxserver/apprise-api:latest"
+  ],
+  "provenance": "Originales KI-Unit-Rezept; keine Laufzeitabnahme in einem Cluster.",
+  "readiness": "native-template",
+  "oneClickScope": "Vollständiges natives Stack-Rezept. Konten, eigene Inhalte und gegebenenfalls Zielsysteme werden in der App eingerichtet.",
+  "runtimeTested": false,
+  "applicationLicense": "MIT",
+  "applicationSource": "https://github.com/caronc/apprise-api",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "entryKind": "application",
+  "licenseEvidence": {
+    "url": "https://raw.githubusercontent.com/caronc/apprise-api/HEAD/LICENSE",
+    "review": "Primäre Anwendungslizenz und Herkunft der App im LinuxServer-Dockerfile geprüft; Paketbasis besitzt zusätzliche eigene Lizenzen."
+  }
+}

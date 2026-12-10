@@ -1,0 +1,41 @@
+{
+  "reference": "lscr.io/linuxserver/calibre-web:latest",
+  "pinned": "lscr.io/linuxserver/calibre-web:latest@sha256:4045c08f77e78e6c7f65ce5326186818af39ee54c9f339f71882920f20a92387",
+  "digest": "sha256:4045c08f77e78e6c7f65ce5326186818af39ee54c9f339f71882920f20a92387",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "checkedAt": "2026-12-04T13:53:29.767783+00:00",
+  "method": "OCI registry manifest and image config, no execution",
+  "config": {
+    "Entrypoint": [
+      "/init"
+    ],
+    "Cmd": null,
+    "User": null,
+    "WorkingDir": "/",
+    "ExposedPorts": {
+      "8083/tcp": {}
+    },
+    "Volumes": {
+      "/config": {}
+    },
+    "Labels": {
+      "build_version": "Linuxserver.io version:- 0.6.27-ls412 Build-date:- 2026-11-29T07:16:24+00:00",
+      "maintainer": "notdriz",
+      "org.opencontainers.image.authors": "linuxserver.io",
+      "org.opencontainers.image.created": "2026-11-29T07:16:24+00:00",
+      "org.opencontainers.image.description": "[Calibre-web](https://github.com/janeczku/calibre-web) is a web app providing a clean interface for browsing, reading and downloading eBooks using an existing Calibre database.   It is also possible to integrate google drive and edit metadata and your calibre library through the app itself.    This software is a fork of library and licensed under the GPL v3 License.  ",
+      "org.opencontainers.image.documentation": "https://docs.linuxserver.io/images/docker-calibre-web",
+      "org.opencontainers.image.licenses": "GPL-3.0-only",
+      "org.opencontainers.image.ref.name": "b47e87c57358e06f0d40ad72164e95d8fcabda90",
+      "org.opencontainers.image.revision": "b47e87c57358e06f0d40ad72164e95d8fcabda90",
+      "org.opencontainers.image.source": "https://github.com/linuxserver/docker-calibre-web",
+      "org.opencontainers.image.title": "Calibre-web",
+      "org.opencontainers.image.url": "https://github.com/linuxserver/docker-calibre-web/packages",
+      "org.opencontainers.image.vendor": "linuxserver.io",
+      "org.opencontainers.image.version": "0.6.27-ls412"
+    }
+  }
+}

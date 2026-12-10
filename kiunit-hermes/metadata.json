@@ -1,0 +1,57 @@
+{
+  "license": "MIT",
+  "sourceUrls": [
+    "https://github.com/NousResearch/hermes-agent/blob/v0.23.6/LICENSE",
+    "https://hermes-agent.nousresearch.com/docs/user-guide/docker",
+    "https://hermes-agent.nousresearch.com/docs/reference/mcp-config-reference",
+    "https://github.com/NousResearch/hermes-agent/blob/v0.23.6/docker/entrypoint-dispatch.sh",
+    "https://github.com/NousResearch/hermes-agent/blob/v0.23.6/pyproject.toml",
+    "https://github.com/NousResearch/hermes-agent/blob/v0.23.6/hermes_cli/runtime_provider_custom.py"
+  ],
+  "notes": [
+    "Offizielle vorgebaute Webapp auf Port 9120; das frühere Dashboard wird nicht zusätzlich gestartet.",
+    "Offizielles Image startet für s6-Dateninitialisierung als root und wechselt für Hermes zu UID 10000. Kein künstlicher runAsNonRoot-Override.",
+    "Eine schreibende Gateway-Instanz pro Datenbestand. Profile sind keine Mandanten-Sicherheitsgrenze.",
+    "Username/Passwort ist laut Upstream für vertrauenswürdiges LAN/VPN vorgesehen. Für öffentliche Bereitstellung OIDC und den tatsächlichen Proxy konfigurieren.",
+    "Modellgewichte und GPU-Serving sind getrennte Module; keine externen LLM-Abonnements für lokale Inferenz erforderlich.",
+    "Image und Schema geprüft, kein Docker-/Kubernetes-Laufzeittest verfügbar.",
+    "KIWIX_BASE_URL aktiviert eine eigene MIT-Kiwix-Bridge, die im Startkommando eingebettet ist und das vorinstallierte MCP SDK 2.3.0 verwendet. 10 netzwerkfreie Mock-/Grenztests erfolgreich."
+  ],
+  "setupSteps": [
+    "URL und internen Modell-Endpunkt samt bereits installierter Modell-ID eintragen.",
+    "Bei HTTPS-Ingress dessen konkrete Quell-IP/CIDR in HERMES_TRUSTED_PROXIES setzen.",
+    "Generiertes Login-Passwort aus den Insula-Deployment-Secrets abrufen; generierte Signing-Secrets bei Updates erhalten.",
+    "Optional Crawl4AI installieren und dessen tatsächliche MCP-URL plus Token eintragen."
+  ],
+  "mcp": {
+    "status": "native",
+    "description": "Hermes ist nativer MCP-Client für stdio, Streamable HTTP und SSE. Vorgefertigte Crawl4AI-Anbindung liegt in integrations/hermes. Optional eingebettete eigene MIT-Bridge für Kiwix-Suche und Artikelzugriff; kein Fremdpaketdownload.",
+    "sourceUrls": [
+      "https://hermes-agent.nousresearch.com/docs/reference/mcp-config-reference"
+    ],
+    "config": {
+      "mcp_servers": {
+        "crawl4ai": {
+          "url": "${CRAWL4AI_MCP_URL}",
+          "transport": "sse",
+          "headers": {
+            "Authorization": "Bearer ${CRAWL4AI_API_TOKEN}"
+          },
+          "timeout": 300,
+          "connect_timeout": 60
+        }
+      }
+    }
+  },
+  "verifiedImages": [
+    {
+      "image": "nousresearch/hermes-agent:v0.23.6@sha256:0baca7f8fc79c3cac0b06d3537e8d2e98b5ee1283f2d7d73a763d42cabfa579b",
+      "verifiedAt": "2026-12-04",
+      "verification": "Tag und OCI-Manifest-Digest direkt in der offiziellen Registry geprüft; amd64 und arm64 vorhanden."
+    }
+  ],
+  "validation": {
+    "schema": "insula-community-upstream/schema/manifest.schema.json",
+    "runtimeTested": false
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "license": "AGPL-3.0",
+  "sourceUrls": [
+    "https://github.com/grafana/grafana",
+    "https://grafana.com/docs/grafana/latest/setup-grafana/installation/docker/"
+  ],
+  "notes": [],
+  "setupSteps": [
+    "Mit dem generierten Adminzugang anmelden und Datenquellen verbinden."
+  ],
+  "mcp": {
+    "status": "official-server",
+    "description": "Offizieller Grafana MCP-Server; eigener Service-Account-Token mit benötigten Dashboard-/Datenquellenrechten.",
+    "sourceUrls": [
+      "https://github.com/grafana/mcp-grafana"
+    ]
+  },
+  "verifiedImages": [],
+  "provenance": "Originales KI-Unit-Rezept; keine Laufzeitabnahme in einem Cluster.",
+  "readiness": "native-template",
+  "oneClickScope": "Stack-Bereitstellung nach Admin-Konfiguration; App-Ersteinrichtung siehe README."
+}

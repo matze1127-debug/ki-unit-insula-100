@@ -1,0 +1,160 @@
+{
+  "heartexlabs/label-studio:1.23.2@sha256:afcc516a22775a39d0d66f4c2ddc95d01be3e3d3862b21fcf4f9de34b4ad4e12": {
+    "reference": "heartexlabs/label-studio:1.23.2",
+    "pinned": "heartexlabs/label-studio:1.23.2@sha256:afcc516a22775a39d0d66f4c2ddc95d01be3e3d3862b21fcf4f9de34b4ad4e12",
+    "digest": "sha256:afcc516a22775a39d0d66f4c2ddc95d01be3e3d3862b21fcf4f9de34b4ad4e12",
+    "architectures": [
+      "amd64",
+      "arm64"
+    ],
+    "imageLayers": [
+      {
+        "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+        "digest": "sha256:e2de96513ba9eb53b431787ec8a65cdde380ac4772a3e4c4b714dcfde2a102b5",
+        "size": 3849738
+      },
+      {
+        "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+        "digest": "sha256:95137bf95caa346388294fede3a9b3df6fd7460547d407b3af7263b8e65cc41a",
+        "size": 416264
+      },
+      {
+        "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+        "digest": "sha256:058223aa38a4061e9b7b2a292791a857956701639a36316323a36086006c7c06",
+        "size": 12640623
+      },
+      {
+        "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+        "digest": "sha256:3023e46d9af6db8ee061798cd75450ada84984d6c6e778f3483fb6369e2146db",
+        "size": 250
+      },
+      {
+        "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+        "digest": "sha256:a59c1c48d60b12eee0e7c10beb5515c5239541549276a6d0c017fc68fa0fd459",
+        "size": 102
+      },
+      {
+        "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+        "digest": "sha256:07f3254c83d75ab0c7a0b06302eaf8abc788db75fc8b4c4ebd67015a543e8db1",
+        "size": 96282543
+      },
+      {
+        "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+        "digest": "sha256:6469ec425b89883fe0b37a02f10966a055215ee9f3f1aea705300097f9431160",
+        "size": 3834
+      },
+      {
+        "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+        "digest": "sha256:c6eeff9e05e8438491bbd58ceb72705f3703465841303d161f5304c683a63aaa",
+        "size": 2660
+      },
+      {
+        "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+        "digest": "sha256:36d800a2d32953360b117b270809f85bac02a93eb9ed1ba5a46066bc1314e050",
+        "size": 2556
+      },
+      {
+        "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+        "digest": "sha256:cfa4711bf6175993ce929e7c97faf733d05e9ab5834f69ab1d8e293c78f729da",
+        "size": 122589
+      },
+      {
+        "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+        "digest": "sha256:db6da9b7036a8282752c60533fb35799a20f732127d3bafd347d19fd95cc6bcf",
+        "size": 4574
+      },
+      {
+        "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+        "digest": "sha256:b04d9f84c038d77bbab02f5061e4d9511ca629c76ac8339f301cc678fbed80f3",
+        "size": 4074
+      },
+      {
+        "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+        "digest": "sha256:ab7be19234b81f41e3827b2a04750589e67c794a96f6e3136decef3084c4576c",
+        "size": 5091
+      },
+      {
+        "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+        "digest": "sha256:a166dc3562f7bf87ea25cb443080f2822428584670b2e358be64f1babf222c07",
+        "size": 7766
+      },
+      {
+        "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+        "digest": "sha256:8c5ab5082d7444aa027d4361a1e924d8c3e893fd7a91455a03cc542e44b62c14",
+        "size": 255868273
+      },
+      {
+        "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+        "digest": "sha256:f7ca06d6adc87985ee0e03b1051327d2be40153f0bdc0c304361bb87f375d680",
+        "size": 429
+      },
+      {
+        "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+        "digest": "sha256:263eecf6daa0bd78eab136ec86b3f077d2f1956160a9925abea7c885b9109369",
+        "size": 9792746
+      },
+      {
+        "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+        "digest": "sha256:16501e5e4999a000659a526552146a401aa812900e441941b140ca5194f807fb",
+        "size": 361
+      },
+      {
+        "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+        "digest": "sha256:7fbf05ebedfe7a6ff6422b4a09e791067b4fe51a6c883f63710df42f67b1003b",
+        "size": 358
+      },
+      {
+        "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+        "digest": "sha256:097ef69e68bdf8cdd52774c504ccaff1dbd81f3eeb849da7afb5a7c9c691d8ba",
+        "size": 401
+      },
+      {
+        "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+        "digest": "sha256:50f6071868c341e4d023366458e9f8639b9fb9860d3b0b58bb88c813366e2fb1",
+        "size": 416
+      }
+    ],
+    "configDigest": "sha256:bd2ee580197715ce85dfd175172e440de67ec9bc0d313b82712c017575b96870",
+    "checkedAt": "2026-12-04T13:47:27.840028+00:00",
+    "method": "OCI registry manifest and image config, no execution",
+    "config": {
+      "Entrypoint": [
+        "./deploy/docker-entrypoint.sh"
+      ],
+      "Cmd": [
+        "label-studio"
+      ],
+      "User": "1001",
+      "WorkingDir": "/label-studio",
+      "ExposedPorts": {
+        "8080/tcp": {}
+      },
+      "Volumes": null,
+      "Labels": {
+        "org.opencontainers.image.created": "2026-09-29T14:47:54.152Z",
+        "org.opencontainers.image.description": "Label Studio is a multi-type data labeling and annotation tool with standardized output format",
+        "org.opencontainers.image.licenses": "Apache-2.0",
+        "org.opencontainers.image.revision": "df96d79183156e556d91825d15fa7721f1145e1a",
+        "org.opencontainers.image.source": "https://github.com/HumanSignal/label-studio",
+        "org.opencontainers.image.title": "label-studio",
+        "org.opencontainers.image.url": "https://github.com/HumanSignal/label-studio",
+        "org.opencontainers.image.version": "1.23.2"
+      },
+      "Env": [
+        "PATH=/label-studio/.venv/bin:/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+        "GPG_KEY=7169605F62C751356D054A26A821E680E5FA6305",
+        "PYTHON_VERSION=3.13.15",
+        "PYTHON_SHA256=1e66a7945a48390ee4c2a4268a0e4185884059a13c4aab6d148aa208deea4a76",
+        "LS_DIR=/label-studio",
+        "HOME=/label-studio",
+        "LABEL_STUDIO_BASE_DATA_DIR=/label-studio/data",
+        "OPT_DIR=/opt/heartex/instance-data/etc",
+        "DJANGO_SETTINGS_MODULE=core.settings.label_studio",
+        "PYTHONUNBUFFERED=1",
+        "PYTHONDONTWRITEBYTECODE=1"
+      ],
+      "Shell": null,
+      "Healthcheck": null
+    }
+  }
+}

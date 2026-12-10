@@ -1,0 +1,85 @@
+{
+  "license": "MIT",
+  "sourceUrls": [
+    "https://github.com/docling-project/docling-serve",
+    "https://github.com/docling-project/docling-serve/blob/main/docs/configuration.md"
+  ],
+  "notes": [
+    "CPU-Image; kein GPU-Zugriff erforderlich. Erste Modellinitialisierung kann länger dauern.",
+    "API-Anfragen benötigen den Schlüssel. Dokumente werden nicht automatisch an eine externe KI gesendet; optionale externe Viewer werden nicht automatisch geöffnet."
+  ],
+  "setupSteps": [
+    "/ui öffnen und den generierten DOCLING_SERVE_API_KEY in der Oberfläche beziehungsweise als X-Api-Key für API-Aufrufe setzen.",
+    "Eine Testdatei konvertieren und das gewünschte Exportformat herunterladen."
+  ],
+  "mcp": {
+    "status": "api-adapter",
+    "description": "Authentifizierte OpenAPI-/REST-Schnittstelle für Konvertierungsjobs.",
+    "sourceUrls": []
+  },
+  "verifiedImages": [
+    "quay.io/docling-project/docling-serve-cpu:latest@sha256:8efb8120334648cf6afbfe56dd0eba8b766326237be437ca125cf09c44d7828c"
+  ],
+  "imageEvidence": [
+    {
+      "reference": "quay.io/docling-project/docling-serve-cpu:latest",
+      "pinned": "quay.io/docling-project/docling-serve-cpu:latest@sha256:8efb8120334648cf6afbfe56dd0eba8b766326237be437ca125cf09c44d7828c",
+      "digest": "sha256:8efb8120334648cf6afbfe56dd0eba8b766326237be437ca125cf09c44d7828c",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "checkedAt": "2026-12-04T13:44:09.079694+00:00",
+      "method": "OCI registry manifest and image config, no execution",
+      "config": {
+        "Entrypoint": null,
+        "Cmd": [
+          "docling-serve",
+          "run"
+        ],
+        "User": "1001",
+        "WorkingDir": "/opt/app-root/src",
+        "ExposedPorts": {
+          "5001/tcp": {},
+          "8080/tcp": {}
+        },
+        "Volumes": null,
+        "Labels": {
+          "com.redhat.component": "python-314-container",
+          "com.redhat.license_terms": "https://www.redhat.com/en/about/red-hat-end-user-license-agreements#UBI",
+          "description": "Python 3.14 available as container is a base platform for building and running various Python 3.14 applications and frameworks. Python is an easy to learn, powerful programming language. It has efficient high-level data structures and a simple but effective approach to object-oriented programming. Python's elegant syntax and dynamic typing, together with its interpreted nature, make it an ideal language for scripting and rapid application development in many areas on most platforms.",
+          "io.buildah.version": "1.42.1",
+          "io.buildpacks.stack.id": "com.redhat.stacks.ubi10-python-314-minimal",
+          "io.k8s.description": "Python 3.14 available as container is a base platform for building and running various Python 3.14 applications and frameworks. Python is an easy to learn, powerful programming language. It has efficient high-level data structures and a simple but effective approach to object-oriented programming. Python's elegant syntax and dynamic typing, together with its interpreted nature, make it an ideal language for scripting and rapid application development in many areas on most platforms.",
+          "io.k8s.display-name": "Python 3.14",
+          "io.openshift.expose-services": "8080:http",
+          "io.openshift.tags": "builder,python,python314,python-314,rh-python314",
+          "maintainer": "SoftwareCollections.org <sclorg@redhat.com>",
+          "name": "sclorg/python-314-minimal-c10s",
+          "org.label-schema.build-date": "20261130",
+          "org.label-schema.license": "GPLv2",
+          "org.label-schema.name": "CentOS Stream 10 Minimal Image",
+          "org.label-schema.schema-version": "1.0",
+          "org.label-schema.vendor": "CentOS",
+          "org.opencontainers.image.created": "2026-12-03T15:41:39.880Z",
+          "org.opencontainers.image.description": "Running Docling as an API service",
+          "org.opencontainers.image.licenses": "MIT",
+          "org.opencontainers.image.revision": "14b2a852afe8caf2b3f826c2e523458c0e3a7907",
+          "org.opencontainers.image.source": "https://github.com/docling-project/docling-serve",
+          "org.opencontainers.image.title": "docling-serve",
+          "org.opencontainers.image.url": "https://github.com/docling-project/docling-serve",
+          "org.opencontainers.image.version": "main",
+          "summary": "Minimal platform for building and running Python 3.14 applications",
+          "usage": "s2i build https://github.com/sclorg/s2i-python-container.git --context-dir=3.14-minimal/test/setup-test-app/ ubi10/python-314-minimal python-sample-app"
+        }
+      }
+    }
+  ],
+  "pinnedPackages": [],
+  "entryKind": "application",
+  "readiness": "native-template",
+  "standardApprovalEligible": true,
+  "runtimeTested": false,
+  "provenance": "Originales Insula-Rezept auf Grundlage der aufgeführten Primärquellen; OCI-Manifeste und Imagekonfigurationen gelesen.",
+  "oneClickScope": "Vollständiger aufgeführter Stack; Modell-/Datenquellen und individuelle App-Ersteinrichtung werden ausdrücklich genannt."
+}

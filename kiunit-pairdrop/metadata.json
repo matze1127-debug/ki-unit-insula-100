@@ -1,0 +1,22 @@
+{
+  "license": "AGPL-3.0",
+  "sourceUrls": [
+    "https://github.com/schlagmichdoch/PairDrop",
+    "https://docs.linuxserver.io/images/docker-pairdrop/"
+  ],
+  "notes": [
+    "WebRTC-Verbindungen hängen von Netzwerk und Firewall ab. Ein eigener TURN-Dienst ist nicht enthalten."
+  ],
+  "setupSteps": [
+    "Website auf beiden Geräten öffnen und die Übertragung bestätigen."
+  ],
+  "mcp": {
+    "status": "none",
+    "description": "Kein geprüfter MCP-Server in diesem Paket.",
+    "sourceUrls": []
+  },
+  "verifiedImages": [],
+  "provenance": "Originales KI-Unit-Rezept; keine Laufzeitabnahme in einem Cluster.",
+  "readiness": "native-template",
+  "oneClickScope": "Stack-Bereitstellung nach Admin-Konfiguration; App-Ersteinrichtung siehe README."
+}

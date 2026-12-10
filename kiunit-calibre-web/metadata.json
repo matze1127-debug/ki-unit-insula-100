@@ -1,0 +1,46 @@
+{
+  "license": "GPL-3.0",
+  "sourceUrls": [
+    "https://github.com/janeczku/calibre-web",
+    "https://docs.linuxserver.io/images/docker-calibre-web/",
+    "https://raw.githubusercontent.com/linuxserver/docker-calibre-web/master/Dockerfile",
+    "https://raw.githubusercontent.com/janeczku/calibre-web/HEAD/LICENSE",
+    "https://github.com/linuxserver/docker-calibre-web/tree/b47e87c57358e06f0d40ad72164e95d8fcabda90",
+    "https://github.com/janeczku/calibre-web/blob/0.6.27/cps/cli.py",
+    "https://github.com/janeczku/calibre-web/blob/0.6.27/cps/__init__.py",
+    "https://github.com/janeczku/calibre-web/blob/0.6.27/cps/config_sql.py"
+  ],
+  "notes": [
+    "Ein automatischer Einmaljob erzeugt eine gültige Calibre-Bibliothek mit einer eigenen kurzen Beispieldatei. Beide Volumes bleiben persistent.",
+    "Die App-Lizenz ist frei; LinuxServers Calibre-Web-Paket enthält zusätzlich unrar mit eigener nicht freier Lizenz. Bei einem vollständig freien Image-SBOM ein bereinigtes Image verwenden.",
+    "Native Insula-Jobs werden bei einem Image-Upgrade nicht automatisch erneut ausgeführt. Die Bibliotheksinitialisierung wird bei vorhandener metadata.db übersprungen; die App wartet auf den Abschlussmarker nach dem vollständigen Calibre-Lauf.",
+    "Das native Administrator-Passwort wird mit dem offiziellen -s-CLI nur für eine neue App-Datenbank gesetzt. Vorhandene Konten und bereits gewählte Bibliothekspfade bleiben erhalten. Portal- und App-Passwort beginnen mit demselben generierten Wert; spätere App-Passwortänderungen verändern das Portalpasswort nicht."
+  ],
+  "setupSteps": [
+    "Mit admin und dem generierten KI_WEB_PASSWORD öffnen.",
+    "Auch im Calibre-Web-Login mit admin und dem generierten KI_WEB_PASSWORD anmelden. Das Administrator-Passwort und die Bibliothek /books sind beim ersten Start bereits eingerichtet."
+  ],
+  "mcp": {
+    "status": "none",
+    "description": "Kein geprüfter MCP-Server in diesem Paket.",
+    "sourceUrls": []
+  },
+  "verifiedImages": [
+    "lscr.io/linuxserver/calibre-web:latest"
+  ],
+  "provenance": "Originales KI-Unit-Rezept; keine Laufzeitabnahme in einem Cluster.",
+  "readiness": "native-template",
+  "oneClickScope": "Vollständiges natives Stack-Rezept. Konten, eigene Inhalte und gegebenenfalls Zielsysteme werden in der App eingerichtet.",
+  "runtimeTested": false,
+  "applicationLicense": "GPL-3.0",
+  "applicationSource": "https://github.com/janeczku/calibre-web",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "entryKind": "application",
+  "licenseEvidence": {
+    "url": "https://raw.githubusercontent.com/janeczku/calibre-web/HEAD/LICENSE",
+    "review": "Primäre Anwendungslizenz und Herkunft der App im LinuxServer-Dockerfile geprüft; Paketbasis besitzt zusätzliche eigene Lizenzen."
+  }
+}

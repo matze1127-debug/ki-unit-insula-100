@@ -1,0 +1,42 @@
+{
+  "reference": "lscr.io/linuxserver/filezilla:latest",
+  "pinned": "lscr.io/linuxserver/filezilla:latest@sha256:fd81eef02606c5a137e6ba6f1e3cdd25a6e739842b461939eec39b331409d473",
+  "digest": "sha256:fd81eef02606c5a137e6ba6f1e3cdd25a6e739842b461939eec39b331409d473",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "checkedAt": "2026-12-04T13:54:27.947710+00:00",
+  "method": "OCI registry manifest and image config, no execution",
+  "config": {
+    "Entrypoint": [
+      "/init"
+    ],
+    "Cmd": null,
+    "User": null,
+    "WorkingDir": "/",
+    "ExposedPorts": {
+      "3000/tcp": {},
+      "3001/tcp": {}
+    },
+    "Volumes": {
+      "/config": {}
+    },
+    "Labels": {
+      "build_version": "Linuxserver.io version:- 3.69.6-1-ls46 Build-date:- 2026-12-01T09:03:11+00:00",
+      "maintainer": "thelamer",
+      "org.opencontainers.image.authors": "linuxserver.io",
+      "org.opencontainers.image.created": "2026-12-01T09:03:11+00:00",
+      "org.opencontainers.image.description": "[FIleZilla](https://filezilla-project.org/) Client is a fast and reliable cross-platform FTP, FTPS and SFTP client with lots of useful features and an intuitive graphical user interface.",
+      "org.opencontainers.image.documentation": "https://docs.linuxserver.io/images/docker-filezilla",
+      "org.opencontainers.image.licenses": "GPL-3.0-only",
+      "org.opencontainers.image.ref.name": "b8ea8b23bdf30d6dfa38af8e89af5c8d80664597",
+      "org.opencontainers.image.revision": "b8ea8b23bdf30d6dfa38af8e89af5c8d80664597",
+      "org.opencontainers.image.source": "https://github.com/linuxserver/docker-filezilla",
+      "org.opencontainers.image.title": "Filezilla",
+      "org.opencontainers.image.url": "https://github.com/linuxserver/docker-filezilla/packages",
+      "org.opencontainers.image.vendor": "linuxserver.io",
+      "org.opencontainers.image.version": "3.69.6-1-ls46"
+    }
+  }
+}

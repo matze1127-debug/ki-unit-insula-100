@@ -1,0 +1,39 @@
+{
+  "reference": "lscr.io/linuxserver/apprise-api:latest",
+  "pinned": "lscr.io/linuxserver/apprise-api:latest@sha256:c8441cc02c95b74819ddcda53c62b3a7f1d6a3a4a6d215761d9bcd53355d07c3",
+  "digest": "sha256:c8441cc02c95b74819ddcda53c62b3a7f1d6a3a4a6d215761d9bcd53355d07c3",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "checkedAt": "2026-12-04T13:53:29.727791+00:00",
+  "method": "OCI registry manifest and image config, no execution",
+  "config": {
+    "Entrypoint": [
+      "/init"
+    ],
+    "Cmd": null,
+    "User": null,
+    "WorkingDir": "/",
+    "ExposedPorts": {
+      "8000/tcp": {}
+    },
+    "Volumes": null,
+    "Labels": {
+      "build_version": "Linuxserver.io version:- v2.2.0-ls273 Build-date:- 2026-11-30T23:02:32+00:00",
+      "maintainer": "Roxedus",
+      "org.opencontainers.image.authors": "linuxserver.io",
+      "org.opencontainers.image.created": "2026-11-30T23:02:32+00:00",
+      "org.opencontainers.image.description": "[Apprise-api](https://github.com/caronc/apprise-api) Takes advantage of [Apprise](https://github.com/caronc/apprise) through your network with a user-friendly API.    * Send notifications to more than 100 services.  * An incredibly lightweight gateway to Apprise.  * A production ready micro-service at your disposal.  * A Simple Website to verify and test your configuration with.    Apprise API was designed to easily fit into existing (and new) eco-systems that are looking for a simple notification solution.  ",
+      "org.opencontainers.image.documentation": "https://docs.linuxserver.io/images/docker-apprise-api",
+      "org.opencontainers.image.licenses": "GPL-3.0-only",
+      "org.opencontainers.image.ref.name": "2a2cc359e99821ec60c005d0373272a71cad3686",
+      "org.opencontainers.image.revision": "2a2cc359e99821ec60c005d0373272a71cad3686",
+      "org.opencontainers.image.source": "https://github.com/linuxserver/docker-apprise-api",
+      "org.opencontainers.image.title": "Apprise-api",
+      "org.opencontainers.image.url": "https://github.com/linuxserver/docker-apprise-api/packages",
+      "org.opencontainers.image.vendor": "linuxserver.io",
+      "org.opencontainers.image.version": "v2.2.0-ls273"
+    }
+  }
+}

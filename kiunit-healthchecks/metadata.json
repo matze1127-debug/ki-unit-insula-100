@@ -1,0 +1,40 @@
+{
+  "license": "BSD-3-Clause",
+  "sourceUrls": [
+    "https://github.com/healthchecks/healthchecks",
+    "https://docs.linuxserver.io/images/docker-healthchecks/",
+    "https://raw.githubusercontent.com/linuxserver/docker-healthchecks/master/Dockerfile",
+    "https://raw.githubusercontent.com/healthchecks/healthchecks/HEAD/LICENSE",
+    "https://github.com/linuxserver/docker-healthchecks/tree/24257764e9e06a04795dc75e326baa100567cbf8"
+  ],
+  "notes": [],
+  "setupSteps": [
+    "Mit SUPERUSER_EMAIL und dem generierten SUPERUSER_PASSWORD anmelden.",
+    "Für Jobs eigene Ping-URLs anlegen und gegebenenfalls SMTP konfigurieren."
+  ],
+  "mcp": {
+    "status": "api-adapter",
+    "description": "HTTP-API und einzelne Ping-URLs; einen eigenen Projekt-API-Schlüssel verwenden.",
+    "sourceUrls": [
+      "https://healthchecks.io/docs/api/"
+    ]
+  },
+  "verifiedImages": [
+    "lscr.io/linuxserver/healthchecks:latest"
+  ],
+  "provenance": "Originales KI-Unit-Rezept; keine Laufzeitabnahme in einem Cluster.",
+  "readiness": "native-template",
+  "oneClickScope": "Vollständiges natives Stack-Rezept. Konten, eigene Inhalte und gegebenenfalls Zielsysteme werden in der App eingerichtet.",
+  "runtimeTested": false,
+  "applicationLicense": "BSD-3-Clause",
+  "applicationSource": "https://github.com/healthchecks/healthchecks",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "entryKind": "application",
+  "licenseEvidence": {
+    "url": "https://raw.githubusercontent.com/healthchecks/healthchecks/HEAD/LICENSE",
+    "review": "Primäre Anwendungslizenz und Herkunft der App im LinuxServer-Dockerfile geprüft; Paketbasis besitzt zusätzliche eigene Lizenzen."
+  }
+}

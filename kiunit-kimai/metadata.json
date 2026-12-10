@@ -1,0 +1,22 @@
+{
+  "license": "AGPL-3.0",
+  "sourceUrls": [
+    "https://github.com/kimai/kimai",
+    "https://www.kimai.org/documentation/docker.html"
+  ],
+  "notes": [],
+  "setupSteps": [
+    "Mit Benutzer admin und dem generierten ADMINPASS anmelden."
+  ],
+  "mcp": {
+    "status": "api-adapter",
+    "description": "Kimai REST-API mit eigenem API-Token; konkrete Rechte des Benutzers gelten.",
+    "sourceUrls": [
+      "https://www.kimai.org/documentation/rest-api.html"
+    ]
+  },
+  "verifiedImages": [],
+  "provenance": "Originales KI-Unit-Rezept; keine Laufzeitabnahme in einem Cluster.",
+  "readiness": "native-template",
+  "oneClickScope": "Stack-Bereitstellung nach Admin-Konfiguration; App-Ersteinrichtung siehe README."
+}

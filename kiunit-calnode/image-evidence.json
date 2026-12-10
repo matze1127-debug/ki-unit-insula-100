@@ -1,0 +1,80 @@
+{
+  "ghcr.io/calnode/calnode:0.12.0@sha256:fb3662462ec559bdb4e986621c77e7d3a0cac64d9ed104fb5116b8a91b638eac": {
+    "reference": "ghcr.io/calnode/calnode:0.12.0",
+    "pinned": "ghcr.io/calnode/calnode:0.12.0@sha256:fb3662462ec559bdb4e986621c77e7d3a0cac64d9ed104fb5116b8a91b638eac",
+    "digest": "sha256:fb3662462ec559bdb4e986621c77e7d3a0cac64d9ed104fb5116b8a91b638eac",
+    "architectures": [
+      "amd64",
+      "arm64"
+    ],
+    "imageLayers": [
+      {
+        "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+        "digest": "sha256:7b229517ed222597277036d94892173207d01a731ab3a88eeb1de2e963a2c788",
+        "size": 3853109
+      },
+      {
+        "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+        "digest": "sha256:48b9f6ee6f6f4bfc3fa7230c8209781f90bec1520ce990064644cb2e13b2a942",
+        "size": 412053
+      },
+      {
+        "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+        "digest": "sha256:b6bc0988c2cf6ac6caeb8605ed2eef23a5037d2a09130783e0d45685ed128357",
+        "size": 9835617
+      },
+      {
+        "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+        "digest": "sha256:fb642d302bfb2e9652649afb1d675877e600230b82263a4604456a452f1a42d6",
+        "size": 9824712
+      },
+      {
+        "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+        "digest": "sha256:672239022d1a9715ac27616131edd0cc7ad395161f6d3c31963cf1c5e1201463",
+        "size": 555
+      },
+      {
+        "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+        "digest": "sha256:22ff4b5d223672c99ae366848f53642df9be27129e9b1be3eb76845aa6225377",
+        "size": 484
+      },
+      {
+        "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+        "digest": "sha256:56c541bd91ae65ca36981cd196f4e7705db6dca0b91be9ffc72b0fabefd92ffb",
+        "size": 485
+      }
+    ],
+    "configDigest": "sha256:d9bb8bb16e9aa50742638e5a6105f6374b1ac40718029d55c5e85f7e8769eac7",
+    "checkedAt": "2026-12-04T13:45:55.804766+00:00",
+    "method": "OCI registry manifest and image config, no execution",
+    "config": {
+      "Entrypoint": [
+        "/entrypoint.sh"
+      ],
+      "Cmd": null,
+      "User": null,
+      "WorkingDir": "/",
+      "ExposedPorts": {
+        "3000/tcp": {}
+      },
+      "Volumes": null,
+      "Labels": {
+        "org.opencontainers.image.created": "2026-10-29T20:57:23.160Z",
+        "org.opencontainers.image.description": "Lean, self-hostable Calendly & Cal.com alternative — a single Go binary + SQLite, API-first and MCP-native. Apache-2.0.",
+        "org.opencontainers.image.licenses": "Apache-2.0",
+        "org.opencontainers.image.revision": "c7b3e56778075d9ceda7fcbf3272f7dbe3bf33ae",
+        "org.opencontainers.image.source": "https://github.com/Calnode/calnode",
+        "org.opencontainers.image.title": "calnode",
+        "org.opencontainers.image.url": "https://github.com/Calnode/calnode",
+        "org.opencontainers.image.version": "0.12.0"
+      },
+      "Env": [
+        "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+        "PORT=3000",
+        "DATABASE_URL=sqlite:///data/calnode.db"
+      ],
+      "Shell": null,
+      "Healthcheck": null
+    }
+  }
+}

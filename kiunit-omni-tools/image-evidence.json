@@ -1,0 +1,109 @@
+{
+  "iib0011/omni-tools:latest@sha256:99e21d937dbe5ff86f00ac06ce17b5507a81911fa8d781f9b244b4067350e1a7": {
+    "reference": "iib0011/omni-tools:latest",
+    "pinned": "iib0011/omni-tools:latest@sha256:99e21d937dbe5ff86f00ac06ce17b5507a81911fa8d781f9b244b4067350e1a7",
+    "digest": "sha256:99e21d937dbe5ff86f00ac06ce17b5507a81911fa8d781f9b244b4067350e1a7",
+    "architectures": [
+      "amd64",
+      "arm64"
+    ],
+    "imageLayers": [
+      {
+        "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+        "digest": "sha256:7b229517ed222597277036d94892173207d01a731ab3a88eeb1de2e963a2c788",
+        "size": 3853109
+      },
+      {
+        "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+        "digest": "sha256:12b85cff06fd7d383d36a9c96503fe049c9d4bf3dfda5cbb9ffa6ae99b9c07a6",
+        "size": 1939848
+      },
+      {
+        "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+        "digest": "sha256:657023555a2a19dc6036468198bb350d2c7feaac7f2d0a3901b4dd3cb25e40c5",
+        "size": 629
+      },
+      {
+        "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+        "digest": "sha256:7cc330898115ce55acccb0cc1e7dd091df4410c8c5f3c540710ee0ac689f5fcb",
+        "size": 964
+      },
+      {
+        "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+        "digest": "sha256:26185d08a3ec318dd85a6c9f2172e714ec13cececd7f33c533b40b1689f9fedb",
+        "size": 404
+      },
+      {
+        "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+        "digest": "sha256:2ec5fb117ffa9a78b15fb6a78745ffc569c8da0aee9f36ace4cd67a44b1fef79",
+        "size": 1210
+      },
+      {
+        "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+        "digest": "sha256:9b0f7dfe35b2711a17f60dadd6d4035dc0cdee152538cc5c0987029e94679548",
+        "size": 1398
+      },
+      {
+        "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+        "digest": "sha256:b9b388a21ecfde6ac80505f23f527146a2129dfb104e79b029bbd00d4cc1a919",
+        "size": 20531692
+      },
+      {
+        "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+        "digest": "sha256:0a02a32bbdd9e0cfb6a6e6a73a3f2a910cc35493c0bdda220b7234eb9c8afb12",
+        "size": 13513488
+      },
+      {
+        "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+        "digest": "sha256:9f2dbddc62b21121fe50fafa54c69c4115225aabeee0f16beb9c4bd140c3fd85",
+        "size": 1183
+      },
+      {
+        "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+        "digest": "sha256:5d1470f4c3743393e2c2e65d877975c7e9a33681b46c167bf9e97cd2b9247ac4",
+        "size": 625
+      }
+    ],
+    "configDigest": "sha256:be2829c75dcdd42cf69e93e21c789918439d7398dae4a9733257baf52f793b9b",
+    "checkedAt": "2026-12-04T13:47:27.956569+00:00",
+    "method": "OCI registry manifest and image config, no execution",
+    "config": {
+      "Entrypoint": [
+        "/docker-entrypoint.sh"
+      ],
+      "Cmd": [
+        "nginx",
+        "-g",
+        "daemon off;"
+      ],
+      "User": null,
+      "WorkingDir": "/",
+      "ExposedPorts": {
+        "80/tcp": {}
+      },
+      "Volumes": null,
+      "Labels": {
+        "maintainer": "NGINX Docker Maintainers <docker-maint@nginx.com>",
+        "org.opencontainers.image.created": "2026-10-24T12:16:49.987Z",
+        "org.opencontainers.image.description": "Self-hosted collection of powerful web-based tools for everyday tasks. No ads, no tracking, just fast, accessible utilities right from your browser!",
+        "org.opencontainers.image.licenses": "MIT",
+        "org.opencontainers.image.revision": "9244e02923d99cde143ddd5b8d761d9ed0997da4",
+        "org.opencontainers.image.source": "https://github.com/iib0011/omni-tools",
+        "org.opencontainers.image.title": "omni-tools",
+        "org.opencontainers.image.url": "https://github.com/iib0011/omni-tools",
+        "org.opencontainers.image.version": "latest"
+      },
+      "Env": [
+        "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+        "NGINX_VERSION=1.31.8",
+        "PKG_RELEASE=1",
+        "DYNPKG_RELEASE=1",
+        "NJS_VERSION=1.0.2",
+        "NJS_RELEASE=1",
+        "ACME_VERSION=0.4.1"
+      ],
+      "Shell": null,
+      "Healthcheck": null
+    }
+  }
+}

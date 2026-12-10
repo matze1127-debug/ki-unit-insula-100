@@ -1,0 +1,163 @@
+{
+  "public.ecr.aws/zinclabs/openobserve:v0.70.0@sha256:fb3d917825fbbecae0ef041465394127a45cf98e9c41c558e0cd45b23f055453": {
+    "reference": "public.ecr.aws/zinclabs/openobserve:v0.70.0",
+    "pinned": "public.ecr.aws/zinclabs/openobserve:v0.70.0@sha256:fb3d917825fbbecae0ef041465394127a45cf98e9c41c558e0cd45b23f055453",
+    "digest": "sha256:fb3d917825fbbecae0ef041465394127a45cf98e9c41c558e0cd45b23f055453",
+    "architectures": [
+      "amd64",
+      "arm64"
+    ],
+    "imageLayers": [
+      {
+        "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+        "size": 86371,
+        "digest": "sha256:0287e1e50cbcecf8da36ece8d03c3e705bb22b5820b30a3a692933062c5d8aef"
+      },
+      {
+        "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+        "size": 12777,
+        "digest": "sha256:5b3013706a463509f05fabda3a5f854b1c5f3429561cf9374db6e6681da5493f"
+      },
+      {
+        "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+        "size": 290766,
+        "digest": "sha256:7f3244d399e3aa6d6587c77141bdee7e70c96e127afb61e3c8c0efe8894553fc"
+      },
+      {
+        "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+        "size": 259256,
+        "digest": "sha256:8eb4817bf565d996c8e4bd028f68f53b5e1a4c399c7c7b83fc2f1d4379bbcec3"
+      },
+      {
+        "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+        "size": 31908,
+        "digest": "sha256:9d2753d762cc58b055d94d102989775221df5156b7bec5861353454c308ad197"
+      },
+      {
+        "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+        "size": 75,
+        "digest": "sha256:0f8b424aa0b96c1c388a5fd4d90735604459256336853082afb61733438872b5"
+      },
+      {
+        "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+        "size": 193,
+        "digest": "sha256:d557676654e572af3e3173c90e7874644207fda32cd87e9d3d66b5d7b98a7b21"
+      },
+      {
+        "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+        "size": 130,
+        "digest": "sha256:d82bc7a76a838c9a4a6025192429c2fed58f73742ef1fb9c8bb7b995fc3b7213"
+      },
+      {
+        "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+        "size": 168,
+        "digest": "sha256:68e4cd60e60fed4486d5b4b40b079e57781e828d93d80a7411e8760dcccfbbf7"
+      },
+      {
+        "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+        "size": 84,
+        "digest": "sha256:0783a66ae7492bb16937c7723c534e431404aa3ebbdcaaed65d264a95a266b9e"
+      },
+      {
+        "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+        "size": 358,
+        "digest": "sha256:efae86a3fb38e05e6e2584bc2f48534a0d82f8d9e9a4163d04885d5c65423105"
+      },
+      {
+        "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+        "size": 316,
+        "digest": "sha256:411e1c946a02ee44c9adc542515ae29ff58d65149a4a201cbd688297c9900ee4"
+      },
+      {
+        "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+        "size": 136427,
+        "digest": "sha256:77964957095d7872770920c8f55d28613e85f8e27aa0b157a440e0d635193fa9"
+      },
+      {
+        "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+        "size": 5212994,
+        "digest": "sha256:b610ff1658d2dbdc72fe51ff80e039fca6c679b75315f29bdc7dabc5b71c3644"
+      },
+      {
+        "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+        "size": 3150298,
+        "digest": "sha256:bcf75e11dd040827abdd50fe293edd75286d39cf0eda1878eb2015bd0144de7b"
+      },
+      {
+        "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+        "size": 383692,
+        "digest": "sha256:6c174cbb5f6c30cdb6fdb1ede6465d9f750f412cc722f81d2c43992d739eddcb"
+      },
+      {
+        "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+        "size": 98571,
+        "digest": "sha256:b62c759db193e3e169fc765b090b87fc148e6c05b555e4548d2cc081e7163dfc"
+      },
+      {
+        "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+        "size": 163434,
+        "digest": "sha256:80a6d6970a059efc9d5a25a2d65794491ed1f136bf8fd6a2203f8b5e1245e7a4"
+      },
+      {
+        "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+        "size": 928460,
+        "digest": "sha256:68f04394073ceed101bfbd3b6bcb9ce1a90ceec76d0d99e8247c615e02288692"
+      },
+      {
+        "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+        "size": 87022,
+        "digest": "sha256:78269c9827a382786d68d1ea4586fbbe4798e5dccce62e18121bfd778e51ba63"
+      },
+      {
+        "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+        "size": 51691,
+        "digest": "sha256:29e9d2040d07f299748fe4adb38fe610ac6cd1191782fc1a482e2ffb4725c072"
+      },
+      {
+        "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+        "size": 111666054,
+        "digest": "sha256:819527f8cf6665128c953cad5faf1693abb9cbda437b2d137d3f20f9e4b25278"
+      },
+      {
+        "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+        "size": 103047,
+        "digest": "sha256:eb7918d6431a1873683617ff2eb410d79284921af0b5b539996ed816cfb86ace"
+      },
+      {
+        "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+        "size": 63694,
+        "digest": "sha256:8731781f7f2c872179aaca7dad0030ae104a5d7cc8a1557a2edd3e0439d613fb"
+      },
+      {
+        "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+        "size": 32940,
+        "digest": "sha256:c360e764419863e03cf625f9e62dd948011430f335b0228c37f0af446543597a"
+      },
+      {
+        "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+        "size": 142,
+        "digest": "sha256:daf4d2907c5df110633f1a66e1225f89fbcecb65bbe1dd50c20d8ec7026a31de"
+      }
+    ],
+    "configDigest": "sha256:e15fe174085e62547e5c07e6267df523920290ecbcff741529aa5fbf8c77ff71",
+    "checkedAt": "2026-12-04T13:48:31.048281+00:00",
+    "method": "OCI registry manifest and image config, no execution",
+    "config": {
+      "Entrypoint": null,
+      "Cmd": [
+        "/openobserve"
+      ],
+      "User": "0",
+      "WorkingDir": "/",
+      "ExposedPorts": null,
+      "Volumes": null,
+      "Labels": null,
+      "Env": [
+        "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+        "SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt"
+      ],
+      "Shell": null,
+      "Healthcheck": null
+    }
+  }
+}

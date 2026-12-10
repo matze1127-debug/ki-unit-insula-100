@@ -1,0 +1,9 @@
+{
+  "name": "Moodle LMS",
+  "license": "GPL-3.0",
+  "containerSource": "https://github.com/erseco/alpine-moodle",
+  "source": "https://github.com/moodle/moodle",
+  "status": "native-prepared-runtime-unverified",
+  "category": "E-Learning",
+  "runtimeVerified": false
+}

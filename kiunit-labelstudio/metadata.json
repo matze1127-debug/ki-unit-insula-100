@@ -1,0 +1,52 @@
+{
+  "license": "Apache-2.0",
+  "licenseUrl": "https://raw.githubusercontent.com/HumanSignal/label-studio/HEAD/LICENSE",
+  "sourceUrls": [
+    "https://github.com/humansignal/label-studio",
+    "https://github.com/Dokploy/templates/blob/508eccf9ee1cca2067242bbd2133d8c92c13d152/blueprints/labelstudio/docker-compose.yml",
+    "https://raw.githubusercontent.com/HumanSignal/label-studio/HEAD/LICENSE"
+  ],
+  "notes": [
+    "Schema und native Insula-Vertragsregeln statisch geprüft; kein Container-/Cluster-Lauf.",
+    "Startprogramm aus dem öffentlich geprüften OCI-Image übernommen; Compose command wird als Argumentteil zum OCI Entrypoint abgebildet.",
+    "health_check ist Insula-Metadatum; es wird keine zusätzliche Kubernetes-Probe behauptet."
+  ],
+  "setupSteps": [
+    "Erforderliche Parameter vor dem Start ausfüllen.",
+    "Website/Domain in Insula zuordnen.",
+    "Ersteinrichtung in der Anwendung durchführen; danach Backup und Wiederherstellung prüfen."
+  ],
+  "mcp": {
+    "status": "unreviewed",
+    "description": "Kein MCP-Server in diesem Anwendungsmanifest enthalten.",
+    "sourceUrls": []
+  },
+  "readiness": "native-template",
+  "runtimeTested": false,
+  "oneClickScope": "Vollständige native Stack-Vorlage; Pflichtparameter und App-Ersteinrichtung bleiben anwendungsspezifisch.",
+  "provenance": "Aus überprüftem Compose-Rezept übersetzt; keine Laufzeitabnahme in einem Cluster.",
+  "recipeLicense": "MIT",
+  "templateLicense": "MIT",
+  "recipeAttribution": "Dokploy contributors",
+  "recipeCommit": "508eccf9ee1cca2067242bbd2133d8c92c13d152",
+  "metadataAttribution": "Dokploy contributors (MIT)",
+  "conversion": {
+    "provider": "dokploy",
+    "source": "https://github.com/Dokploy/templates/blob/508eccf9ee1cca2067242bbd2133d8c92c13d152/blueprints/labelstudio/docker-compose.yml",
+    "sha256": "912becefe5e9da603aec20da45eb4e26f4d21526a869f481cee02dc9d1921226",
+    "nativePlatformCommit": "66f7b20224e30354e89a50aacb0e191942dfbfef",
+    "volumeReview": {
+      "volumePaths": {
+        "/label-studio/data": {
+          "strategy": "empty-directory-compatible",
+          "source": "https://raw.githubusercontent.com/humansignal/label-studio/HEAD/README.md",
+          "sourceSha256": "40700321776602f0ee8e84bb1bc54eaa3a526dba95aa44658e2a1ee48bbcbd16",
+          "reason": "Offizieller Docker-Aufruf bindet $(pwd)/mydata nach /label-studio/data ein; Erstinitialisierung liegt in der Anwendung."
+        }
+      },
+      "reviewedAt": "2026-12-04",
+      "runtimeTested": false
+    },
+    "entrypointVerified": true
+  }
+}

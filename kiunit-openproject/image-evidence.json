@@ -1,0 +1,42 @@
+{
+  "reference": "openproject/openproject:17-slim",
+  "pinned": "openproject/openproject:17-slim@sha256:ab00f7b66207ba98b92f8d02a420e1003bb08c74ca5f698ac5b4e79d9d5910ea",
+  "digest": "sha256:ab00f7b66207ba98b92f8d02a420e1003bb08c74ca5f698ac5b4e79d9d5910ea",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "checkedAt": "2026-12-04T13:38:25.548518+00:00",
+  "method": "OCI registry manifest and image config, no execution",
+  "config": {
+    "Entrypoint": [
+      "./docker/prod/entrypoint-slim.sh"
+    ],
+    "Cmd": [
+      "./docker/prod/web"
+    ],
+    "User": "app",
+    "WorkingDir": "/app",
+    "ExposedPorts": {
+      "8080/tcp": {}
+    },
+    "Volumes": {
+      "/var/openproject/assets": {}
+    },
+    "Labels": {
+      "io.artifacthub.package.logo-url": "https://raw.githubusercontent.com/opf/openproject/refs/heads/dev/docker/prod/logo.png",
+      "io.artifacthub.package.readme-url": "https://raw.githubusercontent.com/opf/openproject/refs/heads/dev/docker/prod/README.md",
+      "maintainer": "operations@openproject.com",
+      "org.opencontainers.image.created": "2026-12-03T07:54:20.867Z",
+      "org.opencontainers.image.description": "A repository to continuously generate custom docker images of OpenProject",
+      "org.opencontainers.image.documentation": "https://www.openproject.org/docs/installation-and-operations/installation/",
+      "org.opencontainers.image.licenses": "",
+      "org.opencontainers.image.revision": "cfef44776ebd434bb4b2c8c5793c7840899adf96",
+      "org.opencontainers.image.source": "https://github.com/opf/openproject",
+      "org.opencontainers.image.title": "openproject-flavours",
+      "org.opencontainers.image.url": "https://github.com/opf/openproject-flavours",
+      "org.opencontainers.image.vendor": "OpenProject GmbH",
+      "org.opencontainers.image.version": "17.9.10"
+    }
+  }
+}

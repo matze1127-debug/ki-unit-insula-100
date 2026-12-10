@@ -1,0 +1,117 @@
+{
+  "license": "MIT",
+  "sourceUrls": [
+    "https://github.com/clusterzx/paperless-ai",
+    "https://github.com/clusterzx/paperless-ai/blob/main/.env.example",
+    "https://github.com/clusterzx/paperless-ai/blob/main/docker-compose.yml"
+  ],
+  "notes": [
+    "Dies ist ein eigenständiges KI-Zusatzmodul; Paperless-ngx und Ollama werden nicht als versteckte Duplikate mitgezählt.",
+    "Gesetzte Modell-/Paperless-Umgebungswerte überschreiben die gespeicherten App-Einstellungen."
+  ],
+  "setupSteps": [
+    "Eine vorhandene Paperless-ngx-Instanz samt berechtigtem API-Token und den lokalen Ollama-Endpunkt im Angebot hinterlegen.",
+    "Portalzugang öffnen und den geschützten Einrichtungsdialog abschließen; Verarbeitungsregeln vor dem ersten automatischen Lauf prüfen."
+  ],
+  "mcp": {
+    "status": "api-adapter",
+    "description": "Verwendet die Paperless-ngx-API. Der vorhandene Paperless-MCP-/OpenAPI-Adapter kann die Dokumentenbasis separat für Hermes erschließen.",
+    "sourceUrls": []
+  },
+  "verifiedImages": [
+    "caddy:2-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0",
+    "clusterzx/paperless-ai:latest@sha256:465869dd1a2803cbae9da8f383d903c2a4f30fcebffc470abbfdd612ecae9359"
+  ],
+  "imageEvidence": [
+    {
+      "reference": "caddy:2-alpine",
+      "pinned": "caddy:2-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0",
+      "digest": "sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0",
+      "architectures": [
+        "amd64",
+        "arm",
+        "arm64",
+        "ppc64le",
+        "riscv64",
+        "s390x"
+      ],
+      "checkedAt": "2026-12-04T13:43:01.160391+00:00",
+      "method": "OCI registry manifest and image config, no execution",
+      "config": {
+        "Entrypoint": null,
+        "Cmd": [
+          "caddy",
+          "run",
+          "--config",
+          "/etc/caddy/Caddyfile",
+          "--adapter",
+          "caddyfile"
+        ],
+        "User": null,
+        "WorkingDir": "/srv",
+        "ExposedPorts": {
+          "2019/tcp": {},
+          "443/tcp": {},
+          "443/udp": {},
+          "80/tcp": {}
+        },
+        "Volumes": null,
+        "Labels": {
+          "org.opencontainers.image.description": "a powerful, enterprise-ready, open source web server with automatic HTTPS written in Go",
+          "org.opencontainers.image.documentation": "https://caddyserver.com/docs",
+          "org.opencontainers.image.licenses": "Apache-2.0",
+          "org.opencontainers.image.source": "https://github.com/caddyserver/caddy-docker",
+          "org.opencontainers.image.title": "Caddy",
+          "org.opencontainers.image.url": "https://caddyserver.com",
+          "org.opencontainers.image.vendor": "Light Code Labs",
+          "org.opencontainers.image.version": "v2.11.9"
+        }
+      }
+    },
+    {
+      "reference": "clusterzx/paperless-ai:latest",
+      "pinned": "clusterzx/paperless-ai:latest@sha256:465869dd1a2803cbae9da8f383d903c2a4f30fcebffc470abbfdd612ecae9359",
+      "digest": "sha256:465869dd1a2803cbae9da8f383d903c2a4f30fcebffc470abbfdd612ecae9359",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "checkedAt": "2026-12-04T13:43:01.295786+00:00",
+      "method": "OCI registry manifest and image config, no execution",
+      "config": {
+        "Entrypoint": [
+          "docker-entrypoint.sh"
+        ],
+        "Cmd": [
+          "node",
+          "dist/server/index.js"
+        ],
+        "User": null,
+        "WorkingDir": "/app",
+        "ExposedPorts": {
+          "3000/tcp": {}
+        },
+        "Volumes": {
+          "/app/data": {}
+        },
+        "Labels": {
+          "org.opencontainers.image.created": "2026-12-04T12:28:49.972Z",
+          "org.opencontainers.image.description": "AI companion for Paperless-ngx OR it's own document managment system: automatically titles, tags and files your documents, reads bad scans with local OCR (PaddleOCR, CPU/GPU) and answers questions about your whole archive with cited sources. Works with OpenAI, Claude, Ollama (fully local), Azure and any OpenAI-compatible API.",
+          "org.opencontainers.image.licenses": "MIT",
+          "org.opencontainers.image.revision": "bffaf7ea3eb323d4e3fc6e644a989dd6f4bffac1",
+          "org.opencontainers.image.source": "https://github.com/clusterzx/paperless-ai",
+          "org.opencontainers.image.title": "paperless-ai",
+          "org.opencontainers.image.url": "https://github.com/clusterzx/paperless-ai",
+          "org.opencontainers.image.version": "4.9.1"
+        }
+      }
+    }
+  ],
+  "pinnedPackages": [],
+  "entryKind": "application",
+  "readiness": "native-template",
+  "standardApprovalEligible": true,
+  "runtimeTested": false,
+  "provenance": "Originales Insula-Rezept auf Grundlage der aufgeführten Primärquellen; OCI-Manifeste und Imagekonfigurationen gelesen.",
+  "oneClickScope": "Vollständiger aufgeführter Stack; Modell-/Datenquellen und individuelle App-Ersteinrichtung werden ausdrücklich genannt."
+}

@@ -1,0 +1,46 @@
+{
+  "license": "GPL-2.0-or-later",
+  "sourceUrls": [
+    "https://filezilla-project.org/",
+    "https://docs.linuxserver.io/images/docker-filezilla/",
+    "https://raw.githubusercontent.com/linuxserver/docker-filezilla/master/Dockerfile",
+    "https://github.com/linuxserver/docker-filezilla/tree/b8ea8b23bdf30d6dfa38af8e89af5c8d80664597"
+  ],
+  "notes": [
+    "Eine Instanz stellt eine gemeinsame Desktop-Sitzung bereit. Für getrennte Arbeitsplätze eigene Instanzen verwenden.",
+    "HTTPS und WebSocket-Weiterleitung über Insula sind erforderlich. Der Browserzugang ist mit dem generierten Passwort geschützt.",
+    "LinuxServer empfiehlt 1 GiB Shared Memory. Das geprüfte native Insula-Format besitzt kein shm_size- beziehungsweise tmpfs-Feld; größere Dateien und gleichzeitige Arbeit benötigen eine Prüfung der Plattformressourcen.",
+    "Die s6-Initialisierung des Images startet als Root und startet die Anwendung anschließend unter PUID/PGID. Es werden weder Host-Dateien noch Docker-Socket, zusätzliche Capabilities oder GPU-Geräte eingebunden.",
+    "Die genannte Anwendung ist Open Source. Zusätzliche Distribution-, Firmware-, Schrift- oder Codec-Pakete im Basisimage haben eigene Lizenzen; dies ist keine Zusicherung einer ausschließlich freien Image-SBOM."
+  ],
+  "setupSteps": [
+    "HTTPS-Website im Deployment zuordnen.",
+    "Mit CUSTOM_USER und dem von Insula generierten PASSWORD anmelden.",
+    "Arbeitsdateien im persistenten /config-Profil beziehungsweise dem ausdrücklich angebotenen Datenordner speichern."
+  ],
+  "mcp": {
+    "status": "file-workflow",
+    "description": "Dateien können über einen ausdrücklich freigegebenen Ordner mit dem Dateisystem-MCP ausgetauscht werden. Das ist keine installierte Fernsteuerung der Desktop-Oberfläche.",
+    "sourceUrls": [
+      "https://github.com/modelcontextprotocol/servers/tree/main/src/filesystem"
+    ]
+  },
+  "verifiedImages": [
+    "lscr.io/linuxserver/filezilla:latest"
+  ],
+  "provenance": "Originales KI-Unit-Rezept; keine Laufzeitabnahme in einem Cluster.",
+  "readiness": "native-template",
+  "oneClickScope": "Vollständiges natives Stack-Rezept. Konten, eigene Inhalte und gegebenenfalls Zielsysteme werden in der App eingerichtet.",
+  "runtimeTested": false,
+  "applicationLicense": "GPL-2.0-or-later",
+  "applicationSource": "https://filezilla-project.org/",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "entryKind": "desktop-application",
+  "licenseEvidence": {
+    "url": "https://filezilla-project.org/",
+    "review": "Primäre Anwendungslizenz und Herkunft der App im LinuxServer-Dockerfile geprüft; Paketbasis besitzt zusätzliche eigene Lizenzen."
+  }
+}

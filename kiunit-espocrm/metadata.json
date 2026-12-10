@@ -1,0 +1,23 @@
+{
+  "license": "AGPL-3.0",
+  "sourceUrls": [
+    "https://github.com/espocrm/espocrm",
+    "https://docs.espocrm.com/administration/docker/installation/"
+  ],
+  "notes": [],
+  "setupSteps": [
+    "Mit dem generierten Administratorzugang anmelden.",
+    "Für Hermes einen separaten API-Benutzer mit passenden Rollen anlegen."
+  ],
+  "mcp": {
+    "status": "api-adapter",
+    "description": "REST-API mit API-Key eines separaten CRM-Benutzers.",
+    "sourceUrls": [
+      "https://docs.espocrm.com/development/api/"
+    ]
+  },
+  "verifiedImages": [],
+  "provenance": "Originales KI-Unit-Rezept; keine Laufzeitabnahme in einem Cluster.",
+  "readiness": "native-template",
+  "oneClickScope": "Stack-Bereitstellung nach Admin-Konfiguration; App-Ersteinrichtung siehe README."
+}

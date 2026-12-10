@@ -1,0 +1,117 @@
+{
+  "license": "MIT/Apache-2.0 laut Übergangslizenz des MCP-Projekts",
+  "sourceUrls": [
+    "https://github.com/modelcontextprotocol/servers/tree/main/src/filesystem",
+    "https://www.npmjs.com/package/@modelcontextprotocol/server-filesystem/v/2.4.1"
+  ],
+  "notes": [
+    "Nur das eigens zugewiesene PVC ist freigegeben. Keine Hostwurzel, kein Docker-Socket und kein fremdes App-Volume werden eingebunden.",
+    "Lesen und Schreiben sind innerhalb dieses Arbeitsverzeichnisses möglich; Datenzugriff bleibt auf den Deployment-Arbeitsbereich beschränkt."
+  ],
+  "setupSteps": [
+    "Hermes am authentifizierten /mcp-Endpunkt verbinden und mit dem bereitgestellten /workspace-Verzeichnis arbeiten."
+  ],
+  "mcp": {
+    "status": "official-server",
+    "description": "Offizieller MCP-Referenzserver für Dateisystemwerkzeuge; die HTTP-Variante verlangt ausdrücklich das feste erlaubte Verzeichnis /workspace.",
+    "endpoint": "/mcp",
+    "sourceUrls": [
+      "https://github.com/modelcontextprotocol/servers/tree/main/src/filesystem"
+    ],
+    "config": {
+      "url": "https://<App-Hostname>/mcp",
+      "headers": {
+        "Authorization": "Bearer <MCP_ACCESS_TOKEN>"
+      }
+    }
+  },
+  "verifiedImages": [
+    "caddy:2-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0",
+    "node:24-bookworm@sha256:cc20f01f0ea153efb1ec65804424f45637920784bba93874171d228c386fcb5f"
+  ],
+  "imageEvidence": [
+    {
+      "reference": "caddy:2-alpine",
+      "pinned": "caddy:2-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0",
+      "digest": "sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0",
+      "architectures": [
+        "amd64",
+        "arm",
+        "arm64",
+        "ppc64le",
+        "riscv64",
+        "s390x"
+      ],
+      "checkedAt": "2026-12-04T13:43:01.160391+00:00",
+      "method": "OCI registry manifest and image config, no execution",
+      "config": {
+        "Entrypoint": null,
+        "Cmd": [
+          "caddy",
+          "run",
+          "--config",
+          "/etc/caddy/Caddyfile",
+          "--adapter",
+          "caddyfile"
+        ],
+        "User": null,
+        "WorkingDir": "/srv",
+        "ExposedPorts": {
+          "2019/tcp": {},
+          "443/tcp": {},
+          "443/udp": {},
+          "80/tcp": {}
+        },
+        "Volumes": null,
+        "Labels": {
+          "org.opencontainers.image.description": "a powerful, enterprise-ready, open source web server with automatic HTTPS written in Go",
+          "org.opencontainers.image.documentation": "https://caddyserver.com/docs",
+          "org.opencontainers.image.licenses": "Apache-2.0",
+          "org.opencontainers.image.source": "https://github.com/caddyserver/caddy-docker",
+          "org.opencontainers.image.title": "Caddy",
+          "org.opencontainers.image.url": "https://caddyserver.com",
+          "org.opencontainers.image.vendor": "Light Code Labs",
+          "org.opencontainers.image.version": "v2.11.9"
+        }
+      }
+    },
+    {
+      "reference": "node:24-bookworm",
+      "pinned": "node:24-bookworm@sha256:cc20f01f0ea153efb1ec65804424f45637920784bba93874171d228c386fcb5f",
+      "digest": "sha256:cc20f01f0ea153efb1ec65804424f45637920784bba93874171d228c386fcb5f",
+      "architectures": [
+        "amd64",
+        "arm64",
+        "ppc64le"
+      ],
+      "checkedAt": "2026-12-04T13:44:10.688865+00:00",
+      "method": "OCI registry manifest and image config, no execution",
+      "config": {
+        "Entrypoint": [
+          "docker-entrypoint.sh"
+        ],
+        "Cmd": [
+          "node"
+        ],
+        "User": null,
+        "WorkingDir": null,
+        "ExposedPorts": null,
+        "Volumes": null,
+        "Labels": null
+      }
+    }
+  ],
+  "pinnedPackages": [
+    {
+      "manager": "npm",
+      "name": "@modelcontextprotocol/server-filesystem",
+      "version": "2.4.1"
+    }
+  ],
+  "entryKind": "mcp-connector",
+  "readiness": "native-template",
+  "standardApprovalEligible": true,
+  "runtimeTested": false,
+  "provenance": "Originales Insula-Rezept auf Grundlage der aufgeführten Primärquellen; OCI-Manifeste und Imagekonfigurationen gelesen.",
+  "oneClickScope": "Vollständiger aufgeführter Stack; Modell-/Datenquellen und individuelle App-Ersteinrichtung werden ausdrücklich genannt."
+}

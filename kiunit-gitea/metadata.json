@@ -1,0 +1,23 @@
+{
+  "license": "MIT",
+  "sourceUrls": [
+    "https://github.com/go-gitea/gitea",
+    "https://docs.gitea.com/installation/install-with-docker-rootless"
+  ],
+  "notes": [
+    "Dieses Profil bietet HTTPS-Git; kein zusätzlicher SSH-Port.",
+    "Ersteinrichtung abschließen und danach öffentliche Registrierung deaktivieren."
+  ],
+  "setupSteps": [],
+  "mcp": {
+    "status": "official-server",
+    "description": "Offizieller Gitea MCP-Server mit persönlichem Access Token; Rechte je Repository begrenzen.",
+    "sourceUrls": [
+      "https://gitea.com/gitea/gitea-mcp"
+    ]
+  },
+  "verifiedImages": [],
+  "provenance": "Originales KI-Unit-Rezept; keine Laufzeitabnahme in einem Cluster.",
+  "readiness": "native-template",
+  "oneClickScope": "Stack-Bereitstellung nach Admin-Konfiguration; App-Ersteinrichtung siehe README."
+}

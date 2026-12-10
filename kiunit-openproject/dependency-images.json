@@ -1,0 +1,33 @@
+{
+  "memcached:1.6-alpine": {
+    "reference": "memcached:1.6-alpine",
+    "pinned": "memcached:1.6-alpine@sha256:084fb554292d1447bc2c68b80c2331b98834514f56c866bc21a61be3c2ee376d",
+    "digest": "sha256:084fb554292d1447bc2c68b80c2331b98834514f56c866bc21a61be3c2ee376d",
+    "architectures": [
+      "386",
+      "amd64",
+      "arm",
+      "arm64",
+      "ppc64le",
+      "riscv64",
+      "s390x"
+    ],
+    "checkedAt": "2026-12-04T13:42:28.452647+00:00",
+    "method": "OCI registry manifest and image config, no execution",
+    "config": {
+      "Entrypoint": [
+        "docker-entrypoint.sh"
+      ],
+      "Cmd": [
+        "memcached"
+      ],
+      "User": "memcache",
+      "WorkingDir": "/",
+      "ExposedPorts": {
+        "11211/tcp": {}
+      },
+      "Volumes": null,
+      "Labels": null
+    }
+  }
+}

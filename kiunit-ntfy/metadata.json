@@ -1,0 +1,41 @@
+{
+  "license": "Apache-2.0",
+  "licenseUrl": "https://raw.githubusercontent.com/binwiederhier/ntfy/HEAD/LICENSE",
+  "sourceUrls": [
+    "https://github.com/binwiederhier/ntfy",
+    "https://github.com/runtipi/runtipi-appstore/blob/59bfa921600df08e6737cdf45e58f0639b195cee/apps/ntfy/docker-compose.yml",
+    "https://raw.githubusercontent.com/binwiederhier/ntfy/HEAD/LICENSE"
+  ],
+  "notes": [
+    "Schema und native Insula-Vertragsregeln statisch geprüft; kein Container-/Cluster-Lauf.",
+    "Startprogramm aus dem öffentlich geprüften OCI-Image übernommen; Compose command wird als Argumentteil zum OCI Entrypoint abgebildet.",
+    "health_check ist Insula-Metadatum; es wird keine zusätzliche Kubernetes-Probe behauptet."
+  ],
+  "setupSteps": [
+    "Erforderliche Parameter vor dem Start ausfüllen.",
+    "Website/Domain in Insula zuordnen.",
+    "Ersteinrichtung in der Anwendung durchführen; danach Backup und Wiederherstellung prüfen."
+  ],
+  "mcp": {
+    "status": "unreviewed",
+    "description": "Kein MCP-Server in diesem Anwendungsmanifest enthalten.",
+    "sourceUrls": []
+  },
+  "readiness": "native-template",
+  "runtimeTested": false,
+  "oneClickScope": "Vollständige native Stack-Vorlage; Pflichtparameter und App-Ersteinrichtung bleiben anwendungsspezifisch.",
+  "provenance": "Aus überprüftem Compose-Rezept übersetzt; keine Laufzeitabnahme in einem Cluster.",
+  "recipeLicense": "GPL-3.0",
+  "templateLicense": "GPL-3.0",
+  "recipeAttribution": "Runtipi appstore contributors",
+  "recipeCommit": "59bfa921600df08e6737cdf45e58f0639b195cee",
+  "metadataAttribution": "awesome-selfhosted contributors (CC-BY-SA-3.0)",
+  "conversion": {
+    "provider": "runtipi",
+    "source": "https://github.com/runtipi/runtipi-appstore/blob/59bfa921600df08e6737cdf45e58f0639b195cee/apps/ntfy/docker-compose.yml",
+    "sha256": "3555353a14d4481859481914f93eb5cc50f2bc245eb64d374a8a24b5d663e065",
+    "nativePlatformCommit": "66f7b20224e30354e89a50aacb0e191942dfbfef",
+    "volumeReview": {},
+    "entrypointVerified": true
+  }
+}

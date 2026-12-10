@@ -1,0 +1,39 @@
+{
+  "reference": "glpi/glpi:latest",
+  "pinned": "glpi/glpi:latest@sha256:6d553bd7d991ada792afde04bcd9ff8617f0483bc4c7dd87666e708dc5f501c2",
+  "digest": "sha256:6d553bd7d991ada792afde04bcd9ff8617f0483bc4c7dd87666e708dc5f501c2",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "checkedAt": "2026-12-04T13:38:25.548903+00:00",
+  "method": "OCI registry manifest and image config, no execution",
+  "config": {
+    "Entrypoint": [
+      "/opt/glpi/entrypoint.sh"
+    ],
+    "Cmd": [
+      "/usr/bin/supervisord",
+      "-c",
+      "/etc/supervisor/supervisord.conf"
+    ],
+    "User": "www-data",
+    "WorkingDir": "/var/www/glpi",
+    "ExposedPorts": {
+      "80/tcp": {}
+    },
+    "Volumes": {
+      "/var/glpi": {}
+    },
+    "Labels": {
+      "org.opencontainers.image.created": "2026-12-02T11:05:17.203Z",
+      "org.opencontainers.image.description": "GLPI is a Free Asset and IT Management Software package, Data center management, ITIL Service Desk, licenses tracking and software auditing.",
+      "org.opencontainers.image.licenses": "GPL-3.0",
+      "org.opencontainers.image.revision": "c92e56d5471c544203473544e9c1b163137c7224",
+      "org.opencontainers.image.source": "https://github.com/glpi-project/glpi",
+      "org.opencontainers.image.title": "glpi",
+      "org.opencontainers.image.url": "https://github.com/glpi-project/glpi",
+      "org.opencontainers.image.version": "12.0.3"
+    }
+  }
+}

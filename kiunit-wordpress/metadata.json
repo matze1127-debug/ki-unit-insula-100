@@ -1,0 +1,20 @@
+{
+  "license": "GPL-2.0",
+  "sourceUrls": [
+    "https://github.com/WordPress/WordPress",
+    "https://hub.docker.com/_/wordpress"
+  ],
+  "notes": [],
+  "setupSteps": [],
+  "mcp": {
+    "status": "official-server",
+    "description": "Offizieller WordPress MCP Adapter als zusätzliches Plugin; nur freigegebene Abilities bereitstellen.",
+    "sourceUrls": [
+      "https://github.com/WordPress/mcp-adapter"
+    ]
+  },
+  "verifiedImages": [],
+  "provenance": "Originales KI-Unit-Rezept; keine Laufzeitabnahme in einem Cluster.",
+  "readiness": "native-template",
+  "oneClickScope": "Stack-Bereitstellung nach Admin-Konfiguration; App-Ersteinrichtung siehe README."
+}

@@ -1,0 +1,122 @@
+{
+  "license": "MIT",
+  "sourceUrls": [
+    "https://github.com/langflow-ai/langflow",
+    "https://docs.langflow.org/deployment-docker",
+    "https://docs.langflow.org/api-keys-and-authentication"
+  ],
+  "notes": [],
+  "setupSteps": [
+    "Mit LANGFLOW_SUPERUSER und dem generierten LANGFLOW_SUPERUSER_PASSWORD anmelden.",
+    "Für den Workflow einen lokalen Ollama-/OpenAI-kompatiblen Modellknoten konfigurieren."
+  ],
+  "mcp": {
+    "status": "native",
+    "description": "Langflow veröffentlicht konfigurierte Flows als API beziehungsweise MCP. Flow und Auth/API-Key in Langflow auswählen; kein anonymes universelles Werkzeugset voreingestellt.",
+    "sourceUrls": [
+      "https://docs.langflow.org/mcp-server"
+    ]
+  },
+  "verifiedImages": [
+    "langflowai/langflow:latest@sha256:9d27b8a0020b9220185abf1d521213616d0aef8fae6cc79dafbcd0fa93fead9e",
+    "postgres:16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d"
+  ],
+  "imageEvidence": [
+    {
+      "reference": "langflowai/langflow:latest",
+      "pinned": "langflowai/langflow:latest@sha256:9d27b8a0020b9220185abf1d521213616d0aef8fae6cc79dafbcd0fa93fead9e",
+      "digest": "sha256:9d27b8a0020b9220185abf1d521213616d0aef8fae6cc79dafbcd0fa93fead9e",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "checkedAt": "2026-12-04T13:43:51.371766+00:00",
+      "method": "OCI registry manifest and image config, no execution",
+      "config": {
+        "Entrypoint": null,
+        "Cmd": [
+          "langflow",
+          "run"
+        ],
+        "User": "user",
+        "WorkingDir": "/app",
+        "ExposedPorts": {
+          "8080/tcp": {}
+        },
+        "Volumes": null,
+        "Labels": {
+          "architecture": "x86_64",
+          "build-date": "2026-11-21T04:22:18Z",
+          "com.redhat.component": "python-314-container",
+          "com.redhat.license_terms": "https://www.redhat.com/en/about/red-hat-end-user-license-agreements#UBI",
+          "cpe": "cpe:/o:redhat:enterprise_linux:10.3",
+          "description": "Python 3.14 available as container is a base platform for building and running various Python 3.14 applications and frameworks. Python is an easy to learn, powerful programming language. It has efficient high-level data structures and a simple but effective approach to object-oriented programming. Python's elegant syntax and dynamic typing, together with its interpreted nature, make it an ideal language for scripting and rapid application development in many areas on most platforms.",
+          "distribution-scope": "public",
+          "io.buildah.version": "1.45.0",
+          "io.buildpacks.stack.id": "com.redhat.stacks.ubi10-python-314-minimal",
+          "io.k8s.description": "Python 3.14 available as container is a base platform for building and running various Python 3.14 applications and frameworks. Python is an easy to learn, powerful programming language. It has efficient high-level data structures and a simple but effective approach to object-oriented programming. Python's elegant syntax and dynamic typing, together with its interpreted nature, make it an ideal language for scripting and rapid application development in many areas on most platforms.",
+          "io.k8s.display-name": "Python 3.14",
+          "io.openshift.expose-services": "8080:http",
+          "io.openshift.tags": "builder,python,python314,python-314,rh-python314",
+          "maintainer": "SoftwareCollections.org <sclorg@redhat.com>",
+          "name": "ubi10/python-314-minimal",
+          "org.opencontainers.image.authors": "[Langflow]",
+          "org.opencontainers.image.created": "2026-11-21T04:22:18Z",
+          "org.opencontainers.image.licenses": "MIT",
+          "org.opencontainers.image.revision": "75e540ac86a1ea3fc94afaba9cb177dcd78640c1",
+          "org.opencontainers.image.source": "https://github.com/langflow-ai/langflow",
+          "org.opencontainers.image.title": "langflow",
+          "org.opencontainers.image.url": "https://github.com/langflow-ai/langflow",
+          "release": "1795234906",
+          "summary": "Minimal platform for building and running Python 3.14 applications",
+          "url": "https://catalog.redhat.com/en/search?searchType=containers",
+          "usage": "s2i build https://github.com/sclorg/s2i-python-container.git --context-dir=3.14-minimal/test/setup-test-app/ ubi10/python-314-minimal python-sample-app",
+          "vcs-ref": "75e540ac86a1ea3fc94afaba9cb177dcd78640c1",
+          "vcs-type": "git",
+          "vendor": "Red Hat, Inc.",
+          "version": "10.3"
+        }
+      }
+    },
+    {
+      "reference": "postgres:16-alpine",
+      "pinned": "postgres:16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d",
+      "digest": "sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d",
+      "architectures": [
+        "386",
+        "amd64",
+        "arm",
+        "arm64",
+        "ppc64le",
+        "riscv64",
+        "s390x"
+      ],
+      "checkedAt": "2026-12-04T13:44:10.731909+00:00",
+      "method": "OCI registry manifest and image config, no execution",
+      "config": {
+        "Entrypoint": [
+          "docker-entrypoint.sh"
+        ],
+        "Cmd": [
+          "postgres"
+        ],
+        "User": null,
+        "WorkingDir": "/",
+        "ExposedPorts": {
+          "5432/tcp": {}
+        },
+        "Volumes": {
+          "/var/lib/postgresql/data": {}
+        },
+        "Labels": null
+      }
+    }
+  ],
+  "pinnedPackages": [],
+  "entryKind": "application",
+  "readiness": "native-template",
+  "standardApprovalEligible": true,
+  "runtimeTested": false,
+  "provenance": "Originales Insula-Rezept auf Grundlage der aufgeführten Primärquellen; OCI-Manifeste und Imagekonfigurationen gelesen.",
+  "oneClickScope": "Vollständiger aufgeführter Stack; Modell-/Datenquellen und individuelle App-Ersteinrichtung werden ausdrücklich genannt."
+}

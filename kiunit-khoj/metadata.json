@@ -1,0 +1,208 @@
+{
+  "license": "AGPL-3.0; Terrarium MIT; PostgreSQL/pgvector PostgreSQL-Lizenz; SearXNG AGPL-3.0",
+  "sourceUrls": [
+    "https://github.com/khoj-ai/khoj",
+    "https://github.com/khoj-ai/khoj/blob/master/docker-compose.yml",
+    "https://github.com/khoj-ai/terrarium",
+    "https://docs.ollama.com/api/openai-compatibility"
+  ],
+  "notes": [
+    "Der offizielle Anonymous-Modus wird ausschließlich hinter dem generierten Portalzugang verwendet: ein gemeinsamer Wissensarbeitsbereich je Deployment, keine behauptete Trennung einzelner Portalbenutzer.",
+    "PostgreSQL mit pgvector, interne SearXNG-Suche und Terrarium sind vollständig enthalten. Desktop-Computersteuerung und Docker-Socket bleiben ausgeschaltet.",
+    "Erste Embedding-/Modell-Downloads benötigen Netzwerk oder vorbereitete Caches. Externe Websuche benötigt Internet; vorhandene Dokumente können lokal verarbeitet werden."
+  ],
+  "setupSteps": [
+    "Lokalen Modellendpunkt, Modell-ID, öffentlichen Hostnamen und Administrator-E-Mail beim Bereitstellen setzen.",
+    "Mit dem generierten Portalzugang öffnen und Dokumente in den gemeinsamen Arbeitsbereich importieren.",
+    "Die interne Khoj-Administration verwendet KHOJ_ADMIN_EMAIL und das generierte KHOJ_ADMIN_PASSWORD."
+  ],
+  "mcp": {
+    "status": "api-adapter",
+    "description": "Khoj bietet eine eigene App-/Chat-API. Eine zusätzliche universelle MCP-Fassade wird nicht behauptet.",
+    "sourceUrls": []
+  },
+  "verifiedImages": [
+    "caddy:2-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0",
+    "ghcr.io/khoj-ai/khoj:latest@sha256:41aa881c957a035207c11da239dc436d0f8a0c6a72b372651c5a48e08127043a",
+    "pgvector/pgvector:pg15@sha256:e0b617fffc06dd37323ee99873c7a8683f19f1dce34633670262b0113ce32638",
+    "ghcr.io/khoj-ai/terrarium:latest@sha256:caf9356305daf9f7f4e4a63ef1ce3a72dc2c0190cb8fdfa4e0e837d2298f19ce",
+    "searxng/searxng:latest@sha256:a20a461d9fc6b6ac3715291d8aa2b180ba0ce479a0663cbe068a5ee95e77f7b9"
+  ],
+  "imageEvidence": [
+    {
+      "reference": "caddy:2-alpine",
+      "pinned": "caddy:2-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0",
+      "digest": "sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0",
+      "architectures": [
+        "amd64",
+        "arm",
+        "arm64",
+        "ppc64le",
+        "riscv64",
+        "s390x"
+      ],
+      "checkedAt": "2026-12-04T13:43:01.160391+00:00",
+      "method": "OCI registry manifest and image config, no execution",
+      "config": {
+        "Entrypoint": null,
+        "Cmd": [
+          "caddy",
+          "run",
+          "--config",
+          "/etc/caddy/Caddyfile",
+          "--adapter",
+          "caddyfile"
+        ],
+        "User": null,
+        "WorkingDir": "/srv",
+        "ExposedPorts": {
+          "2019/tcp": {},
+          "443/tcp": {},
+          "443/udp": {},
+          "80/tcp": {}
+        },
+        "Volumes": null,
+        "Labels": {
+          "org.opencontainers.image.description": "a powerful, enterprise-ready, open source web server with automatic HTTPS written in Go",
+          "org.opencontainers.image.documentation": "https://caddyserver.com/docs",
+          "org.opencontainers.image.licenses": "Apache-2.0",
+          "org.opencontainers.image.source": "https://github.com/caddyserver/caddy-docker",
+          "org.opencontainers.image.title": "Caddy",
+          "org.opencontainers.image.url": "https://caddyserver.com",
+          "org.opencontainers.image.vendor": "Light Code Labs",
+          "org.opencontainers.image.version": "v2.11.9"
+        }
+      }
+    },
+    {
+      "reference": "ghcr.io/khoj-ai/khoj:latest",
+      "pinned": "ghcr.io/khoj-ai/khoj:latest@sha256:41aa881c957a035207c11da239dc436d0f8a0c6a72b372651c5a48e08127043a",
+      "digest": "sha256:41aa881c957a035207c11da239dc436d0f8a0c6a72b372651c5a48e08127043a",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "checkedAt": "2026-12-04T13:43:31.982746+00:00",
+      "method": "OCI registry manifest and image config, no execution",
+      "config": {
+        "Entrypoint": [
+          "python3",
+          "src/khoj/main.py"
+        ],
+        "Cmd": null,
+        "User": null,
+        "WorkingDir": "/app",
+        "ExposedPorts": {
+          "42110/tcp": {}
+        },
+        "Volumes": null,
+        "Labels": {
+          "homepage": "https://khoj.dev",
+          "org.opencontainers.image.description": "Khoj AI - Your second brain powered by LLMs and Neural Search",
+          "org.opencontainers.image.ref.name": "ubuntu",
+          "org.opencontainers.image.source": "https://github.com/khoj-ai/khoj",
+          "org.opencontainers.image.version": "22.04",
+          "repository": "https://github.com/khoj-ai/khoj"
+        }
+      }
+    },
+    {
+      "reference": "searxng/searxng:latest",
+      "pinned": "searxng/searxng:latest@sha256:a20a461d9fc6b6ac3715291d8aa2b180ba0ce479a0663cbe068a5ee95e77f7b9",
+      "digest": "sha256:a20a461d9fc6b6ac3715291d8aa2b180ba0ce479a0663cbe068a5ee95e77f7b9",
+      "architectures": [
+        "amd64",
+        "arm",
+        "arm64"
+      ],
+      "checkedAt": "2026-12-04T13:44:17.136225+00:00",
+      "method": "OCI registry manifest and image config, no execution",
+      "config": {
+        "Entrypoint": [
+          "/usr/local/searxng/entrypoint.sh"
+        ],
+        "Cmd": null,
+        "User": null,
+        "WorkingDir": "/usr/local/searxng",
+        "ExposedPorts": {
+          "8080/tcp": {}
+        },
+        "Volumes": {
+          "/etc/searxng": {},
+          "/var/cache/searxng": {}
+        },
+        "Labels": {
+          "org.opencontainers.image.created": "2026-12-04T13:05:02Z",
+          "org.opencontainers.image.description": "SearXNG is a metasearch engine. Users are neither tracked nor profiled.",
+          "org.opencontainers.image.documentation": "https://docs.searxng.org/admin/installation-docker",
+          "org.opencontainers.image.licenses": "AGPL-3.0-or-later",
+          "org.opencontainers.image.revision": "e734a72f5e87de5ab424006fb40b745c93dc9bbe",
+          "org.opencontainers.image.source": "https://github.com/searxng/searxng",
+          "org.opencontainers.image.title": "SearXNG",
+          "org.opencontainers.image.url": "https://searxng.org",
+          "org.opencontainers.image.version": "2026.12.4-e734a72f5"
+        }
+      }
+    },
+    {
+      "reference": "pgvector/pgvector:pg15",
+      "pinned": "pgvector/pgvector:pg15@sha256:e0b617fffc06dd37323ee99873c7a8683f19f1dce34633670262b0113ce32638",
+      "digest": "sha256:e0b617fffc06dd37323ee99873c7a8683f19f1dce34633670262b0113ce32638",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "checkedAt": "2026-12-04T13:48:32.840541+00:00",
+      "method": "OCI registry manifest and image config, no execution",
+      "config": {
+        "Entrypoint": [
+          "docker-entrypoint.sh"
+        ],
+        "Cmd": [
+          "postgres"
+        ],
+        "User": null,
+        "WorkingDir": null,
+        "ExposedPorts": {
+          "5432/tcp": {}
+        },
+        "Volumes": {
+          "/var/lib/postgresql/data": {}
+        },
+        "Labels": null
+      }
+    },
+    {
+      "reference": "ghcr.io/khoj-ai/terrarium:latest",
+      "pinned": "ghcr.io/khoj-ai/terrarium:latest@sha256:caf9356305daf9f7f4e4a63ef1ce3a72dc2c0190cb8fdfa4e0e837d2298f19ce",
+      "digest": "sha256:caf9356305daf9f7f4e4a63ef1ce3a72dc2c0190cb8fdfa4e0e837d2298f19ce",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "checkedAt": "2026-12-04T13:52:48.279902+00:00",
+      "method": "OCI registry manifest and image config, no execution",
+      "config": {
+        "Entrypoint": [
+          "ts-node",
+          "src/index.ts"
+        ],
+        "Cmd": null,
+        "User": null,
+        "WorkingDir": "/usr/src/app",
+        "ExposedPorts": {
+          "8080/tcp": {}
+        },
+        "Volumes": null,
+        "Labels": null
+      }
+    }
+  ],
+  "pinnedPackages": [],
+  "entryKind": "application",
+  "readiness": "native-template",
+  "standardApprovalEligible": true,
+  "runtimeTested": false,
+  "provenance": "Originales Insula-Rezept auf Grundlage der aufgeführten Primärquellen; OCI-Manifeste und Imagekonfigurationen gelesen.",
+  "oneClickScope": "Vollständiger aufgeführter Stack; Modell-/Datenquellen und individuelle App-Ersteinrichtung werden ausdrücklich genannt."
+}

@@ -1,0 +1,116 @@
+{
+  "license": "Apache-2.0",
+  "sourceUrls": [
+    "https://tika.apache.org/",
+    "https://github.com/apache/tika-docker",
+    "https://cwiki.apache.org/confluence/display/TIKA/TikaServer"
+  ],
+  "notes": [
+    "Stateless Dokumentendienst; Ergebnisse speichert der aufrufende Client. Der generierte Token schützt eine REST-API, keinen MCP-Endpunkt."
+  ],
+  "setupSteps": [
+    "Dokumente an die Tika-HTTP-API des app-Service senden; Bearer-Token aus MCP_ACCESS_TOKEN verwenden."
+  ],
+  "mcp": {
+    "status": "api-adapter",
+    "description": "Tika REST-API für Inhalt und Metadaten; eigener MCP-Adapter ist nicht behauptet.",
+    "sourceUrls": []
+  },
+  "verifiedImages": [
+    "caddy:2-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0",
+    "apache/tika:latest-full@sha256:12a6b0332f1c047dc80489f336ca39fb2332e1810e75cc84e7b07a9b502c1cb0"
+  ],
+  "imageEvidence": [
+    {
+      "reference": "apache/tika:latest-full",
+      "pinned": "apache/tika:latest-full@sha256:12a6b0332f1c047dc80489f336ca39fb2332e1810e75cc84e7b07a9b502c1cb0",
+      "digest": "sha256:12a6b0332f1c047dc80489f336ca39fb2332e1810e75cc84e7b07a9b502c1cb0",
+      "architectures": [
+        "amd64",
+        "arm64",
+        "s390x"
+      ],
+      "checkedAt": "2026-12-04T13:43:01.203587+00:00",
+      "method": "OCI registry manifest and image config, no execution",
+      "config": {
+        "Entrypoint": [
+          "/bin/sh",
+          "-c",
+          "exec java -cp \"/opt/tika-server/*:/opt/tika-server/lib/*:/tika-extras/*\" org.apache.tika.server.core.TikaServerCli -h 0.0.0.0 $0 $@"
+        ],
+        "Cmd": null,
+        "User": "35002:35002",
+        "WorkingDir": "/opt/tika-server",
+        "ExposedPorts": {
+          "9998/tcp": {}
+        },
+        "Volumes": null,
+        "Labels": {
+          "maintainer": "Apache Tika Developers dev@tika.apache.org",
+          "org.opencontainers.image.created": "2026-10-25T14:40:05-04:00",
+          "org.opencontainers.image.description": "Apache Tika content detection and analysis server with OCR, fonts, and GDAL support",
+          "org.opencontainers.image.documentation": "https://tika.apache.org/",
+          "org.opencontainers.image.licenses": "Apache-2.0",
+          "org.opencontainers.image.revision": "91361891b61f6cc043a5ea81ced4867c17b93a9c",
+          "org.opencontainers.image.source": "https://github.com/apache/tika",
+          "org.opencontainers.image.title": "Apache Tika Server (full)",
+          "org.opencontainers.image.url": "https://hub.docker.com/r/apache/tika",
+          "org.opencontainers.image.vendor": "Apache Software Foundation",
+          "org.opencontainers.image.version": "4.2.0"
+        }
+      }
+    },
+    {
+      "reference": "caddy:2-alpine",
+      "pinned": "caddy:2-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0",
+      "digest": "sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0",
+      "architectures": [
+        "amd64",
+        "arm",
+        "arm64",
+        "ppc64le",
+        "riscv64",
+        "s390x"
+      ],
+      "checkedAt": "2026-12-04T13:43:01.160391+00:00",
+      "method": "OCI registry manifest and image config, no execution",
+      "config": {
+        "Entrypoint": null,
+        "Cmd": [
+          "caddy",
+          "run",
+          "--config",
+          "/etc/caddy/Caddyfile",
+          "--adapter",
+          "caddyfile"
+        ],
+        "User": null,
+        "WorkingDir": "/srv",
+        "ExposedPorts": {
+          "2019/tcp": {},
+          "443/tcp": {},
+          "443/udp": {},
+          "80/tcp": {}
+        },
+        "Volumes": null,
+        "Labels": {
+          "org.opencontainers.image.description": "a powerful, enterprise-ready, open source web server with automatic HTTPS written in Go",
+          "org.opencontainers.image.documentation": "https://caddyserver.com/docs",
+          "org.opencontainers.image.licenses": "Apache-2.0",
+          "org.opencontainers.image.source": "https://github.com/caddyserver/caddy-docker",
+          "org.opencontainers.image.title": "Caddy",
+          "org.opencontainers.image.url": "https://caddyserver.com",
+          "org.opencontainers.image.vendor": "Light Code Labs",
+          "org.opencontainers.image.version": "v2.11.9"
+        }
+      }
+    }
+  ],
+  "pinnedPackages": [],
+  "entryKind": "infrastructure-module",
+  "readiness": "native-template",
+  "standardApprovalEligible": true,
+  "runtimeTested": false,
+  "provenance": "Originales Insula-Rezept auf Grundlage der aufgeführten Primärquellen; OCI-Manifeste und Imagekonfigurationen gelesen.",
+  "oneClickScope": "Vollständiger aufgeführter Stack; Modell-/Datenquellen und individuelle App-Ersteinrichtung werden ausdrücklich genannt."
+}

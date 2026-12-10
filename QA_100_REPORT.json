@@ -1,0 +1,31 @@
+{
+  "staticValidator": "passed",
+  "errors": 0,
+  "warnings": 2,
+  "manifestCount": 100,
+  "indexedCount": 100,
+  "uniqueIDs": 100,
+  "httpResponsesOK": 300,
+  "httpResponsesExpected": 300,
+  "httpErrors": [],
+  "missingFiles": [],
+  "codeMismatch": [],
+  "imagesBuildRequired": [
+    "kiunit-ark-core",
+    "kiunit-bonsai-bim",
+    "kiunit-carstio",
+    "kiunit-erp-handwerk",
+    "kiunit-openfront-dealership",
+    "kiunit-opengewerk",
+    "kiunit-openheatloss"
+  ],
+  "originalSchemaTested": false,
+  "containerStartsTested": 0,
+  "hostingPublished": false,
+  "oneClickTested": 0,
+  "nextcloudIncluded": true,
+  "jitsiIncluded": true,
+  "moodleIncluded": true,
+  "n8nIncluded": true,
+  "libretranslateExcluded": true
+}

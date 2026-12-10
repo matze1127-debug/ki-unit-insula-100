@@ -1,0 +1,52 @@
+{
+  "license": "Apache-2.0",
+  "licenseUrl": "https://raw.githubusercontent.com/Calnode/calnode/HEAD/LICENSE",
+  "sourceUrls": [
+    "https://github.com/calnode/calnode",
+    "https://github.com/Dokploy/templates/blob/508eccf9ee1cca2067242bbd2133d8c92c13d152/blueprints/calnode/docker-compose.yml",
+    "https://raw.githubusercontent.com/Calnode/calnode/HEAD/LICENSE"
+  ],
+  "notes": [
+    "Schema und native Insula-Vertragsregeln statisch geprüft; kein Container-/Cluster-Lauf.",
+    "Startprogramm aus dem öffentlich geprüften OCI-Image übernommen; Compose command wird als Argumentteil zum OCI Entrypoint abgebildet.",
+    "health_check ist Insula-Metadatum; es wird keine zusätzliche Kubernetes-Probe behauptet."
+  ],
+  "setupSteps": [
+    "Erforderliche Parameter vor dem Start ausfüllen.",
+    "Website/Domain in Insula zuordnen.",
+    "Ersteinrichtung in der Anwendung durchführen; danach Backup und Wiederherstellung prüfen."
+  ],
+  "mcp": {
+    "status": "unreviewed",
+    "description": "Kein MCP-Server in diesem Anwendungsmanifest enthalten.",
+    "sourceUrls": []
+  },
+  "readiness": "native-template",
+  "runtimeTested": false,
+  "oneClickScope": "Vollständige native Stack-Vorlage; Pflichtparameter und App-Ersteinrichtung bleiben anwendungsspezifisch.",
+  "provenance": "Aus überprüftem Compose-Rezept übersetzt; keine Laufzeitabnahme in einem Cluster.",
+  "recipeLicense": "MIT",
+  "templateLicense": "MIT",
+  "recipeAttribution": "Dokploy contributors",
+  "recipeCommit": "508eccf9ee1cca2067242bbd2133d8c92c13d152",
+  "metadataAttribution": "Dokploy contributors (MIT)",
+  "conversion": {
+    "provider": "dokploy",
+    "source": "https://github.com/Dokploy/templates/blob/508eccf9ee1cca2067242bbd2133d8c92c13d152/blueprints/calnode/docker-compose.yml",
+    "sha256": "fc7eb91aac80156148683ec1f9afd56c243995f81f3a9974eb36322c084b0bf3",
+    "nativePlatformCommit": "66f7b20224e30354e89a50aacb0e191942dfbfef",
+    "volumeReview": {
+      "volumePaths": {
+        "/data": {
+          "strategy": "empty-directory-compatible",
+          "source": "https://raw.githubusercontent.com/calnode/calnode/HEAD/README.md",
+          "sourceSha256": "baa7c2ed71ea5dd208b0b3b6c73c74eb97f9409f82fd570174f5e8c26b7c79b3",
+          "reason": "Primäranleitung verwendet ausdrücklich ein leeres Host-Verzeichnis ./data; Start erzeugt Schlüssel und Datenbank."
+        }
+      },
+      "reviewedAt": "2026-12-04",
+      "runtimeTested": false
+    },
+    "entrypointVerified": true
+  }
+}

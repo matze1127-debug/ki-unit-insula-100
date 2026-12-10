@@ -1,0 +1,21 @@
+{
+  "license": "MIT",
+  "sourceUrls": [
+    "https://github.com/louislam/uptime-kuma",
+    "https://github.com/louislam/uptime-kuma/wiki"
+  ],
+  "notes": [
+    "Bei der Erstöffnung das lokale Administratorkonto anlegen.",
+    "HTTP- und TCP-Monitore brauchen keine Hostprivilegien."
+  ],
+  "setupSteps": [],
+  "mcp": {
+    "status": "none",
+    "description": "Kein geprüfter MCP-Server in diesem Paket.",
+    "sourceUrls": []
+  },
+  "verifiedImages": [],
+  "provenance": "Originales KI-Unit-Rezept; keine Laufzeitabnahme in einem Cluster.",
+  "readiness": "native-template",
+  "oneClickScope": "Stack-Bereitstellung nach Admin-Konfiguration; App-Ersteinrichtung siehe README."
+}

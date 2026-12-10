@@ -1,0 +1,23 @@
+{
+  "license": "GPL-3.0",
+  "sourceUrls": [
+    "https://github.com/paperless-ngx/paperless-ngx",
+    "https://docs.paperless-ngx.com/configuration/"
+  ],
+  "notes": [],
+  "setupSteps": [
+    "Mit PAPERLESS_ADMIN_USER und dem generierten PAPERLESS_ADMIN_PASSWORD anmelden.",
+    "Für Hermes einen eigenen App-Benutzer und API-Token mit den benötigten Dokumentrechten anlegen."
+  ],
+  "mcp": {
+    "status": "api-adapter",
+    "description": "API-Anbindung mit Token pro Kunde; passender MCP-Anschluss im Integrationsverzeichnis.",
+    "sourceUrls": [
+      "https://docs.paperless-ngx.com/api/"
+    ]
+  },
+  "verifiedImages": [],
+  "provenance": "Originales KI-Unit-Rezept; keine Laufzeitabnahme in einem Cluster.",
+  "readiness": "native-template",
+  "oneClickScope": "Stack-Bereitstellung nach Admin-Konfiguration; App-Ersteinrichtung siehe README."
+}

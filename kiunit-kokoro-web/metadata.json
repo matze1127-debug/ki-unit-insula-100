@@ -1,0 +1,64 @@
+{
+  "license": "MIT",
+  "licenseUrl": "https://raw.githubusercontent.com/eduardolat/kokoro-web/HEAD/LICENSE",
+  "sourceUrls": [
+    "https://github.com/eduardolat/kokoro-web",
+    "https://github.com/Dokploy/templates/blob/508eccf9ee1cca2067242bbd2133d8c92c13d152/blueprints/kokoro-web/docker-compose.yml",
+    "https://raw.githubusercontent.com/eduardolat/kokoro-web/HEAD/LICENSE"
+  ],
+  "notes": [
+    "Schema und native Insula-Vertragsregeln statisch geprüft; kein Container-/Cluster-Lauf.",
+    "Startprogramm aus dem öffentlich geprüften OCI-Image übernommen; Compose command wird als Argumentteil zum OCI Entrypoint abgebildet.",
+    "health_check ist Insula-Metadatum; es wird keine zusätzliche Kubernetes-Probe behauptet."
+  ],
+  "setupSteps": [
+    "Erforderliche Parameter vor dem Start ausfüllen.",
+    "Website/Domain in Insula zuordnen.",
+    "Ersteinrichtung in der Anwendung durchführen; danach Backup und Wiederherstellung prüfen."
+  ],
+  "mcp": {
+    "status": "unreviewed",
+    "description": "Kein MCP-Server in diesem Anwendungsmanifest enthalten.",
+    "sourceUrls": []
+  },
+  "readiness": "native-template",
+  "runtimeTested": false,
+  "oneClickScope": "Vollständige native Stack-Vorlage; Pflichtparameter und App-Ersteinrichtung bleiben anwendungsspezifisch.",
+  "provenance": "Aus überprüftem Compose-Rezept übersetzt; keine Laufzeitabnahme in einem Cluster.",
+  "recipeLicense": "MIT",
+  "templateLicense": "MIT",
+  "recipeAttribution": "Dokploy contributors",
+  "recipeCommit": "508eccf9ee1cca2067242bbd2133d8c92c13d152",
+  "metadataAttribution": "Dokploy contributors (MIT)",
+  "conversion": {
+    "provider": "dokploy",
+    "source": "https://github.com/Dokploy/templates/blob/508eccf9ee1cca2067242bbd2133d8c92c13d152/blueprints/kokoro-web/docker-compose.yml",
+    "sha256": "fa6fe25cc7c3e89c3985e8fdfa804a9373d45dec67babc451a1faa4591e2b57b",
+    "nativePlatformCommit": "66f7b20224e30354e89a50aacb0e191942dfbfef",
+    "volumeReview": {
+      "volumePaths": {
+        "/kokoro/cache": {
+          "strategy": "empty-directory-compatible",
+          "source": "https://raw.githubusercontent.com/eduardolat/kokoro-web/HEAD/README.md",
+          "sourceSha256": "703c94aa5aec01b2483be02d7f121b131a0035df7383a78267730709cf53b96d",
+          "reason": "Offizielle Compose-Dokumentation verwendet ./kokoro-cache als Host-Bindverzeichnis für heruntergeladene Modelle."
+        }
+      },
+      "reviewedAt": "2026-12-04",
+      "runtimeTested": false,
+      "resources": {
+        "minimum": {
+          "cpu": "1",
+          "memory": "2Gi",
+          "storage": "5Gi"
+        },
+        "recommended": {
+          "cpu": "2",
+          "memory": "4Gi",
+          "storage": "10Gi"
+        }
+      }
+    },
+    "entrypointVerified": true
+  }
+}

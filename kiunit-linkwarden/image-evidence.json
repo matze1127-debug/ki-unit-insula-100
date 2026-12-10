@@ -1,0 +1,37 @@
+{
+  "reference": "ghcr.io/linkwarden/linkwarden:v2.9.3",
+  "pinned": "ghcr.io/linkwarden/linkwarden:v2.9.3@sha256:0d9ab9dcf70aaf81fddbaf2d215a057670fff5eb01ef7cfd97b08900ffcddd1c",
+  "digest": "sha256:0d9ab9dcf70aaf81fddbaf2d215a057670fff5eb01ef7cfd97b08900ffcddd1c",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "checkedAt": "2026-12-04T13:39:15.380323+00:00",
+  "method": "OCI registry manifest and image config, no execution",
+  "config": {
+    "Entrypoint": [
+      "docker-entrypoint.sh"
+    ],
+    "Cmd": [
+      "/bin/sh",
+      "-c",
+      "yarn prisma migrate deploy && yarn start"
+    ],
+    "User": null,
+    "WorkingDir": "/data",
+    "ExposedPorts": {
+      "3000/tcp": {}
+    },
+    "Volumes": null,
+    "Labels": {
+      "org.opencontainers.image.created": "2025-01-13T16:20:14.279Z",
+      "org.opencontainers.image.description": "⚡️⚡️⚡️Self-hosted collaborative bookmark manager to collect, organize, and preserve webpages, articles, and documents.",
+      "org.opencontainers.image.licenses": "AGPL-3.0",
+      "org.opencontainers.image.revision": "e87bfc83bfa411cdf54371cff432e5a79fb7ffc1",
+      "org.opencontainers.image.source": "https://github.com/linkwarden/linkwarden",
+      "org.opencontainers.image.title": "linkwarden",
+      "org.opencontainers.image.url": "https://github.com/linkwarden/linkwarden",
+      "org.opencontainers.image.version": "v2.9.3"
+    }
+  }
+}

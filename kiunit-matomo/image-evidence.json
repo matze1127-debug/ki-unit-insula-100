@@ -1,0 +1,244 @@
+{
+  "matomo:5.1-apache@sha256:2415789e1602115207a54057566cf480cbe8a2a1b49e8e47cb6fc97929f535c0": {
+    "reference": "matomo:5.1-apache",
+    "pinned": "matomo:5.1-apache@sha256:2415789e1602115207a54057566cf480cbe8a2a1b49e8e47cb6fc97929f535c0",
+    "digest": "sha256:2415789e1602115207a54057566cf480cbe8a2a1b49e8e47cb6fc97929f535c0",
+    "architectures": [
+      "386",
+      "amd64",
+      "arm",
+      "arm64",
+      "mips64le",
+      "ppc64le",
+      "s390x"
+    ],
+    "imageLayers": [
+      {
+        "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+        "digest": "sha256:bc0965b23a04fe7f2d9fb20f597008fcf89891de1c705ffc1c80483a1f098e4f",
+        "size": 28231580
+      },
+      {
+        "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+        "digest": "sha256:e0aa8e8bfd104a8b6dd428bbd6fff1ce6481f6596b7be5019d1780c66d6c72eb",
+        "size": 225
+      },
+      {
+        "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+        "digest": "sha256:f45eeb7b7c66635d9fd9985381e99d33ef634a089d9de442e2e55d1f7021916f",
+        "size": 104150704
+      },
+      {
+        "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+        "digest": "sha256:2802fa207e465824cba634c801ca957e6f9ffadc5c6d6a482abe02691370a63a",
+        "size": 225
+      },
+      {
+        "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+        "digest": "sha256:2bc706e6dbbeb520231494739ff993770d8a2c13b19349b6378e2b708d734d41",
+        "size": 20123836
+      },
+      {
+        "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+        "digest": "sha256:8f2b85a95cfd707c3e4a6ba190b4f58f17e3672c3fe08e34126bb37498a1ad5f",
+        "size": 430
+      },
+      {
+        "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+        "digest": "sha256:2586d713206f285b3bd86c4b2e2735e9c4a91316482b2d5a348c86a40a4e8e72",
+        "size": 483
+      },
+      {
+        "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+        "digest": "sha256:086063f0275c312f89641a738e7a27e65ef6520c8226a553bd73082a91cc6d27",
+        "size": 12267625
+      },
+      {
+        "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+        "digest": "sha256:61a388cf2f830368b4574de168bbd3340928ccc9beb167d1ddccb5a3865195d2",
+        "size": 487
+      },
+      {
+        "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+        "digest": "sha256:73fd6b82799176cb11ee661bb93c7a36e7fb9bb384b4c1e2542cbc89f9b595ba",
+        "size": 11414698
+      },
+      {
+        "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+        "digest": "sha256:c2dd75e58cab17cfe08597c06ee7d77ecdb402603d3e361cd9f41b4737ffd5e8",
+        "size": 2453
+      },
+      {
+        "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+        "digest": "sha256:3b01564181f9f3f5c972470b1011ae9af1c9961e048bdfec184b48f7a8765918",
+        "size": 246
+      },
+      {
+        "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+        "digest": "sha256:16d45113a90d67722065f6921683035fcc24c316b8146debc6a3a145af0d58ce",
+        "size": 892
+      },
+      {
+        "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+        "digest": "sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1",
+        "size": 32
+      },
+      {
+        "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+        "digest": "sha256:e27a641290742c5b83c9b58a51c0ecb05aad75783f0ce48cdca486483c2bfb33",
+        "size": 3256249
+      },
+      {
+        "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+        "digest": "sha256:e8348862512e2eecdf4c594fe20b6f66d07f2bcf88649fbc8458a6bdc54d322b",
+        "size": 327
+      },
+      {
+        "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+        "digest": "sha256:314399a715d42cf0741e428dc922d0898ba4bbd80ec348506b82dc7316894006",
+        "size": 21347657
+      },
+      {
+        "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+        "digest": "sha256:339cf868463b6bd9df2cff8f5914ddc34efd53e69e8c44bab5bcdc64849f0c1e",
+        "size": 342
+      },
+      {
+        "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+        "digest": "sha256:0d748bf930813f983e257d5f39f3f8e87f280a3bb0bc472750eca8c3d21f7810",
+        "size": 824
+      }
+    ],
+    "configDigest": "sha256:1327e975b203563e5a1c5a1af69884dfada196cc934ddb1eccd803e9a12b62e8",
+    "checkedAt": "2026-12-04T14:16:15.408033+00:00",
+    "method": "OCI registry manifest and image config, no execution",
+    "config": {
+      "Entrypoint": [
+        "/entrypoint.sh"
+      ],
+      "Cmd": [
+        "apache2-foreground"
+      ],
+      "User": null,
+      "WorkingDir": "/var/www/html",
+      "ExposedPorts": {
+        "80/tcp": {}
+      },
+      "Volumes": {
+        "/var/www/html": {}
+      },
+      "Labels": null,
+      "Env": [
+        "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+        "PHPIZE_DEPS=autoconf \t\tdpkg-dev \t\tfile \t\tg++ \t\tgcc \t\tlibc-dev \t\tmake \t\tpkg-config \t\tre2c",
+        "PHP_INI_DIR=/usr/local/etc/php",
+        "APACHE_CONFDIR=/etc/apache2",
+        "APACHE_ENVVARS=/etc/apache2/envvars",
+        "PHP_CFLAGS=-fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64",
+        "PHP_CPPFLAGS=-fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64",
+        "PHP_LDFLAGS=-Wl,-O1 -pie",
+        "GPG_KEYS=39B641343D8C104B2B146DC3F9C39DC0B9698544 E60913E4DF209907D8E30D96659A97C9CF2A795A 1198C0117593497A5EC5C199286AF1F9897469DC",
+        "PHP_VERSION=8.2.26",
+        "PHP_URL=https://www.php.net/distributions/php-8.2.26.tar.xz",
+        "PHP_ASC_URL=https://www.php.net/distributions/php-8.2.26.tar.xz.asc",
+        "PHP_SHA256=54747400cb4874288ad41a785e6147e2ff546cceeeb55c23c00c771ac125c6ef",
+        "PHP_MEMORY_LIMIT=256M",
+        "MATOMO_VERSION=5.1.2"
+      ],
+      "Shell": null,
+      "Healthcheck": null
+    }
+  },
+  "mariadb:10.11@sha256:aed943ea1f5904cc600bc1459fb25fe09b1a4cf76b6c1ef9a65af57a8b9f1738": {
+    "reference": "mariadb:10.11",
+    "pinned": "mariadb:10.11@sha256:aed943ea1f5904cc600bc1459fb25fe09b1a4cf76b6c1ef9a65af57a8b9f1738",
+    "digest": "sha256:aed943ea1f5904cc600bc1459fb25fe09b1a4cf76b6c1ef9a65af57a8b9f1738",
+    "architectures": [
+      "amd64",
+      "arm64",
+      "ppc64le",
+      "s390x"
+    ],
+    "imageLayers": [
+      {
+        "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+        "digest": "sha256:ba082564e6605eeb2e1abc91a762985d2e8afea393433de08e798c1eee36d028",
+        "size": 30069815
+      },
+      {
+        "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+        "digest": "sha256:4d40ea52ebca049f58459c2c733174795ccda5d0db90b9b83fc864fab506c702",
+        "size": 1722
+      },
+      {
+        "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+        "digest": "sha256:287ef6d65c3c16b6634bc6d02ea006c3651714e29903f516e18e3ba1526a6d51",
+        "size": 5563887
+      },
+      {
+        "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+        "digest": "sha256:4cb7627880ac88c382184d691cd280a5aa1ba61d62c111e9ee0062889fb30477",
+        "size": 116
+      },
+      {
+        "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+        "digest": "sha256:beaa8ce5cb6d09ba71ef09e126c79b28610575f9cec29789cccd61704be1c21f",
+        "size": 335
+      },
+      {
+        "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+        "digest": "sha256:c6d084dab77a603a41271971b6e5e9cd979b79f1bf52026cec47571c2659ad1c",
+        "size": 69085372
+      },
+      {
+        "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+        "digest": "sha256:1a32ca5e0e739c15574f06551f1566428f200afb55f635025f771b59e167f664",
+        "size": 4200
+      },
+      {
+        "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+        "digest": "sha256:4d5401dc17d8d9014d137fe9415d0b6d90fa168767b8a44a181ecab72471f4c7",
+        "size": 8459
+      }
+    ],
+    "configDigest": "sha256:84b16fe50d9455eab13964083614339e1a2a2bbc2633dc2c9c795a6b6edef31d",
+    "checkedAt": "2026-12-04T14:16:15.224832+00:00",
+    "method": "OCI registry manifest and image config, no execution",
+    "config": {
+      "Entrypoint": [
+        "docker-entrypoint.sh"
+      ],
+      "Cmd": [
+        "mariadbd"
+      ],
+      "User": null,
+      "WorkingDir": null,
+      "ExposedPorts": {
+        "3306/tcp": {}
+      },
+      "Volumes": {
+        "/var/lib/mysql": {}
+      },
+      "Labels": {
+        "org.opencontainers.image.authors": "MariaDB Community",
+        "org.opencontainers.image.base.name": "docker.io/library/ubuntu:jammy",
+        "org.opencontainers.image.description": "MariaDB Database for relational SQL",
+        "org.opencontainers.image.documentation": "https://hub.docker.com/_/mariadb/",
+        "org.opencontainers.image.licenses": "GPL-2.0",
+        "org.opencontainers.image.source": "https://github.com/MariaDB/mariadb-docker",
+        "org.opencontainers.image.title": "MariaDB Database",
+        "org.opencontainers.image.url": "https://github.com/MariaDB/mariadb-docker",
+        "org.opencontainers.image.vendor": "MariaDB Community",
+        "org.opencontainers.image.version": "10.11.20"
+      },
+      "Env": [
+        "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+        "GOSU_VERSION=1.20",
+        "LANG=C.UTF-8",
+        "MARIADB_VERSION=1:10.11.20+maria~ubu2204"
+      ],
+      "Shell": null,
+      "Healthcheck": null
+    }
+  }
+}

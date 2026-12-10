@@ -1,0 +1,23 @@
+{
+  "license": "AGPL-3.0",
+  "sourceUrls": [
+    "https://github.com/nextcloud/server",
+    "https://github.com/nextcloud/docker"
+  ],
+  "notes": [],
+  "setupSteps": [
+    "Mit dem generierten Adminzugang anmelden.",
+    "Für ONLYOFFICE die freie Nextcloud-Connector-App installieren und Document-Server-URL plus JWT-Schlüssel eintragen."
+  ],
+  "mcp": {
+    "status": "community-server",
+    "description": "Nextcloud-MCP kann Dateien, Kalender, Kontakte und Notizen anbinden. Einrichtung und App-Passwort je Kunde erforderlich.",
+    "sourceUrls": [
+      "https://github.com/cbcoutinho/nextcloud-mcp-server"
+    ]
+  },
+  "verifiedImages": [],
+  "provenance": "Originales KI-Unit-Rezept; keine Laufzeitabnahme in einem Cluster.",
+  "readiness": "native-template",
+  "oneClickScope": "Stack-Bereitstellung nach Admin-Konfiguration; App-Ersteinrichtung siehe README."
+}

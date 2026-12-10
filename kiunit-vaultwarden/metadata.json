@@ -1,0 +1,21 @@
+{
+  "license": "AGPL-3.0",
+  "sourceUrls": [
+    "https://github.com/dani-garcia/vaultwarden",
+    "https://github.com/dani-garcia/vaultwarden/wiki"
+  ],
+  "notes": [],
+  "setupSteps": [
+    "/admin mit dem generierten ADMIN_TOKEN öffnen.",
+    "Benutzer gezielt einladen; öffentliche Registrierung bleibt aus. SMTP für E-Mail-Einladungen konfigurieren."
+  ],
+  "mcp": {
+    "status": "none",
+    "description": "Kein pauschaler Passwortzugriff für Hermes vorkonfiguriert. Geheimnisse gezielt über App-Zugangswerte bereitstellen.",
+    "sourceUrls": []
+  },
+  "verifiedImages": [],
+  "provenance": "Originales KI-Unit-Rezept; keine Laufzeitabnahme in einem Cluster.",
+  "readiness": "native-template",
+  "oneClickScope": "Stack-Bereitstellung nach Admin-Konfiguration; App-Ersteinrichtung siehe README."
+}

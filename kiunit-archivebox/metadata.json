@@ -1,0 +1,45 @@
+{
+  "license": "MIT",
+  "sourceUrls": [
+    "https://github.com/ArchiveBox/ArchiveBox/blob/v0.9.77/LICENSE",
+    "https://github.com/ArchiveBox/ArchiveBox/blob/v0.9.77/docker-compose.yml",
+    "https://github.com/ArchiveBox/ArchiveBox/blob/v0.9.77/docs/Security-Overview.md",
+    "https://github.com/ArchiveBox/ArchiveBox/blob/v0.9.77/archivebox/config/common.py",
+    "https://docs.archivebox.io/latest/Docker.html"
+  ],
+  "notes": [
+    "Stabiles veröffentlichtes Image 0.9.77 geprüft. Dokumentationsversion 0.9.78 ist kein Beleg für einen verfügbaren gleichnamigen Image-Tag.",
+    "Port 5797. Default-Entrypoint initialisiert /data, wechselt von root zu UID 911 und startet archivebox server --init.",
+    "ADMIN_USERNAME/PASSWORD erzeugen beim ersten Start einen Administrator; bestehende Passwörter werden nicht zurückgesetzt.",
+    "Private Index- und Snapshot-Konfiguration; automatische Übermittlung von URLs an Archive.org deaktiviert.",
+    "Single-Domain-Modus safe-onedomain-nojsreplay ermöglicht einfachen Ingress. Vollständiges JavaScript-Replay erfordert separat eingerichtete isolierte Subdomains.",
+    "SQLite-Konfiguration und Datenbank benötigen ein Dateisystem mit zuverlässigem FSYNC; keine Mehrfachschreiber.",
+    "Upstream empfiehlt 1 GiB Shared Memory für Chrome. Dieses native Manifest kann die Shared-Memory-Größe nicht setzen.",
+    "Image und Schema geprüft, kein Docker-/Kubernetes-Laufzeittest verfügbar."
+  ],
+  "setupSteps": [
+    "BASE_URL und Ingress-Hostname setzen.",
+    "Mit ADMIN_USERNAME und generiertem ADMIN_PASSWORD anmelden.",
+    "Erste URL archivieren und private Zugriffsrechte sowie Wiederaufruf prüfen.",
+    "Für REST-Verbindungen API-Token über den authentifizierten API-Zugang erzeugen; keine API-Tokens in Prompts oder URL-Querystrings speichern."
+  ],
+  "mcp": {
+    "status": "api-adapter",
+    "description": "Offizielle REST-API unter /api/v1 mit Token-Auth. Kein nativer MCP-Server in diesem Image belegt; ein API-Adapter muss separat konfiguriert und geprüft werden.",
+    "sourceUrls": [
+      "https://docs.archivebox.io/latest/Docker.html",
+      "https://github.com/ArchiveBox/ArchiveBox/tree/v0.9.77/archivebox/api"
+    ]
+  },
+  "verifiedImages": [
+    {
+      "image": "archivebox/archivebox:0.9.77@sha256:f63170551ec48d7aa087c71e2d093156dbf4b4ed8680e2f97f22483e3bc71e55",
+      "verifiedAt": "2026-12-04",
+      "verification": "Tag und OCI-Manifest-Digest direkt in der offiziellen Registry geprüft; amd64 und arm64 vorhanden."
+    }
+  ],
+  "validation": {
+    "schema": "insula-community-upstream/schema/manifest.schema.json",
+    "runtimeTested": false
+  }
+}

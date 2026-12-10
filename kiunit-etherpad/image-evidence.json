@@ -1,0 +1,38 @@
+{
+  "reference": "etherpad/etherpad:latest",
+  "pinned": "etherpad/etherpad:latest@sha256:a6c5adbdf315beac5062e01059fd3021f2f790bfaf1669372a72bb300527b323",
+  "digest": "sha256:a6c5adbdf315beac5062e01059fd3021f2f790bfaf1669372a72bb300527b323",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "checkedAt": "2026-12-04T13:38:52.527637+00:00",
+  "method": "OCI registry manifest and image config, no execution",
+  "config": {
+    "Entrypoint": [
+      "docker-entrypoint.sh"
+    ],
+    "Cmd": [
+      "sh",
+      "-c",
+      "cd src && exec node --require tsx/cjs node/server.ts"
+    ],
+    "User": "etherpad",
+    "WorkingDir": "/opt/etherpad-lite",
+    "ExposedPorts": {
+      "9001/tcp": {}
+    },
+    "Volumes": null,
+    "Labels": {
+      "maintainer": "Etherpad team, https://github.com/ether/etherpad",
+      "org.opencontainers.image.created": "2026-11-22T18:58:35.896Z",
+      "org.opencontainers.image.description": "Etherpad: A modern really-real-time collaborative document editor.",
+      "org.opencontainers.image.licenses": "Apache-2.0",
+      "org.opencontainers.image.revision": "6fd6a8715c1a196087fb21859135e67a0e9125ec",
+      "org.opencontainers.image.source": "https://github.com/ether/etherpad",
+      "org.opencontainers.image.title": "etherpad",
+      "org.opencontainers.image.url": "https://github.com/ether/etherpad",
+      "org.opencontainers.image.version": "3.3.22"
+    }
+  }
+}

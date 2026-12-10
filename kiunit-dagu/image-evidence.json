@@ -1,0 +1,101 @@
+{
+  "ghcr.io/dagucloud/dagu:2.25.4@sha256:2efcbef3e8fdd0edfc04ce4ca4fe60c7191343673a436d6c5758ca93623ef0c2": {
+    "reference": "ghcr.io/dagucloud/dagu:2.25.4",
+    "pinned": "ghcr.io/dagucloud/dagu:2.25.4@sha256:2efcbef3e8fdd0edfc04ce4ca4fe60c7191343673a436d6c5758ca93623ef0c2",
+    "digest": "sha256:2efcbef3e8fdd0edfc04ce4ca4fe60c7191343673a436d6c5758ca93623ef0c2",
+    "architectures": [
+      "amd64",
+      "arm",
+      "arm64"
+    ],
+    "imageLayers": [
+      {
+        "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+        "digest": "sha256:7a48b8f0e5c73d0cc2a85b008978396aa19d253dc1b96fdb0b769ee6dcbeca4a",
+        "size": 29767612
+      },
+      {
+        "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+        "digest": "sha256:fdfe260d93289887569c163ad346f45cbbffe399fd2e0609173883fcc37b1240",
+        "size": 1005643
+      },
+      {
+        "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+        "digest": "sha256:6bdc81ea9c57c3b605c854e3eeb5f1e049ffdcf11ab904b4243aab9eda9ee25f",
+        "size": 29300660
+      },
+      {
+        "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+        "digest": "sha256:c0c709b0640e713e108c06c8ad1f76f18f59a6812de8b03e44a37df37a69702f",
+        "size": 107585936
+      },
+      {
+        "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+        "digest": "sha256:dfad125637084f1fb646ca55f2a99a2c9177319a012499e305340be210c639b5",
+        "size": 958
+      },
+      {
+        "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+        "digest": "sha256:ee652c38871127465d3ecb6efc26106d0d137bd9319f0ba488cdbf3f23e53d1e",
+        "size": 4371
+      },
+      {
+        "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+        "digest": "sha256:874c642f3eff1550df708aee434605aaa38d8bccf0000d047eb549f7fec012b6",
+        "size": 209
+      },
+      {
+        "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+        "digest": "sha256:eca4fa3793d6c3f08773849473e86255781a0ce4611163578835c56cc5bcfeda",
+        "size": 1308
+      },
+      {
+        "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+        "digest": "sha256:a89bbf0341c9806cd5242a2f96f7fc4e1dcb29b3c93e8bd072decfc62c4c2445",
+        "size": 142
+      },
+      {
+        "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+        "digest": "sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1",
+        "size": 32
+      }
+    ],
+    "configDigest": "sha256:4c4b7e10bcf642dcd131d91ca0c75a80b6f747649dd2220a9e21bd1d060d6696",
+    "checkedAt": "2026-12-04T14:01:21.055663+00:00",
+    "method": "OCI registry manifest and image config, no execution",
+    "config": {
+      "Entrypoint": [
+        "/usr/local/bin/tini",
+        "-g",
+        "--",
+        "/entrypoint.sh"
+      ],
+      "Cmd": [
+        "dagu",
+        "start-all"
+      ],
+      "User": null,
+      "WorkingDir": "/home/dagu",
+      "ExposedPorts": {
+        "8080/tcp": {}
+      },
+      "Volumes": null,
+      "Labels": {
+        "org.opencontainers.image.version": "24.04"
+      },
+      "Env": [
+        "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+        "DEBIAN_FRONTEND=noninteractive",
+        "DAGU_HOST=0.0.0.0",
+        "DAGU_PORT=8080",
+        "DAGU_HOME=/var/lib/dagu",
+        "DAGU_TZ=Etc/UTC",
+        "PUID=1000",
+        "PGID=1000",
+        "DOCKER_GID=-1"
+      ],
+      "Shell": null,
+      "Healthcheck": null
+    }
+  }
+}

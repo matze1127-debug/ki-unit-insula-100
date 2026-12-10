@@ -1,0 +1,24 @@
+{
+  "license": "AGPL-3.0 mit Attributionsbedingungen gemäß Abschnitt 7(b)",
+  "sourceUrls": [
+    "https://github.com/docusealco/docuseal",
+    "https://www.docuseal.com/docs",
+    "https://github.com/docusealco/docuseal/blob/master/LICENSE_ADDITIONAL_TERMS",
+    "https://www.docuseal.com/docs/on-premises-pro-installation"
+  ],
+  "notes": [
+    "DocuSeal Community behält seine ursprüngliche Attribution in interaktiven Benutzeroberflächen gemäß LICENSE_ADDITIONAL_TERMS; diese Vorlage entfernt sie nicht. Die Pro-Edition ist ein separates privates Image und wird hier nicht verwendet."
+  ],
+  "setupSteps": [],
+  "mcp": {
+    "status": "api-adapter",
+    "description": "DocuSeal API: Vorlagen und Einreichungen; API-Schlüssel und Edition/Funktionsumfang prüfen.",
+    "sourceUrls": [
+      "https://www.docuseal.com/docs/api"
+    ]
+  },
+  "verifiedImages": [],
+  "provenance": "Originales KI-Unit-Rezept; keine Laufzeitabnahme in einem Cluster.",
+  "readiness": "native-template",
+  "oneClickScope": "Stack-Bereitstellung nach Admin-Konfiguration; App-Ersteinrichtung siehe README."
+}

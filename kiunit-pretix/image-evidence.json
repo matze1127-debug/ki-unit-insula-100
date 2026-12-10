@@ -1,0 +1,28 @@
+{
+  "reference": "pretix/standalone:stable",
+  "pinned": "pretix/standalone:stable@sha256:ac1331d28ebc5038307529fbd3ca220b5ac8c8206c9cf2d608b78784c655a106",
+  "digest": "sha256:ac1331d28ebc5038307529fbd3ca220b5ac8c8206c9cf2d608b78784c655a106",
+  "architectures": [
+    "amd64"
+  ],
+  "checkedAt": "2026-12-04T13:39:06.672219+00:00",
+  "method": "OCI registry manifest and image config, no execution",
+  "config": {
+    "Entrypoint": [
+      "pretix"
+    ],
+    "Cmd": [
+      "all"
+    ],
+    "User": "pretixuser",
+    "WorkingDir": null,
+    "ExposedPorts": {
+      "80/tcp": {}
+    },
+    "Volumes": {
+      "/data": {},
+      "/etc/pretix": {}
+    },
+    "Labels": null
+  }
+}

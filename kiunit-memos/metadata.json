@@ -1,0 +1,20 @@
+{
+  "license": "MIT",
+  "sourceUrls": [
+    "https://github.com/usememos/memos",
+    "https://www.usememos.com/docs"
+  ],
+  "notes": [],
+  "setupSteps": [],
+  "mcp": {
+    "status": "api-adapter",
+    "description": "REST-API mit persönlichem Zugriffstoken; nur freigegebene Notizen des Kunden.",
+    "sourceUrls": [
+      "https://www.usememos.com/docs/api"
+    ]
+  },
+  "verifiedImages": [],
+  "provenance": "Originales KI-Unit-Rezept; keine Laufzeitabnahme in einem Cluster.",
+  "readiness": "native-template",
+  "oneClickScope": "Stack-Bereitstellung nach Admin-Konfiguration; App-Ersteinrichtung siehe README."
+}

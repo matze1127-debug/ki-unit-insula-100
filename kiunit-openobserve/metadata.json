@@ -1,0 +1,64 @@
+{
+  "license": "AGPL-3.0",
+  "licenseUrl": "https://raw.githubusercontent.com/openobserve/openobserve/HEAD/LICENSE",
+  "sourceUrls": [
+    "https://github.com/openobserve/openobserve",
+    "https://github.com/Dokploy/templates/blob/508eccf9ee1cca2067242bbd2133d8c92c13d152/blueprints/openobserve/docker-compose.yml",
+    "https://raw.githubusercontent.com/openobserve/openobserve/HEAD/LICENSE"
+  ],
+  "notes": [
+    "Schema und native Insula-Vertragsregeln statisch geprüft; kein Container-/Cluster-Lauf.",
+    "Startprogramm aus dem öffentlich geprüften OCI-Image übernommen; Compose command wird als Argumentteil zum OCI Entrypoint abgebildet.",
+    "health_check ist Insula-Metadatum; es wird keine zusätzliche Kubernetes-Probe behauptet."
+  ],
+  "setupSteps": [
+    "Erforderliche Parameter vor dem Start ausfüllen.",
+    "Website/Domain in Insula zuordnen.",
+    "Ersteinrichtung in der Anwendung durchführen; danach Backup und Wiederherstellung prüfen."
+  ],
+  "mcp": {
+    "status": "unreviewed",
+    "description": "Kein MCP-Server in diesem Anwendungsmanifest enthalten.",
+    "sourceUrls": []
+  },
+  "readiness": "native-template",
+  "runtimeTested": false,
+  "oneClickScope": "Vollständige native Stack-Vorlage; Pflichtparameter und App-Ersteinrichtung bleiben anwendungsspezifisch.",
+  "provenance": "Aus überprüftem Compose-Rezept übersetzt; keine Laufzeitabnahme in einem Cluster.",
+  "recipeLicense": "MIT",
+  "templateLicense": "MIT",
+  "recipeAttribution": "Dokploy contributors",
+  "recipeCommit": "508eccf9ee1cca2067242bbd2133d8c92c13d152",
+  "metadataAttribution": "Dokploy contributors (MIT)",
+  "conversion": {
+    "provider": "dokploy",
+    "source": "https://github.com/Dokploy/templates/blob/508eccf9ee1cca2067242bbd2133d8c92c13d152/blueprints/openobserve/docker-compose.yml",
+    "sha256": "ca7e65f0cb3ded31d1695816d32f36ff9556841edf8fc7766ca5ea86f42a87a1",
+    "nativePlatformCommit": "66f7b20224e30354e89a50aacb0e191942dfbfef",
+    "volumeReview": {
+      "volumePaths": {
+        "/data": {
+          "strategy": "empty-directory-compatible",
+          "source": "https://raw.githubusercontent.com/openobserve/openobserve/HEAD/README.md",
+          "sourceSha256": "edf3f2891c5707aaf3bd092eddf76627c32504a94faff8aeca8363ba64092054",
+          "reason": "Offizieller Docker-Aufruf verwendet $PWD/data:/data als leeres Host-Bindverzeichnis."
+        }
+      },
+      "reviewedAt": "2026-12-04",
+      "runtimeTested": false,
+      "resources": {
+        "minimum": {
+          "cpu": "1",
+          "memory": "1Gi",
+          "storage": "5Gi"
+        },
+        "recommended": {
+          "cpu": "2",
+          "memory": "2Gi",
+          "storage": "10Gi"
+        }
+      }
+    },
+    "entrypointVerified": true
+  }
+}
