@@ -27,3 +27,7 @@ Release-Candidate-Archiv SHA-256:
 ## Hinweis
 
 Dieses GitHub-Repository ist derzeit ausdruecklich als **TEST** gekennzeichnet. Ein vorhandener GitHub-Link oder ein spaeterer GitHub-Pages-Link ist kein Nachweis fuer eine erfolgreich getestete Insula-Installation.
+
+## Startzugänge für alle 100 Anwendungen (TEST)
+
+[Startzugänge 100 Apps - Bestandsaufnahme](STARTZUGAENGE_100_TEST.md) dokumentiert pro Anwendung den aktuellen Administrator-/Login-Typ und ob ein Passwort automatisch erzeugt, erst bei der Einrichtung angelegt oder gar nicht benötigt wird. Es wurden **keine gemeinsamen `admin/admin`-Passwörter aktiviert**; die veröffentlichten Manifeste enthalten bewusst keine allgemein bekannten Zugangsdaten. Die Ersteinrichtung insbesondere von Hermes muss im Insula-Testcluster geprüft werden.
