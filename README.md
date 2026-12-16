@@ -34,4 +34,8 @@ Dieses GitHub-Repository ist derzeit ausdruecklich als **TEST** gekennzeichnet. 
 
 ## One-Click-Standardisierung (16.12.2026)
 
-[Installationsstandard und Tenant-Profil](docs/ONE_CLICK_STANDARD.md): 100/100 Vorlagen statisch abgeglichen, 37 Manifeste angepasst. Standard-Webbenutzer soweit unterstuetzt `admin`; Secret-Werte pro Deployment automatisch. 55 Vorlagen ohne nicht vorbelegte Pflichtfelder, 45 mit echten Pflichtangaben. Diese Zahlen sind keine Live-Testergebnisse. Historische SHA256SUMS und alte QA-Berichte gelten nur fuer das alte Release-Archiv. Alte Restore-Workflow-Ausfuehrung kann die neuen Manifeste ueberschreiben.
+[Installationsstandard und Tenant-Profil](docs/ONE_CLICK_STANDARD.md): 100/100 Vorlagen statisch abgeglichen, 37 Manifeste angepasst. Standard-Webbenutzer soweit unterstuetzt `admin`; Secret-Werte pro Deployment automatisch. Historischer Stand vor Folgeprüfung: 55 Vorlagen ohne nicht vorbelegte Pflichtfelder, 45 mit echten Pflichtangaben. Diese Zahlen sind keine Live-Testergebnisse. Historische SHA256SUMS und alte QA-Berichte gelten nur fuer das alte Release-Archiv. Alte Restore-Workflow-Ausfuehrung kann die neuen Manifeste ueberschreiben.
+
+## Vollständige Folgeprüfung: keine Doppelkonfiguration
+
+[Prüfbericht aller 100 Anwendungen](docs/NO_DOUBLE_CONFIGURATION_AUDIT.md): 100/100 einzeln statisch geprüft; 10 Vorlagen überarbeitet, 16 fachliche Installationsparameter entfernt, 6 vorhandene Standardwerte aus den Pflichtfeldern verschoben. 57 ohne unbelegte Pflichtfelder, 35 ausschließlich Tenant-/Routing-Daten, 8 mit echten technischen Abhängigkeiten. Hermes 1.0.4 und weitere KI-Apps konfigurieren Modelle und fachliche Verbindungen in ihrer eigenen Oberfläche. Sieben Images fehlen weiterhin. Keine Live-Freigabe. Die native Insula-Übernahme der 51 Tenant-/Routing-Felder bleibt eine Plattformaufgabe.
