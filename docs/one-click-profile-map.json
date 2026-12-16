@@ -1,24 +1,13 @@
 {
   "schema_version": 1,
-  "status": "TEST; external helper, not native Insula manifest extensions",
+  "status": "TEST; external helper for technical deployment only, not native Insula manifest extensions. No model or application-level configuration.",
   "mapping": {
     "kiunit-hermes": {
-      "HERMES_WEBAPP_PUBLIC_URL": "selected_https_url",
-      "HERMES_MODEL_BASE_URL": "openai_compatible_url",
-      "HERMES_MODEL": "model_id"
+      "HERMES_WEBAPP_PUBLIC_URL": "selected_https_url"
     },
     "kiunit-open-webui": {
       "WEBUI_URL": "selected_https_url",
-      "WEBUI_ADMIN_EMAIL": "tenant_email",
-      "OLLAMA_BASE_URL": "ollama_url"
-    },
-    "kiunit-anythingllm": {
-      "OLLAMA_BASE_PATH": "ollama_url",
-      "OLLAMA_MODEL_PREF": "model_id"
-    },
-    "kiunit-paperless-ai": {
-      "OLLAMA_API_URL": "ollama_url",
-      "OLLAMA_MODEL": "model_id"
+      "WEBUI_ADMIN_EMAIL": "tenant_email"
     },
     "kiunit-contextforge": {
       "PLATFORM_ADMIN_EMAIL": "tenant_email",
@@ -114,9 +103,7 @@
     },
     "kiunit-khoj": {
       "KHOJ_ADMIN_EMAIL": "tenant_email",
-      "KHOJ_DOMAIN": "selected_hostname",
-      "OPENAI_BASE_URL": "openai_compatible_url",
-      "KHOJ_DEFAULT_CHAT_MODEL": "model_id"
+      "KHOJ_DOMAIN": "selected_hostname"
     },
     "kiunit-labelstudio": {
       "KIUNIT_PUBLIC_HOSTNAME": "selected_hostname"
