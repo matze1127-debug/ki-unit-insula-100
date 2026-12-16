@@ -79,9 +79,10 @@
       "key": "CUSTOM_USER",
       "label": "Desktop-Benutzer",
       "type": "string",
-      "required": true,
+      "required": false,
       "description": "",
-      "default": "admin"
+      "default": "admin",
+      "advanced": true
     },
     {
       "key": "TZ",
