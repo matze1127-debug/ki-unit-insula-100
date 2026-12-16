@@ -4,7 +4,7 @@
   "type": "application",
   "version": "0.13.5",
   "versionLockMode": "advisory",
-  "description": "Mehrbenutzer-Webchat für lokale Ollama-Modelle mit Dokumentenwissen, Werkzeuganschlüssen und administrativer Benutzerverwaltung.",
+  "description": "Mehrbenutzer-Webchat für lokale Ollama-Modelle mit Dokumentenwissen, Werkzeuganschlüssen und administrativer Benutzerverwaltung. Ollama und andere Modellverbindungen werden nach dem Start in Einstellungen > Verbindungen konfiguriert.",
   "url": "https://openwebui.com",
   "documentation": "https://docs.openwebui.com",
   "category": "productivity",
@@ -87,13 +87,6 @@
       "advanced": true
     },
     {
-      "key": "OLLAMA_BASE_URL",
-      "label": "Interne Ollama-URL",
-      "type": "string",
-      "required": true,
-      "description": "Erreichbare Service-URL, normalerweise Port 11434 ohne /v1."
-    },
-    {
       "key": "OFFLINE_MODE",
       "label": "Offline-Modus nach Vorbereitung",
       "type": "string",
@@ -130,7 +123,6 @@
       "WEBUI_URL",
       "WEBUI_ADMIN_EMAIL",
       "WEBUI_ADMIN_NAME",
-      "OLLAMA_BASE_URL",
       "OFFLINE_MODE"
     ]
   }
