@@ -1,0 +1,126 @@
+name: Build seven KIUnit custom OCI images
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/build-seven-custom-images.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: kiunit-custom-images-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  build:
+    name: Build ${{ matrix.slug }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    permissions:
+      contents: read
+      packages: write
+    strategy:
+      fail-fast: false
+      max-parallel: 7
+      matrix:
+        slug:
+          - kiunit-bonsai-bim
+          - kiunit-openheatloss
+          - kiunit-erp-handwerk
+          - kiunit-opengewerk
+          - kiunit-carstio
+          - kiunit-openfront-dealership
+          - kiunit-ark-core
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Build, push and verify immutable digest
+        env:
+          REGISTRY_PREFIX: ghcr.io/${{ github.repository_owner }}
+          RELEASE_TAG: rc-${{ github.sha }}-${{ github.run_attempt }}
+          APP_SLUG: ${{ matrix.slug }}
+        run: python3 scripts/build_one_custom_image.py "$APP_SLUG"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: digest-${{ matrix.slug }}
+          path: build-output/${{ matrix.slug }}.json
+          if-no-files-found: error
+  pin:
+    name: Verify all seven digests and update test catalog
+    if: github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      packages: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: digest-*
+          path: build-output/locks
+          merge-multiple: true
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Validate provenance and registry availability
+        shell: bash
+        run: |
+          set -euo pipefail
+          git diff --exit-code "$GITHUB_SHA" HEAD -- image-builds scripts/build_one_custom_image.py scripts/patch_custom_image_digests.py
+          python3 - <<'PY'
+          import json, os, re, subprocess
+          from pathlib import Path
+          spec = json.loads(Path("image-builds/build-spec.json").read_text())["images"]
+          items = [json.loads(p.read_text()) for p in Path("build-output/locks").glob("*.json")]
+          expected = {i["slug"]: i["image_name"] for i in spec}
+          assert len(expected) == len(items) == 7
+          assert {i["slug"] for i in items} == set(expected)
+          registry = "ghcr.io/" + os.environ["GITHUB_REPOSITORY_OWNER"].lower()
+          for item in items:
+              assert item["build_catalog_commit"] == os.environ["GITHUB_SHA"]
+              prefix = registry + "/" + expected[item["slug"]] + "@sha256:"
+              assert item["immutable_ref"].startswith(prefix)
+              assert re.fullmatch(r"[a-f0-9]{64}", item["immutable_ref"][len(prefix):])
+              subprocess.run(["docker", "buildx", "imagetools", "inspect", item["immutable_ref"]], check=True)
+          Path("image-builds/image-lock.json").write_text(json.dumps({"version":1,"images":items}, indent=2)+"\n")
+          PY
+      - name: Pin images and validate the existing catalog without restoring old files
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 scripts/patch_custom_image_digests.py . --lock image-builds/image-lock.json
+          python3 scripts/validate_release_candidate.py . --release
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          p=Path("RELEASE_STATUS.json")
+          d=json.loads(p.read_text())
+          d.update(customOciImagesMissing=0, customOciImagesBuilt=7,
+                   customImageBuildRun=os.environ["GITHUB_RUN_ID"],
+                   customImageBuildCatalogCommit=os.environ["GITHUB_SHA"],
+                   publicationGate="TEST_ONLY_LIVE_INSTALL_AND_REGISTRY_ACCESS_NOT_VERIFIED")
+          p.write_text(json.dumps(d,indent=2)+"\n")
+          PY
+      - name: Commit only image references and build evidence
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add catalog.json RELEASE_STATUS.json image-builds/image-lock.json kiunit-*/manifest.json
+          git diff --cached --stat
+          git commit -m "Pin seven built OCI images in TEST catalog (live tests pending)"
+          git push origin HEAD:main
