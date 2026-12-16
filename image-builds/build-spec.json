@@ -44,7 +44,7 @@
       "image_name": "kiunit-carstio-web",
       "strategy": "overlay-dockerfile",
       "repo": "https://github.com/carstio/carstio.git",
-      "ref": "main",
+      "ref": "master",
       "overlay": "image-builds/carstio",
       "source": "https://github.com/carstio/carstio",
       "smoke": "MariaDB migration + HTTP 8080; no fixtures"
@@ -54,7 +54,7 @@
       "image_name": "kiunit-openfront-dealership",
       "strategy": "overlay-dockerfile",
       "repo": "https://github.com/openshiporg/openfront-dealership.git",
-      "ref": "main",
+      "ref": "master",
       "overlay": "image-builds/openfront-dealership",
       "source": "https://github.com/openshiporg/openfront-dealership",
       "smoke": "PostgreSQL migration + HTTP 3000; production requires five S3 values"
