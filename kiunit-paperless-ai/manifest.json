@@ -4,7 +4,7 @@
   "type": "application",
   "version": "2026.12.4",
   "versionLockMode": "strict",
-  "description": "Lokale KI-Ergänzung für Paperless-ngx: Dokumentenanalyse, Klassifikation und Suche mit einem eigenen Modellserver.",
+  "description": "Lokale KI-Ergänzung für Paperless-ngx: Dokumentenanalyse, Klassifikation und Suche mit einem eigenen Modellserver. Paperless-Verbindung, API-Token und KI-Anbieter werden ausschließlich im geschützten nativen Setup bzw. in den App-Einstellungen eingerichtet.",
   "url": "https://github.com/clusterzx/paperless-ai",
   "documentation": "https://github.com/clusterzx/paperless-ai",
   "category": "productivity",
@@ -99,30 +99,6 @@
       "required": false,
       "default": "admin",
       "advanced": true
-    },
-    {
-      "key": "PAPERLESS_API_URL",
-      "label": "Paperless-ngx-Basisadresse",
-      "type": "string",
-      "required": true
-    },
-    {
-      "key": "PAPERLESS_API_TOKEN",
-      "label": "Berechtigter Paperless-API-Token",
-      "type": "secret",
-      "required": true
-    },
-    {
-      "key": "OLLAMA_API_URL",
-      "label": "Lokale Ollama-Basisadresse",
-      "type": "string",
-      "required": true
-    },
-    {
-      "key": "OLLAMA_MODEL",
-      "label": "Installiertes Ollama-Modell",
-      "type": "string",
-      "required": true
     }
   ],
   "tags": [
@@ -134,18 +110,13 @@
   "env_vars": {
     "fixed": {
       "KIUNIT_UPSTREAM": "http://{{SERVICE:backend}}:3000",
-      "KIUNIT_WEB_USER": "admin",
-      "AI_PROVIDER": "ollama"
+      "KIUNIT_WEB_USER": "admin"
     },
     "generated": [
       "KIUNIT_WEB_PASSWORD"
     ],
     "configurable": [
-      "KIUNIT_WEB_USER",
-      "PAPERLESS_API_URL",
-      "PAPERLESS_API_TOKEN",
-      "OLLAMA_API_URL",
-      "OLLAMA_MODEL"
+      "KIUNIT_WEB_USER"
     ]
   }
 }
