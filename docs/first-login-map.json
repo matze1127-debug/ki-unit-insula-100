@@ -1,0 +1,1543 @@
+{
+  "schema_version": 1,
+  "policy": "Per deployment generated secrets only. Never copy tenant password; never expose other_generated_secret_refs or review_secret_refs as user login. No automatic public exposure. Static metadata; live authentication must be verified.",
+  "entries": {
+    "kiunit-hermes": {
+      "mode": "generated_login",
+      "username": {
+        "source": "configuration_or_default",
+        "key": "HERMES_DASHBOARD_BASIC_AUTH_USERNAME",
+        "default": "admin"
+      },
+      "login_secret_refs": [
+        "HERMES_DASHBOARD_BASIC_AUTH_PASSWORD"
+      ],
+      "service_access_secret_refs": [],
+      "review_secret_refs": [],
+      "other_generated_secret_refs": [
+        "HERMES_DASHBOARD_BASIC_AUTH_SECRET"
+      ],
+      "verification": "STATIC_ONLY",
+      "release_ready": false
+    },
+    "kiunit-open-webui": {
+      "mode": "generated_login",
+      "username": {
+        "source": "configuration",
+        "key": "WEBUI_ADMIN_EMAIL"
+      },
+      "login_secret_refs": [
+        "WEBUI_ADMIN_PASSWORD"
+      ],
+      "service_access_secret_refs": [],
+      "review_secret_refs": [],
+      "other_generated_secret_refs": [
+        "WEBUI_SECRET_KEY"
+      ],
+      "verification": "STATIC_ONLY",
+      "release_ready": false
+    },
+    "kiunit-langflow": {
+      "mode": "generated_login",
+      "username": {
+        "source": "configuration_or_default",
+        "key": "LANGFLOW_SUPERUSER",
+        "default": "admin"
+      },
+      "login_secret_refs": [
+        "LANGFLOW_SUPERUSER_PASSWORD"
+      ],
+      "service_access_secret_refs": [],
+      "review_secret_refs": [],
+      "other_generated_secret_refs": [
+        "POSTGRES_PASSWORD",
+        "LANGFLOW_SECRET_KEY"
+      ],
+      "verification": "STATIC_ONLY",
+      "release_ready": false
+    },
+    "kiunit-anythingllm": {
+      "mode": "first_run_setup",
+      "username": {
+        "source": "not_applicable"
+      },
+      "login_secret_refs": [],
+      "service_access_secret_refs": [],
+      "review_secret_refs": [],
+      "other_generated_secret_refs": [
+        "AUTH_TOKEN",
+        "JWT_SECRET",
+        "SIG_KEY",
+        "SIG_SALT"
+      ],
+      "verification": "STATIC_ONLY",
+      "release_ready": false
+    },
+    "kiunit-autogen-studio": {
+      "mode": "generated_login",
+      "username": {
+        "source": "configuration_or_default",
+        "key": "KIUNIT_WEB_USER",
+        "default": "admin"
+      },
+      "login_secret_refs": [
+        "KIUNIT_WEB_PASSWORD"
+      ],
+      "service_access_secret_refs": [],
+      "review_secret_refs": [],
+      "other_generated_secret_refs": [],
+      "verification": "STATIC_ONLY",
+      "release_ready": false
+    },
+    "kiunit-agent-zero": {
+      "mode": "generated_login",
+      "username": {
+        "source": "configuration_or_default",
+        "key": "KIUNIT_WEB_USER",
+        "default": "admin"
+      },
+      "login_secret_refs": [
+        "KIUNIT_WEB_PASSWORD"
+      ],
+      "service_access_secret_refs": [],
+      "review_secret_refs": [],
+      "other_generated_secret_refs": [],
+      "verification": "STATIC_ONLY",
+      "release_ready": false
+    },
+    "kiunit-perplexica": {
+      "mode": "generated_login",
+      "username": {
+        "source": "configuration_or_default",
+        "key": "KIUNIT_WEB_USER",
+        "default": "admin"
+      },
+      "login_secret_refs": [
+        "KIUNIT_WEB_PASSWORD"
+      ],
+      "service_access_secret_refs": [],
+      "review_secret_refs": [],
+      "other_generated_secret_refs": [],
+      "verification": "STATIC_ONLY",
+      "release_ready": false
+    },
+    "kiunit-paperless-ai": {
+      "mode": "generated_login",
+      "username": {
+        "source": "configuration_or_default",
+        "key": "KIUNIT_WEB_USER",
+        "default": "admin"
+      },
+      "login_secret_refs": [
+        "KIUNIT_WEB_PASSWORD"
+      ],
+      "service_access_secret_refs": [],
+      "review_secret_refs": [],
+      "other_generated_secret_refs": [],
+      "verification": "STATIC_ONLY",
+      "release_ready": false
+    },
+    "kiunit-code-server": {
+      "mode": "generated_login",
+      "username": {
+        "source": "none"
+      },
+      "login_secret_refs": [
+        "PASSWORD"
+      ],
+      "service_access_secret_refs": [],
+      "review_secret_refs": [],
+      "other_generated_secret_refs": [],
+      "verification": "STATIC_ONLY",
+      "release_ready": false
+    },
+    "kiunit-contextforge": {
+      "mode": "generated_login",
+      "username": {
+        "source": "configuration",
+        "key": "PLATFORM_ADMIN_EMAIL"
+      },
+      "login_secret_refs": [
+        "PLATFORM_ADMIN_PASSWORD"
+      ],
+      "service_access_secret_refs": [],
+      "review_secret_refs": [],
+      "other_generated_secret_refs": [
+        "JWT_SECRET_KEY",
+        "AUTH_ENCRYPTION_SECRET",
+        "DEFAULT_USER_PASSWORD",
+        "CSRF_SECRET_KEY"
+      ],
+      "verification": "STATIC_ONLY",
+      "release_ready": false
+    },
+    "kiunit-filesystem-mcp": {
+      "mode": "generated_service_access",
+      "username": {
+        "source": "review_required"
+      },
+      "login_secret_refs": [],
+      "service_access_secret_refs": [
+        "MCP_ACCESS_TOKEN"
+      ],
+      "review_secret_refs": [],
+      "other_generated_secret_refs": [],
+      "verification": "STATIC_ONLY",
+      "release_ready": false
+    },
+    "kiunit-git-mcp": {
+      "mode": "generated_service_access",
+      "username": {
+        "source": "review_required"
+      },
+      "login_secret_refs": [],
+      "service_access_secret_refs": [
+        "MCP_ACCESS_TOKEN"
+      ],
+      "review_secret_refs": [],
+      "other_generated_secret_refs": [],
+      "verification": "STATIC_ONLY",
+      "release_ready": false
+    },
+    "kiunit-gitea-mcp": {
+      "mode": "generated_service_access",
+      "username": {
+        "source": "review_required"
+      },
+      "login_secret_refs": [],
+      "service_access_secret_refs": [
+        "MCP_ACCESS_TOKEN"
+      ],
+      "review_secret_refs": [],
+      "other_generated_secret_refs": [],
+      "verification": "STATIC_ONLY",
+      "release_ready": false
+    },
+    "kiunit-grafana-mcp": {
+      "mode": "generated_service_access",
+      "username": {
+        "source": "review_required"
+      },
+      "login_secret_refs": [],
+      "service_access_secret_refs": [
+        "MCP_GRAFANA_SERVER_TOKEN"
+      ],
+      "review_secret_refs": [],
+      "other_generated_secret_refs": [],
+      "verification": "STATIC_ONLY",
+      "release_ready": false
+    },
+    "kiunit-openapi-mcp": {
+      "mode": "generated_service_access",
+      "username": {
+        "source": "review_required"
+      },
+      "login_secret_refs": [],
+      "service_access_secret_refs": [
+        "MCP_TOKEN"
+      ],
+      "review_secret_refs": [],
+      "other_generated_secret_refs": [],
+      "verification": "STATIC_ONLY",
+      "release_ready": false
+    },
+    "kiunit-playwright-mcp": {
+      "mode": "generated_service_access",
+      "username": {
+        "source": "review_required"
+      },
+      "login_secret_refs": [],
+      "service_access_secret_refs": [
+        "MCP_ACCESS_TOKEN"
+      ],
+      "review_secret_refs": [],
+      "other_generated_secret_refs": [],
+      "verification": "STATIC_ONLY",
+      "release_ready": false
+    },
+    "kiunit-searxng-mcp": {
+      "mode": "generated_service_access",
+      "username": {
+        "source": "review_required"
+      },
+      "login_secret_refs": [],
+      "service_access_secret_refs": [
+        "MCP_ACCESS_TOKEN"
+      ],
+      "review_secret_refs": [],
+      "other_generated_secret_refs": [],
+      "verification": "STATIC_ONLY",
+      "release_ready": false
+    },
+    "kiunit-qdrant-mcp": {
+      "mode": "generated_service_access",
+      "username": {
+        "source": "review_required"
+      },
+      "login_secret_refs": [],
+      "service_access_secret_refs": [
+        "MCP_ACCESS_TOKEN"
+      ],
+      "review_secret_refs": [],
+      "other_generated_secret_refs": [],
+      "verification": "STATIC_ONLY",
+      "release_ready": false
+    },
+    "kiunit-markitdown-mcp": {
+      "mode": "generated_service_access",
+      "username": {
+        "source": "review_required"
+      },
+      "login_secret_refs": [],
+      "service_access_secret_refs": [
+        "MCP_ACCESS_TOKEN"
+      ],
+      "review_secret_refs": [],
+      "other_generated_secret_refs": [],
+      "verification": "STATIC_ONLY",
+      "release_ready": false
+    },
+    "kiunit-memory-mcp": {
+      "mode": "generated_service_access",
+      "username": {
+        "source": "review_required"
+      },
+      "login_secret_refs": [],
+      "service_access_secret_refs": [
+        "MCP_ACCESS_TOKEN"
+      ],
+      "review_secret_refs": [],
+      "other_generated_secret_refs": [],
+      "verification": "STATIC_ONLY",
+      "release_ready": false
+    },
+    "kiunit-kiwix": {
+      "mode": "no_login_declared",
+      "username": {
+        "source": "not_applicable"
+      },
+      "login_secret_refs": [],
+      "service_access_secret_refs": [],
+      "review_secret_refs": [],
+      "other_generated_secret_refs": [],
+      "verification": "STATIC_ONLY",
+      "release_ready": false
+    },
+    "kiunit-archivebox": {
+      "mode": "generated_login",
+      "username": {
+        "source": "configuration_or_default",
+        "key": "ADMIN_USERNAME",
+        "default": "admin"
+      },
+      "login_secret_refs": [
+        "ADMIN_PASSWORD"
+      ],
+      "service_access_secret_refs": [],
+      "review_secret_refs": [],
+      "other_generated_secret_refs": [
+        "SECRET_KEY"
+      ],
+      "verification": "STATIC_ONLY",
+      "release_ready": false
+    },
+    "kiunit-docling-serve": {
+      "mode": "generated_service_access",
+      "username": {
+        "source": "review_required"
+      },
+      "login_secret_refs": [],
+      "service_access_secret_refs": [
+        "DOCLING_SERVE_API_KEY"
+      ],
+      "review_secret_refs": [],
+      "other_generated_secret_refs": [],
+      "verification": "STATIC_ONLY",
+      "release_ready": false
+    },
+    "kiunit-tika": {
+      "mode": "generated_service_access",
+      "username": {
+        "source": "review_required"
+      },
+      "login_secret_refs": [],
+      "service_access_secret_refs": [
+        "MCP_ACCESS_TOKEN"
+      ],
+      "review_secret_refs": [],
+      "other_generated_secret_refs": [],
+      "verification": "STATIC_ONLY",
+      "release_ready": false
+    },
+    "kiunit-searxng": {
+      "mode": "generated_login",
+      "username": {
+        "source": "configuration_or_default",
+        "key": "KIUNIT_WEB_USER",
+        "default": "admin"
+      },
+      "login_secret_refs": [
+        "KIUNIT_WEB_PASSWORD"
+      ],
+      "service_access_secret_refs": [],
+      "review_secret_refs": [],
+      "other_generated_secret_refs": [
+        "SEARXNG_SECRET"
+      ],
+      "verification": "STATIC_ONLY",
+      "release_ready": false
+    },
+    "kiunit-changedetection": {
+      "mode": "first_run_setup",
+      "username": {
+        "source": "not_applicable"
+      },
+      "login_secret_refs": [],
+      "service_access_secret_refs": [],
+      "review_secret_refs": [],
+      "other_generated_secret_refs": [],
+      "verification": "STATIC_ONLY",
+      "release_ready": false
+    },
+    "kiunit-linkwarden": {
+      "mode": "first_run_setup",
+      "username": {
+        "source": "not_applicable"
+      },
+      "login_secret_refs": [],
+      "service_access_secret_refs": [],
+      "review_secret_refs": [],
+      "other_generated_secret_refs": [
+        "POSTGRES_PASSWORD",
+        "NEXTAUTH_SECRET"
+      ],
+      "verification": "STATIC_ONLY",
+      "release_ready": false
+    },
+    "kiunit-readeck": {
+      "mode": "generated_login",
+      "username": {
+        "source": "configuration_or_default",
+        "key": "KIUNIT_WEB_USER",
+        "default": "admin"
+      },
+      "login_secret_refs": [
+        "KIUNIT_WEB_PASSWORD"
+      ],
+      "service_access_secret_refs": [],
+      "review_secret_refs": [],
+      "other_generated_secret_refs": [],
+      "verification": "STATIC_ONLY",
+      "release_ready": false
+    },
+    "kiunit-booklore": {
+      "mode": "first_run_setup",
+      "username": {
+        "source": "not_applicable"
+      },
+      "login_secret_refs": [],
+      "service_access_secret_refs": [],
+      "review_secret_refs": [],
+      "other_generated_secret_refs": [
+        "MYSQL_PASSWORD",
+        "MYSQL_ROOT_PASSWORD"
+      ],
+      "verification": "STATIC_ONLY",
+      "release_ready": false
+    },
+    "kiunit-calibre-web": {
+      "mode": "review_required",
+      "username": {
+        "source": "review_required"
+      },
+      "login_secret_refs": [],
+      "service_access_secret_refs": [],
+      "review_secret_refs": [
+        "KI_WEB_PASSWORD"
+      ],
+      "other_generated_secret_refs": [],
+      "verification": "STATIC_ONLY",
+      "release_ready": false
+    },
+    "kiunit-node-red": {
+      "mode": "generated_login",
+      "username": {
+        "source": "configuration_or_default",
+        "key": "NODE_RED_ADMIN_USER",
+        "default": "admin"
+      },
+      "login_secret_refs": [
+        "NODE_RED_ADMIN_PASSWORD"
+      ],
+      "service_access_secret_refs": [],
+      "review_secret_refs": [],
+      "other_generated_secret_refs": [
+        "NODE_RED_CREDENTIAL_SECRET"
+      ],
+      "verification": "STATIC_ONLY",
+      "release_ready": false
+    },
+    "kiunit-kestra": {
+      "mode": "review_required",
+      "username": {
+        "source": "review_required"
+      },
+      "login_secret_refs": [],
+      "service_access_secret_refs": [],
+      "review_secret_refs": [
+        "KI_WEB_PASSWORD"
+      ],
+      "other_generated_secret_refs": [
+        "POSTGRES_PASSWORD"
+      ],
+      "verification": "STATIC_ONLY",
+      "release_ready": false
+    },
+    "kiunit-olivetin": {
+      "mode": "review_required",
+      "username": {
+        "source": "review_required"
+      },
+      "login_secret_refs": [],
+      "service_access_secret_refs": [],
+      "review_secret_refs": [],
+      "other_generated_secret_refs": [],
+      "verification": "STATIC_ONLY",
+      "release_ready": false
+    },
+    "kiunit-dagu": {
+      "mode": "generated_login",
+      "username": {
+        "source": "documented_candidate",
+        "default": "admin"
+      },
+      "login_secret_refs": [
+        "KIUNIT_ADMIN_PASSWORD"
+      ],
+      "service_access_secret_refs": [],
+      "review_secret_refs": [],
+      "other_generated_secret_refs": [],
+      "verification": "STATIC_ONLY",
+      "release_ready": false
+    },
+    "kiunit-erpnext": {
+      "mode": "generated_login",
+      "username": {
+        "source": "documented_candidate",
+        "default": "Administrator"
+      },
+      "login_secret_refs": [
+        "FRAPPE_ADMIN_PASSWORD"
+      ],
+      "service_access_secret_refs": [],
+      "review_secret_refs": [],
+      "other_generated_secret_refs": [
+        "MYSQL_ROOT_PASSWORD",
+        "FRAPPE_DB_PASSWORD",
+        "REDIS_PASSWORD"
+      ],
+      "verification": "STATIC_ONLY",
+      "release_ready": false
+    },
+    "kiunit-havewa": {
+      "mode": "generated_login",
+      "username": {
+        "source": "configuration",
+        "key": "ADMIN_EMAIL"
+      },
+      "login_secret_refs": [
+        "ADMIN_PASSWORD"
+      ],
+      "service_access_secret_refs": [],
+      "review_secret_refs": [],
+      "other_generated_secret_refs": [
+        "POSTGRES_PASSWORD",
+        "AUTH_SECRET"
+      ],
+      "verification": "STATIC_ONLY",
+      "release_ready": false
+    },
+    "kiunit-espocrm": {
+      "mode": "generated_login",
+      "username": {
+        "source": "configuration_or_default",
+        "key": "ESPOCRM_ADMIN_USERNAME",
+        "default": "admin"
+      },
+      "login_secret_refs": [
+        "ESPOCRM_ADMIN_PASSWORD"
+      ],
+      "service_access_secret_refs": [],
+      "review_secret_refs": [],
+      "other_generated_secret_refs": [
+        "MARIADB_PASSWORD",
+        "MARIADB_ROOT_PASSWORD"
+      ],
+      "verification": "STATIC_ONLY",
+      "release_ready": false
+    },
+    "kiunit-openproject": {
+      "mode": "generated_login",
+      "username": {
+        "source": "documented_candidate",
+        "default": "admin"
+      },
+      "login_secret_refs": [
+        "OPENPROJECT_SEED__ADMIN__USER__PASSWORD"
+      ],
+      "service_access_secret_refs": [],
+      "review_secret_refs": [],
+      "other_generated_secret_refs": [
+        "POSTGRES_PASSWORD",
+        "SECRET_KEY_BASE"
+      ],
+      "verification": "STATIC_ONLY",
+      "release_ready": false
+    },
+    "kiunit-kimai": {
+      "mode": "generated_login",
+      "username": {
+        "source": "configuration",
+        "key": "ADMINMAIL"
+      },
+      "login_secret_refs": [
+        "ADMINPASS"
+      ],
+      "service_access_secret_refs": [],
+      "review_secret_refs": [],
+      "other_generated_secret_refs": [
+        "MARIADB_PASSWORD",
+        "MARIADB_ROOT_PASSWORD",
+        "APP_SECRET"
+      ],
+      "verification": "STATIC_ONLY",
+      "release_ready": false
+    },
+    "kiunit-zammad": {
+      "mode": "first_run_setup",
+      "username": {
+        "source": "not_applicable"
+      },
+      "login_secret_refs": [],
+      "service_access_secret_refs": [],
+      "review_secret_refs": [],
+      "other_generated_secret_refs": [
+        "POSTGRES_PASSWORD"
+      ],
+      "verification": "STATIC_ONLY",
+      "release_ready": false
+    },
+    "kiunit-glpi": {
+      "mode": "review_required",
+      "username": {
+        "source": "review_required"
+      },
+      "login_secret_refs": [],
+      "service_access_secret_refs": [],
+      "review_secret_refs": [
+        "GLPI_ADMIN_PASSWORD"
+      ],
+      "other_generated_secret_refs": [
+        "MYSQL_PASSWORD",
+        "MYSQL_ROOT_PASSWORD"
+      ],
+      "verification": "STATIC_ONLY",
+      "release_ready": false
+    },
+    "kiunit-snipe-it": {
+      "mode": "generated_login",
+      "username": {
+        "source": "configuration_or_default",
+        "key": "KIUNIT_ADMIN_USERNAME",
+        "default": "admin"
+      },
+      "login_secret_refs": [
+        "KIUNIT_ADMIN_PASSWORD"
+      ],
+      "service_access_secret_refs": [],
+      "review_secret_refs": [],
+      "other_generated_secret_refs": [
+        "MYSQL_ROOT_PASSWORD",
+        "MYSQL_PASSWORD",
+        "KIUNIT_APP_KEY_SEED"
+      ],
+      "verification": "STATIC_ONLY",
+      "release_ready": false
+    },
+    "kiunit-easyappointments": {
+      "mode": "generated_login",
+      "username": {
+        "source": "configuration_or_default",
+        "key": "KIUNIT_ADMIN_USERNAME",
+        "default": "admin"
+      },
+      "login_secret_refs": [
+        "KIUNIT_ADMIN_PASSWORD"
+      ],
+      "service_access_secret_refs": [],
+      "review_secret_refs": [],
+      "other_generated_secret_refs": [
+        "MYSQL_ROOT_PASSWORD",
+        "MYSQL_PASSWORD"
+      ],
+      "verification": "STATIC_ONLY",
+      "release_ready": false
+    },
+    "kiunit-metabase": {
+      "mode": "first_run_setup",
+      "username": {
+        "source": "not_applicable"
+      },
+      "login_secret_refs": [],
+      "service_access_secret_refs": [],
+      "review_secret_refs": [],
+      "other_generated_secret_refs": [
+        "POSTGRES_PASSWORD"
+      ],
+      "verification": "STATIC_ONLY",
+      "release_ready": false
+    },
+    "kiunit-limesurvey": {
+      "mode": "generated_login",
+      "username": {
+        "source": "configuration_or_default",
+        "key": "ADMIN_USER",
+        "default": "admin"
+      },
+      "login_secret_refs": [
+        "ADMIN_PASSWORD"
+      ],
+      "service_access_secret_refs": [],
+      "review_secret_refs": [],
+      "other_generated_secret_refs": [
+        "MYSQL_ROOT_PASSWORD",
+        "MYSQL_PASSWORD"
+      ],
+      "verification": "STATIC_ONLY",
+      "release_ready": false
+    },
+    "kiunit-matomo": {
+      "mode": "first_run_setup",
+      "username": {
+        "source": "not_applicable"
+      },
+      "login_secret_refs": [],
+      "service_access_secret_refs": [],
+      "review_secret_refs": [],
+      "other_generated_secret_refs": [
+        "KIUNIT_MATOMO_DATABASE_PASSWORD",
+        "KIUNIT_MYSQL_ROOT_PASSWORD"
+      ],
+      "verification": "STATIC_ONLY",
+      "release_ready": false
+    },
+    "kiunit-libreoffice": {
+      "mode": "generated_login",
+      "username": {
+        "source": "configuration_or_default",
+        "key": "CUSTOM_USER",
+        "default": "admin"
+      },
+      "login_secret_refs": [
+        "PASSWORD"
+      ],
+      "service_access_secret_refs": [],
+      "review_secret_refs": [],
+      "other_generated_secret_refs": [],
+      "verification": "STATIC_ONLY",
+      "release_ready": false
+    },
+    "kiunit-nextcloud": {
+      "mode": "generated_login",
+      "username": {
+        "source": "configuration_or_default",
+        "key": "NEXTCLOUD_ADMIN_USER",
+        "default": "admin"
+      },
+      "login_secret_refs": [
+        "NEXTCLOUD_ADMIN_PASSWORD"
+      ],
+      "service_access_secret_refs": [],
+      "review_secret_refs": [],
+      "other_generated_secret_refs": [
+        "POSTGRES_PASSWORD"
+      ],
+      "verification": "STATIC_ONLY",
+      "release_ready": false
+    },
+    "kiunit-paperless": {
+      "mode": "generated_login",
+      "username": {
+        "source": "configuration_or_default",
+        "key": "PAPERLESS_ADMIN_USER",
+        "default": "admin"
+      },
+      "login_secret_refs": [
+        "PAPERLESS_ADMIN_PASSWORD"
+      ],
+      "service_access_secret_refs": [],
+      "review_secret_refs": [],
+      "other_generated_secret_refs": [
+        "POSTGRES_PASSWORD",
+        "PAPERLESS_SECRET_KEY"
+      ],
+      "verification": "STATIC_ONLY",
+      "release_ready": false
+    },
+    "kiunit-bookstack": {
+      "mode": "first_run_setup",
+      "username": {
+        "source": "not_applicable"
+      },
+      "login_secret_refs": [],
+      "service_access_secret_refs": [],
+      "review_secret_refs": [],
+      "other_generated_secret_refs": [
+        "MARIADB_PASSWORD",
+        "MARIADB_ROOT_PASSWORD",
+        "APP_KEY"
+      ],
+      "verification": "STATIC_ONLY",
+      "release_ready": false
+    },
+    "kiunit-bentopdf": {
+      "mode": "no_login_declared",
+      "username": {
+        "source": "not_applicable"
+      },
+      "login_secret_refs": [],
+      "service_access_secret_refs": [],
+      "review_secret_refs": [],
+      "other_generated_secret_refs": [],
+      "verification": "STATIC_ONLY",
+      "release_ready": false
+    },
+    "kiunit-docuseal": {
+      "mode": "first_run_setup",
+      "username": {
+        "source": "not_applicable"
+      },
+      "login_secret_refs": [],
+      "service_access_secret_refs": [],
+      "review_secret_refs": [],
+      "other_generated_secret_refs": [
+        "SECRET_KEY_BASE"
+      ],
+      "verification": "STATIC_ONLY",
+      "release_ready": false
+    },
+    "kiunit-hedgedoc": {
+      "mode": "generated_login",
+      "username": {
+        "source": "configuration",
+        "key": "KIUNIT_OWNER_EMAIL"
+      },
+      "login_secret_refs": [
+        "KIUNIT_OWNER_PASSWORD"
+      ],
+      "service_access_secret_refs": [],
+      "review_secret_refs": [],
+      "other_generated_secret_refs": [
+        "POSTGRES_PASSWORD",
+        "CMD_SESSION_SECRET"
+      ],
+      "verification": "STATIC_ONLY",
+      "release_ready": false
+    },
+    "kiunit-drawio": {
+      "mode": "no_login_declared",
+      "username": {
+        "source": "not_applicable"
+      },
+      "login_secret_refs": [],
+      "service_access_secret_refs": [],
+      "review_secret_refs": [],
+      "other_generated_secret_refs": [],
+      "verification": "STATIC_ONLY",
+      "release_ready": false
+    },
+    "kiunit-gotenberg": {
+      "mode": "generated_service_access",
+      "username": {
+        "source": "configuration_or_default",
+        "key": "GOTENBERG_API_BASIC_AUTH_USERNAME",
+        "default": "admin"
+      },
+      "login_secret_refs": [],
+      "service_access_secret_refs": [
+        "GOTENBERG_API_BASIC_AUTH_PASSWORD"
+      ],
+      "review_secret_refs": [],
+      "other_generated_secret_refs": [],
+      "verification": "STATIC_ONLY",
+      "release_ready": false
+    },
+    "kiunit-languagetool": {
+      "mode": "no_login_declared",
+      "username": {
+        "source": "not_applicable"
+      },
+      "login_secret_refs": [],
+      "service_access_secret_refs": [],
+      "review_secret_refs": [],
+      "other_generated_secret_refs": [],
+      "verification": "STATIC_ONLY",
+      "release_ready": false
+    },
+    "kiunit-freecad": {
+      "mode": "generated_login",
+      "username": {
+        "source": "configuration_or_default",
+        "key": "CUSTOM_USER",
+        "default": "admin"
+      },
+      "login_secret_refs": [
+        "PASSWORD"
+      ],
+      "service_access_secret_refs": [],
+      "review_secret_refs": [],
+      "other_generated_secret_refs": [],
+      "verification": "STATIC_ONLY",
+      "release_ready": false
+    },
+    "kiunit-gimp": {
+      "mode": "generated_login",
+      "username": {
+        "source": "configuration_or_default",
+        "key": "CUSTOM_USER",
+        "default": "admin"
+      },
+      "login_secret_refs": [
+        "PASSWORD"
+      ],
+      "service_access_secret_refs": [],
+      "review_secret_refs": [],
+      "other_generated_secret_refs": [],
+      "verification": "STATIC_ONLY",
+      "release_ready": false
+    },
+    "kiunit-wordpress": {
+      "mode": "first_run_setup",
+      "username": {
+        "source": "not_applicable"
+      },
+      "login_secret_refs": [],
+      "service_access_secret_refs": [],
+      "review_secret_refs": [],
+      "other_generated_secret_refs": [
+        "MARIADB_PASSWORD",
+        "MARIADB_ROOT_PASSWORD"
+      ],
+      "verification": "STATIC_ONLY",
+      "release_ready": false
+    },
+    "kiunit-mautic": {
+      "mode": "generated_login",
+      "username": {
+        "source": "configuration_or_default",
+        "key": "MAUTIC_ADMIN_USERNAME",
+        "default": "admin"
+      },
+      "login_secret_refs": [
+        "MAUTIC_ADMIN_PASSWORD"
+      ],
+      "service_access_secret_refs": [],
+      "review_secret_refs": [],
+      "other_generated_secret_refs": [
+        "MYSQL_PASSWORD",
+        "MYSQL_ROOT_PASSWORD"
+      ],
+      "verification": "STATIC_ONLY",
+      "release_ready": false
+    },
+    "kiunit-etherpad": {
+      "mode": "review_required",
+      "username": {
+        "source": "review_required"
+      },
+      "login_secret_refs": [],
+      "service_access_secret_refs": [],
+      "review_secret_refs": [
+        "ADMIN_PASSWORD",
+        "USER_PASSWORD"
+      ],
+      "other_generated_secret_refs": [
+        "POSTGRES_PASSWORD"
+      ],
+      "verification": "STATIC_ONLY",
+      "release_ready": false
+    },
+    "kiunit-freescout": {
+      "mode": "generated_login",
+      "username": {
+        "source": "configuration",
+        "key": "ADMIN_EMAIL"
+      },
+      "login_secret_refs": [
+        "ADMIN_PASS"
+      ],
+      "service_access_secret_refs": [],
+      "review_secret_refs": [],
+      "other_generated_secret_refs": [
+        "MYSQL_PASSWORD",
+        "MYSQL_ROOT_PASSWORD"
+      ],
+      "verification": "STATIC_ONLY",
+      "release_ready": false
+    },
+    "kiunit-pretix": {
+      "mode": "generated_login",
+      "username": {
+        "source": "configuration",
+        "key": "PRETIX_ADMIN_EMAIL"
+      },
+      "login_secret_refs": [
+        "PRETIX_ADMIN_PASSWORD"
+      ],
+      "service_access_secret_refs": [],
+      "review_secret_refs": [],
+      "other_generated_secret_refs": [
+        "POSTGRES_PASSWORD"
+      ],
+      "verification": "STATIC_ONLY",
+      "release_ready": false
+    },
+    "kiunit-calnode": {
+      "mode": "review_required",
+      "username": {
+        "source": "review_required"
+      },
+      "login_secret_refs": [],
+      "service_access_secret_refs": [],
+      "review_secret_refs": [],
+      "other_generated_secret_refs": [],
+      "verification": "STATIC_ONLY",
+      "release_ready": false
+    },
+    "kiunit-gotify": {
+      "mode": "generated_login",
+      "username": {
+        "source": "documented_candidate",
+        "default": "admin"
+      },
+      "login_secret_refs": [
+        "GOTIFY_DEFAULTUSER_PASS"
+      ],
+      "service_access_secret_refs": [],
+      "review_secret_refs": [],
+      "other_generated_secret_refs": [],
+      "verification": "STATIC_ONLY",
+      "release_ready": false
+    },
+    "kiunit-gitea": {
+      "mode": "first_run_setup",
+      "username": {
+        "source": "not_applicable"
+      },
+      "login_secret_refs": [],
+      "service_access_secret_refs": [],
+      "review_secret_refs": [],
+      "other_generated_secret_refs": [],
+      "verification": "STATIC_ONLY",
+      "release_ready": false
+    },
+    "kiunit-vaultwarden": {
+      "mode": "generated_service_access",
+      "username": {
+        "source": "none"
+      },
+      "login_secret_refs": [],
+      "service_access_secret_refs": [
+        "ADMIN_TOKEN"
+      ],
+      "review_secret_refs": [],
+      "other_generated_secret_refs": [],
+      "verification": "STATIC_ONLY",
+      "release_ready": false
+    },
+    "kiunit-uptime-kuma": {
+      "mode": "first_run_setup",
+      "username": {
+        "source": "not_applicable"
+      },
+      "login_secret_refs": [],
+      "service_access_secret_refs": [],
+      "review_secret_refs": [],
+      "other_generated_secret_refs": [],
+      "verification": "STATIC_ONLY",
+      "release_ready": false
+    },
+    "kiunit-keycloak": {
+      "mode": "generated_login",
+      "username": {
+        "source": "configuration_or_default",
+        "key": "KC_BOOTSTRAP_ADMIN_USERNAME",
+        "default": "admin"
+      },
+      "login_secret_refs": [
+        "KC_BOOTSTRAP_ADMIN_PASSWORD"
+      ],
+      "service_access_secret_refs": [],
+      "review_secret_refs": [],
+      "other_generated_secret_refs": [
+        "POSTGRES_PASSWORD"
+      ],
+      "verification": "STATIC_ONLY",
+      "release_ready": false
+    },
+    "kiunit-healthchecks": {
+      "mode": "generated_login",
+      "username": {
+        "source": "configuration",
+        "key": "SUPERUSER_EMAIL"
+      },
+      "login_secret_refs": [
+        "SUPERUSER_PASSWORD"
+      ],
+      "service_access_secret_refs": [],
+      "review_secret_refs": [],
+      "other_generated_secret_refs": [
+        "SECRET_KEY"
+      ],
+      "verification": "STATIC_ONLY",
+      "release_ready": false
+    },
+    "kiunit-grafana": {
+      "mode": "generated_login",
+      "username": {
+        "source": "configuration_or_default",
+        "key": "GF_SECURITY_ADMIN_USER",
+        "default": "admin"
+      },
+      "login_secret_refs": [
+        "GF_SECURITY_ADMIN_PASSWORD"
+      ],
+      "service_access_secret_refs": [],
+      "review_secret_refs": [],
+      "other_generated_secret_refs": [],
+      "verification": "STATIC_ONLY",
+      "release_ready": false
+    },
+    "kiunit-syncthing": {
+      "mode": "review_required",
+      "username": {
+        "source": "review_required"
+      },
+      "login_secret_refs": [],
+      "service_access_secret_refs": [],
+      "review_secret_refs": [
+        "KI_WEB_PASSWORD"
+      ],
+      "other_generated_secret_refs": [],
+      "verification": "STATIC_ONLY",
+      "release_ready": false
+    },
+    "kiunit-jupyterlab": {
+      "mode": "generated_service_access",
+      "username": {
+        "source": "none"
+      },
+      "login_secret_refs": [],
+      "service_access_secret_refs": [
+        "JUPYTER_TOKEN"
+      ],
+      "review_secret_refs": [],
+      "other_generated_secret_refs": [],
+      "verification": "STATIC_ONLY",
+      "release_ready": false
+    },
+    "kiunit-apprise-api": {
+      "mode": "review_required",
+      "username": {
+        "source": "review_required"
+      },
+      "login_secret_refs": [],
+      "service_access_secret_refs": [],
+      "review_secret_refs": [
+        "KI_WEB_PASSWORD"
+      ],
+      "other_generated_secret_refs": [],
+      "verification": "STATIC_ONLY",
+      "release_ready": false
+    },
+    "kiunit-khoj": {
+      "mode": "generated_login",
+      "username": {
+        "source": "configuration",
+        "key": "KHOJ_ADMIN_EMAIL"
+      },
+      "login_secret_refs": [
+        "KIUNIT_WEB_PASSWORD",
+        "KHOJ_ADMIN_PASSWORD"
+      ],
+      "service_access_secret_refs": [],
+      "review_secret_refs": [],
+      "other_generated_secret_refs": [
+        "POSTGRES_PASSWORD",
+        "KHOJ_DJANGO_SECRET_KEY",
+        "SEARXNG_SECRET"
+      ],
+      "verification": "STATIC_ONLY",
+      "release_ready": false
+    },
+    "kiunit-unstructured": {
+      "mode": "no_login_declared",
+      "username": {
+        "source": "not_applicable"
+      },
+      "login_secret_refs": [],
+      "service_access_secret_refs": [],
+      "review_secret_refs": [],
+      "other_generated_secret_refs": [],
+      "verification": "STATIC_ONLY",
+      "release_ready": false
+    },
+    "kiunit-labelstudio": {
+      "mode": "first_run_setup",
+      "username": {
+        "source": "not_applicable"
+      },
+      "login_secret_refs": [],
+      "service_access_secret_refs": [],
+      "review_secret_refs": [],
+      "other_generated_secret_refs": [],
+      "verification": "STATIC_ONLY",
+      "release_ready": false
+    },
+    "kiunit-kokoro-web": {
+      "mode": "generated_service_access",
+      "username": {
+        "source": "review_required"
+      },
+      "login_secret_refs": [],
+      "service_access_secret_refs": [
+        "KIUNIT_API_KEY"
+      ],
+      "review_secret_refs": [],
+      "other_generated_secret_refs": [],
+      "verification": "STATIC_ONLY",
+      "release_ready": false
+    },
+    "kiunit-n8n": {
+      "mode": "first_run_setup",
+      "username": {
+        "source": "not_applicable"
+      },
+      "login_secret_refs": [],
+      "service_access_secret_refs": [],
+      "review_secret_refs": [],
+      "other_generated_secret_refs": [
+        "N8N_ENCRYPTION_KEY"
+      ],
+      "verification": "STATIC_ONLY",
+      "release_ready": false
+    },
+    "kiunit-omni-tools": {
+      "mode": "no_login_declared",
+      "username": {
+        "source": "not_applicable"
+      },
+      "login_secret_refs": [],
+      "service_access_secret_refs": [],
+      "review_secret_refs": [],
+      "other_generated_secret_refs": [],
+      "verification": "STATIC_ONLY",
+      "release_ready": false
+    },
+    "kiunit-cyberchef": {
+      "mode": "no_login_declared",
+      "username": {
+        "source": "not_applicable"
+      },
+      "login_secret_refs": [],
+      "service_access_secret_refs": [],
+      "review_secret_refs": [],
+      "other_generated_secret_refs": [],
+      "verification": "STATIC_ONLY",
+      "release_ready": false
+    },
+    "kiunit-privatebin": {
+      "mode": "review_required",
+      "username": {
+        "source": "review_required"
+      },
+      "login_secret_refs": [],
+      "service_access_secret_refs": [],
+      "review_secret_refs": [
+        "KI_WEB_PASSWORD"
+      ],
+      "other_generated_secret_refs": [],
+      "verification": "STATIC_ONLY",
+      "release_ready": false
+    },
+    "kiunit-ntfy": {
+      "mode": "review_required",
+      "username": {
+        "source": "review_required"
+      },
+      "login_secret_refs": [],
+      "service_access_secret_refs": [],
+      "review_secret_refs": [],
+      "other_generated_secret_refs": [],
+      "verification": "STATIC_ONLY",
+      "release_ready": false
+    },
+    "kiunit-zotero": {
+      "mode": "generated_login",
+      "username": {
+        "source": "configuration_or_default",
+        "key": "CUSTOM_USER",
+        "default": "admin"
+      },
+      "login_secret_refs": [
+        "PASSWORD"
+      ],
+      "service_access_secret_refs": [],
+      "review_secret_refs": [],
+      "other_generated_secret_refs": [],
+      "verification": "STATIC_ONLY",
+      "release_ready": false
+    },
+    "kiunit-memos": {
+      "mode": "first_run_setup",
+      "username": {
+        "source": "not_applicable"
+      },
+      "login_secret_refs": [],
+      "service_access_secret_refs": [],
+      "review_secret_refs": [],
+      "other_generated_secret_refs": [],
+      "verification": "STATIC_ONLY",
+      "release_ready": false
+    },
+    "kiunit-openobserve": {
+      "mode": "generated_login",
+      "username": {
+        "source": "configuration",
+        "key": "KIUNIT_ADMIN_EMAIL"
+      },
+      "login_secret_refs": [
+        "KIUNIT_ROOT_PASSWORD"
+      ],
+      "service_access_secret_refs": [],
+      "review_secret_refs": [],
+      "other_generated_secret_refs": [],
+      "verification": "STATIC_ONLY",
+      "release_ready": false
+    },
+    "kiunit-pairdrop": {
+      "mode": "no_login_declared",
+      "username": {
+        "source": "not_applicable"
+      },
+      "login_secret_refs": [],
+      "service_access_secret_refs": [],
+      "review_secret_refs": [],
+      "other_generated_secret_refs": [],
+      "verification": "STATIC_ONLY",
+      "release_ready": false
+    },
+    "kiunit-filebrowser": {
+      "mode": "first_run_setup",
+      "username": {
+        "source": "not_applicable"
+      },
+      "login_secret_refs": [],
+      "service_access_secret_refs": [],
+      "review_secret_refs": [],
+      "other_generated_secret_refs": [],
+      "verification": "STATIC_ONLY",
+      "release_ready": false
+    },
+    "kiunit-filezilla": {
+      "mode": "generated_login",
+      "username": {
+        "source": "configuration_or_default",
+        "key": "CUSTOM_USER",
+        "default": "admin"
+      },
+      "login_secret_refs": [
+        "PASSWORD"
+      ],
+      "service_access_secret_refs": [],
+      "review_secret_refs": [],
+      "other_generated_secret_refs": [],
+      "verification": "STATIC_ONLY",
+      "release_ready": false
+    },
+    "kiunit-bonsai-bim": {
+      "mode": "generated_login",
+      "username": {
+        "source": "configuration_or_default",
+        "key": "CUSTOM_USER",
+        "default": "admin"
+      },
+      "login_secret_refs": [
+        "PASSWORD"
+      ],
+      "service_access_secret_refs": [],
+      "review_secret_refs": [],
+      "other_generated_secret_refs": [],
+      "verification": "STATIC_ONLY",
+      "release_ready": false
+    },
+    "kiunit-openecraft": {
+      "mode": "generated_login",
+      "username": {
+        "source": "documented_candidate",
+        "default": "admin"
+      },
+      "login_secret_refs": [
+        "OPENECRAFT_ADMIN_PASSWORD",
+        "OPENECRAFT_PROJECT_ADMIN_PASSWORD"
+      ],
+      "service_access_secret_refs": [],
+      "review_secret_refs": [],
+      "other_generated_secret_refs": [
+        "OPENECRAFT_TOKEN",
+        "OPENECRAFT_PROJECT_TOKEN"
+      ],
+      "verification": "STATIC_ONLY",
+      "release_ready": false
+    },
+    "kiunit-openems": {
+      "mode": "review_required",
+      "username": {
+        "source": "review_required"
+      },
+      "login_secret_refs": [],
+      "service_access_secret_refs": [],
+      "review_secret_refs": [],
+      "other_generated_secret_refs": [],
+      "verification": "STATIC_ONLY",
+      "release_ready": false
+    },
+    "kiunit-openheatloss": {
+      "mode": "first_run_setup",
+      "username": {
+        "source": "not_applicable"
+      },
+      "login_secret_refs": [],
+      "service_access_secret_refs": [],
+      "review_secret_refs": [],
+      "other_generated_secret_refs": [
+        "POSTGRES_PASSWORD",
+        "JWT_SECRET"
+      ],
+      "verification": "STATIC_ONLY",
+      "release_ready": false
+    },
+    "kiunit-erp-handwerk": {
+      "mode": "first_run_setup",
+      "username": {
+        "source": "not_applicable"
+      },
+      "login_secret_refs": [],
+      "service_access_secret_refs": [],
+      "review_secret_refs": [],
+      "other_generated_secret_refs": [
+        "MARIADB_ROOT_PASSWORD",
+        "MARIADB_PASSWORD",
+        "APP_SECRET"
+      ],
+      "verification": "STATIC_ONLY",
+      "release_ready": false
+    },
+    "kiunit-opengewerk": {
+      "mode": "first_run_setup",
+      "username": {
+        "source": "not_applicable"
+      },
+      "login_secret_refs": [],
+      "service_access_secret_refs": [],
+      "review_secret_refs": [],
+      "other_generated_secret_refs": [
+        "POSTGRES_PASSWORD",
+        "SESSION_SECRET"
+      ],
+      "verification": "STATIC_ONLY",
+      "release_ready": false
+    },
+    "kiunit-carstio": {
+      "mode": "first_run_setup",
+      "username": {
+        "source": "not_applicable"
+      },
+      "login_secret_refs": [],
+      "service_access_secret_refs": [],
+      "review_secret_refs": [],
+      "other_generated_secret_refs": [
+        "MARIADB_ROOT_PASSWORD",
+        "MARIADB_PASSWORD",
+        "APP_SECRET"
+      ],
+      "verification": "STATIC_ONLY",
+      "release_ready": false
+    },
+    "kiunit-openfront-dealership": {
+      "mode": "first_run_setup",
+      "username": {
+        "source": "not_applicable"
+      },
+      "login_secret_refs": [],
+      "service_access_secret_refs": [],
+      "review_secret_refs": [],
+      "other_generated_secret_refs": [
+        "POSTGRES_PASSWORD",
+        "SESSION_SECRET"
+      ],
+      "verification": "STATIC_ONLY",
+      "release_ready": false
+    },
+    "kiunit-ark-core": {
+      "mode": "first_run_setup",
+      "username": {
+        "source": "not_applicable"
+      },
+      "login_secret_refs": [],
+      "service_access_secret_refs": [],
+      "review_secret_refs": [],
+      "other_generated_secret_refs": [
+        "MARIADB_ROOT_PASSWORD",
+        "MARIADB_PASSWORD",
+        "APP_KEY",
+        "REDIS_PASSWORD"
+      ],
+      "verification": "STATIC_ONLY",
+      "release_ready": false
+    },
+    "kiunit-jitsi-meet": {
+      "mode": "no_login_declared",
+      "username": {
+        "source": "not_applicable"
+      },
+      "login_secret_refs": [],
+      "service_access_secret_refs": [],
+      "review_secret_refs": [],
+      "other_generated_secret_refs": [
+        "JICOFO_AUTH_PASSWORD",
+        "JVB_AUTH_PASSWORD",
+        "JICOFO_COMPONENT_SECRET"
+      ],
+      "verification": "STATIC_ONLY",
+      "release_ready": false
+    },
+    "kiunit-moodle": {
+      "mode": "generated_login",
+      "username": {
+        "source": "documented_candidate",
+        "default": "admin"
+      },
+      "login_secret_refs": [
+        "MOODLE_PASSWORD"
+      ],
+      "service_access_secret_refs": [],
+      "review_secret_refs": [],
+      "other_generated_secret_refs": [
+        "POSTGRES_PASSWORD"
+      ],
+      "verification": "STATIC_ONLY",
+      "release_ready": false
+    }
+  }
+}
