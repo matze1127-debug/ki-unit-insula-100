@@ -62,7 +62,13 @@ def main():
             configuration[key] = value
         elif p.get("required"):
             missing.append(key)
+    login_map = json.loads((ROOT / "docs" / "first-login-map.json").read_text())["entries"]
+    login = login_map.get(args.app, {"mode": "review_required", "release_ready": False})
+    for key in login.get("login_secret_refs", []) + login.get("service_access_secret_refs", []):
+        if key not in generated:
+            parser.error("Stale first-login mapping: " + key)
     print(json.dumps({"entry": args.app, "configuration": configuration,
+                      "first_login": {k: v for k, v in login.items() if k not in ("other_generated_secret_refs", "review_secret_refs")},
                       "remaining_required_inputs": missing,
                       "generated_by_insula": sorted(generated),
                       "status": "NEEDS_INPUT" if missing else "PARAMETERS_PREPARED_NOT_DEPLOYED"},
