@@ -4,7 +4,7 @@
   "type": "application",
   "version": "2026.12.4",
   "versionLockMode": "strict",
-  "description": "Lokaler Dokumentenchat mit Arbeitsbereichen, integrierter SQLite-/LanceDB-Speicherung und MCP-Client.",
+  "description": "Lokaler Dokumentenchat mit Arbeitsbereichen, integrierter SQLite-/LanceDB-Speicherung und MCP-Client. Modellanbieter und Modell werden im nativen Ersteinrichtungsassistenten oder in den App-Einstellungen ausgewählt.",
   "url": "https://github.com/mintplex-labs/anything-llm",
   "documentation": "https://github.com/mintplex-labs/anything-llm",
   "category": "productivity",
@@ -73,20 +73,7 @@
     "period_seconds": 30,
     "port": 3001
   },
-  "parameters": [
-    {
-      "key": "OLLAMA_BASE_PATH",
-      "label": "Ollama-Basisadresse ohne /v1",
-      "type": "string",
-      "required": true
-    },
-    {
-      "key": "OLLAMA_MODEL_PREF",
-      "label": "Bereits installiertes Ollama-Modell",
-      "type": "string",
-      "required": true
-    }
-  ],
+  "parameters": [],
   "tags": [
     "kiunit",
     "open-source",
@@ -98,7 +85,6 @@
       "SERVER_PORT": "3001",
       "STORAGE_DIR": "/app/server/storage",
       "DISABLE_TELEMETRY": "true",
-      "LLM_PROVIDER": "ollama",
       "EMBEDDING_ENGINE": "native",
       "VECTOR_DB": "lancedb"
     },
@@ -108,9 +94,6 @@
       "SIG_KEY",
       "SIG_SALT"
     ],
-    "configurable": [
-      "OLLAMA_BASE_PATH",
-      "OLLAMA_MODEL_PREF"
-    ]
+    "configurable": []
   }
 }
