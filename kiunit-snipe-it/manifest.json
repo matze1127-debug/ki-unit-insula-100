@@ -116,9 +116,10 @@
       "key": "KIUNIT_ADMIN_USERNAME",
       "label": "Administratorname",
       "type": "string",
-      "required": true,
+      "required": false,
       "description": "",
-      "default": "admin"
+      "default": "admin",
+      "advanced": true
     },
     {
       "key": "KIUNIT_ADMIN_FIRST_NAME",
