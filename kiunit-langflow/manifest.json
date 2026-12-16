@@ -99,7 +99,8 @@
       "label": "Administrator",
       "type": "string",
       "required": false,
-      "default": "operator"
+      "default": "admin",
+      "advanced": true
     }
   ],
   "tags": [
@@ -119,7 +120,7 @@
       "LANGFLOW_HOST": "0.0.0.0",
       "LANGFLOW_PORT": "7860",
       "DO_NOT_TRACK": "true",
-      "LANGFLOW_SUPERUSER": "operator"
+      "LANGFLOW_SUPERUSER": "admin"
     },
     "generated": [
       "POSTGRES_PASSWORD",

@@ -1,0 +1,174 @@
+[
+  {
+    "code": "kiunit-unstructured",
+    "changes": [],
+    "required": [],
+    "generated": [],
+    "login_defaults": [],
+    "status": "STATIC_ONLY"
+  },
+  {
+    "code": "kiunit-labelstudio",
+    "changes": [],
+    "required": [
+      "KIUNIT_PUBLIC_HOSTNAME"
+    ],
+    "generated": [],
+    "login_defaults": [],
+    "status": "STATIC_ONLY"
+  },
+  {
+    "code": "kiunit-kokoro-web",
+    "changes": [],
+    "required": [],
+    "generated": [
+      "KIUNIT_API_KEY"
+    ],
+    "login_defaults": [],
+    "status": "STATIC_ONLY"
+  },
+  {
+    "code": "kiunit-n8n",
+    "changes": [
+      "TZ: advanced"
+    ],
+    "required": [
+      "N8N_PUBLIC_DOMAIN"
+    ],
+    "generated": [
+      "N8N_ENCRYPTION_KEY"
+    ],
+    "login_defaults": [],
+    "status": "STATIC_ONLY"
+  },
+  {
+    "code": "kiunit-omni-tools",
+    "changes": [],
+    "required": [],
+    "generated": [],
+    "login_defaults": [],
+    "status": "STATIC_ONLY"
+  },
+  {
+    "code": "kiunit-cyberchef",
+    "changes": [],
+    "required": [],
+    "generated": [],
+    "login_defaults": [],
+    "status": "STATIC_ONLY"
+  },
+  {
+    "code": "kiunit-privatebin",
+    "changes": [],
+    "required": [],
+    "generated": [
+      "KI_WEB_PASSWORD"
+    ],
+    "login_defaults": [],
+    "status": "STATIC_ONLY"
+  },
+  {
+    "code": "kiunit-ntfy",
+    "changes": [],
+    "required": [
+      "KIUNIT_PUBLIC_HOSTNAME"
+    ],
+    "generated": [],
+    "login_defaults": [],
+    "status": "STATIC_ONLY"
+  },
+  {
+    "code": "kiunit-zotero",
+    "changes": [
+      "CUSTOM_USER: admin",
+      "CUSTOM_USER: advanced",
+      "TZ: advanced",
+      "LC_ALL: advanced"
+    ],
+    "required": [],
+    "generated": [
+      "PASSWORD"
+    ],
+    "login_defaults": [
+      [
+        "CUSTOM_USER",
+        "admin"
+      ]
+    ],
+    "status": "STATIC_ONLY"
+  },
+  {
+    "code": "kiunit-memos",
+    "changes": [],
+    "required": [],
+    "generated": [],
+    "login_defaults": [],
+    "status": "STATIC_ONLY"
+  },
+  {
+    "code": "kiunit-openobserve",
+    "changes": [],
+    "required": [
+      "KIUNIT_ADMIN_EMAIL"
+    ],
+    "generated": [
+      "KIUNIT_ROOT_PASSWORD"
+    ],
+    "login_defaults": [],
+    "status": "STATIC_ONLY"
+  },
+  {
+    "code": "kiunit-pairdrop",
+    "changes": [],
+    "required": [],
+    "generated": [],
+    "login_defaults": [],
+    "status": "STATIC_ONLY"
+  },
+  {
+    "code": "kiunit-filebrowser",
+    "changes": [],
+    "required": [],
+    "generated": [],
+    "login_defaults": [],
+    "status": "STATIC_ONLY"
+  },
+  {
+    "code": "kiunit-filezilla",
+    "changes": [
+      "CUSTOM_USER: admin",
+      "CUSTOM_USER: advanced",
+      "TZ: advanced",
+      "LC_ALL: advanced"
+    ],
+    "required": [],
+    "generated": [
+      "PASSWORD"
+    ],
+    "login_defaults": [
+      [
+        "CUSTOM_USER",
+        "admin"
+      ]
+    ],
+    "status": "STATIC_ONLY"
+  },
+  {
+    "code": "kiunit-bonsai-bim",
+    "changes": [
+      "CUSTOM_USER: admin",
+      "CUSTOM_USER: advanced"
+    ],
+    "required": [],
+    "generated": [
+      "PASSWORD"
+    ],
+    "login_defaults": [
+      [
+        "CUSTOM_USER",
+        "admin"
+      ]
+    ],
+    "status": "STATIC_ONLY"
+  }
+]

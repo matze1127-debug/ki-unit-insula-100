@@ -1,0 +1,250 @@
+[
+  {
+    "code": "kiunit-node-red",
+    "changes": [
+      "NODE_RED_ADMIN_USER: admin",
+      "NODE_RED_ADMIN_USER: advanced",
+      "TZ: advanced"
+    ],
+    "required": [],
+    "generated": [
+      "NODE_RED_ADMIN_PASSWORD",
+      "NODE_RED_CREDENTIAL_SECRET"
+    ],
+    "login_defaults": [
+      [
+        "NODE_RED_ADMIN_USER",
+        "admin"
+      ]
+    ],
+    "status": "STATIC_ONLY"
+  },
+  {
+    "code": "kiunit-kestra",
+    "changes": [],
+    "required": [
+      "KI_PUBLIC_URL"
+    ],
+    "generated": [
+      "POSTGRES_PASSWORD",
+      "KI_WEB_PASSWORD"
+    ],
+    "login_defaults": [],
+    "status": "STATIC_ONLY"
+  },
+  {
+    "code": "kiunit-olivetin",
+    "changes": [],
+    "required": [],
+    "generated": [],
+    "login_defaults": [],
+    "status": "STATIC_ONLY"
+  },
+  {
+    "code": "kiunit-dagu",
+    "changes": [],
+    "required": [],
+    "generated": [
+      "KIUNIT_ADMIN_PASSWORD"
+    ],
+    "login_defaults": [],
+    "status": "STATIC_ONLY"
+  },
+  {
+    "code": "kiunit-erpnext",
+    "changes": [
+      "TZ: advanced"
+    ],
+    "required": [
+      "FRAPPE_SITE_NAME"
+    ],
+    "generated": [
+      "MYSQL_ROOT_PASSWORD",
+      "FRAPPE_DB_PASSWORD",
+      "FRAPPE_ADMIN_PASSWORD",
+      "REDIS_PASSWORD"
+    ],
+    "login_defaults": [],
+    "status": "STATIC_ONLY"
+  },
+  {
+    "code": "kiunit-havewa",
+    "changes": [
+      "ADMIN_NAME: advanced",
+      "TENANT_NAME: advanced"
+    ],
+    "required": [
+      "APP_URL",
+      "ADMIN_EMAIL"
+    ],
+    "generated": [
+      "POSTGRES_PASSWORD",
+      "AUTH_SECRET",
+      "ADMIN_PASSWORD"
+    ],
+    "login_defaults": [],
+    "status": "STATIC_ONLY"
+  },
+  {
+    "code": "kiunit-espocrm",
+    "changes": [
+      "ESPOCRM_ADMIN_USERNAME: advanced"
+    ],
+    "required": [
+      "ESPOCRM_SITE_URL"
+    ],
+    "generated": [
+      "MARIADB_PASSWORD",
+      "MARIADB_ROOT_PASSWORD",
+      "ESPOCRM_ADMIN_PASSWORD"
+    ],
+    "login_defaults": [
+      [
+        "ESPOCRM_ADMIN_USERNAME",
+        "admin"
+      ]
+    ],
+    "status": "STATIC_ONLY"
+  },
+  {
+    "code": "kiunit-openproject",
+    "changes": [],
+    "required": [
+      "OPENPROJECT_HOST__NAME",
+      "OPENPROJECT_SEED__ADMIN__USER__MAIL"
+    ],
+    "generated": [
+      "POSTGRES_PASSWORD",
+      "SECRET_KEY_BASE",
+      "OPENPROJECT_SEED__ADMIN__USER__PASSWORD"
+    ],
+    "login_defaults": [],
+    "status": "STATIC_ONLY"
+  },
+  {
+    "code": "kiunit-kimai",
+    "changes": [],
+    "required": [
+      "ADMINMAIL"
+    ],
+    "generated": [
+      "MARIADB_PASSWORD",
+      "MARIADB_ROOT_PASSWORD",
+      "APP_SECRET",
+      "ADMINPASS"
+    ],
+    "login_defaults": [],
+    "status": "STATIC_ONLY"
+  },
+  {
+    "code": "kiunit-zammad",
+    "changes": [],
+    "required": [
+      "ZAMMAD_FQDN"
+    ],
+    "generated": [
+      "POSTGRES_PASSWORD"
+    ],
+    "login_defaults": [],
+    "status": "STATIC_ONLY"
+  },
+  {
+    "code": "kiunit-glpi",
+    "changes": [],
+    "required": [],
+    "generated": [
+      "MYSQL_PASSWORD",
+      "MYSQL_ROOT_PASSWORD",
+      "GLPI_ADMIN_PASSWORD"
+    ],
+    "login_defaults": [],
+    "status": "STATIC_ONLY"
+  },
+  {
+    "code": "kiunit-snipe-it",
+    "changes": [
+      "KIUNIT_ADMIN_FIRST_NAME: advanced",
+      "KIUNIT_ADMIN_LAST_NAME: advanced",
+      "KIUNIT_SITE_NAME: advanced",
+      "APP_TIMEZONE: advanced",
+      "APP_LOCALE: advanced"
+    ],
+    "required": [
+      "APP_URL",
+      "KIUNIT_ADMIN_EMAIL"
+    ],
+    "generated": [
+      "MYSQL_ROOT_PASSWORD",
+      "MYSQL_PASSWORD",
+      "KIUNIT_APP_KEY_SEED",
+      "KIUNIT_ADMIN_PASSWORD"
+    ],
+    "login_defaults": [
+      [
+        "KIUNIT_ADMIN_USERNAME",
+        "admin"
+      ]
+    ],
+    "status": "STATIC_ONLY"
+  },
+  {
+    "code": "kiunit-easyappointments",
+    "changes": [
+      "KIUNIT_ADMIN_USERNAME: advanced",
+      "KIUNIT_ADMIN_FIRST_NAME: advanced",
+      "KIUNIT_ADMIN_LAST_NAME: advanced",
+      "KIUNIT_COMPANY_NAME: advanced",
+      "LANGUAGE: advanced",
+      "TZ: advanced"
+    ],
+    "required": [
+      "BASE_URL",
+      "KIUNIT_ADMIN_EMAIL"
+    ],
+    "generated": [
+      "MYSQL_ROOT_PASSWORD",
+      "MYSQL_PASSWORD",
+      "KIUNIT_ADMIN_PASSWORD"
+    ],
+    "login_defaults": [
+      [
+        "KIUNIT_ADMIN_USERNAME",
+        "admin"
+      ]
+    ],
+    "status": "STATIC_ONLY"
+  },
+  {
+    "code": "kiunit-metabase",
+    "changes": [],
+    "required": [],
+    "generated": [
+      "POSTGRES_PASSWORD"
+    ],
+    "login_defaults": [],
+    "status": "STATIC_ONLY"
+  },
+  {
+    "code": "kiunit-limesurvey",
+    "changes": [
+      "ADMIN_USER: advanced",
+      "ADMIN_NAME: advanced"
+    ],
+    "required": [
+      "PUBLIC_URL",
+      "ADMIN_EMAIL"
+    ],
+    "generated": [
+      "MYSQL_ROOT_PASSWORD",
+      "MYSQL_PASSWORD",
+      "ADMIN_PASSWORD"
+    ],
+    "login_defaults": [
+      [
+        "ADMIN_USER",
+        "admin"
+      ]
+    ],
+    "status": "STATIC_ONLY"
+  }
+]

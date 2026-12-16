@@ -113,7 +113,8 @@
       "type": "string",
       "required": false,
       "description": "",
-      "default": "Admin"
+      "default": "Admin",
+      "advanced": true
     },
     {
       "key": "TENANT_NAME",
@@ -121,7 +122,8 @@
       "type": "string",
       "required": false,
       "description": "",
-      "default": "Meine Firma"
+      "default": "Meine Firma",
+      "advanced": true
     },
     {
       "key": "OIDC_ISSUER",

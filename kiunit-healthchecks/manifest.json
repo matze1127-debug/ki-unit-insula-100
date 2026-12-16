@@ -82,7 +82,8 @@
       "label": "Name",
       "type": "string",
       "required": false,
-      "default": "Healthchecks"
+      "default": "Healthchecks",
+      "advanced": true
     }
   ],
   "tags": [

@@ -366,7 +366,8 @@
       "type": "string",
       "required": false,
       "description": "",
-      "default": "Europe/Berlin"
+      "default": "Europe/Berlin",
+      "advanced": true
     }
   ],
   "tags": [

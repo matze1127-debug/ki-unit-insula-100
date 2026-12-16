@@ -87,7 +87,8 @@
       "label": "Webapp-Anmeldename",
       "type": "string",
       "required": false,
-      "default": "operator"
+      "default": "admin",
+      "advanced": true
     },
     {
       "key": "HERMES_TRUSTED_PROXIES",
@@ -116,7 +117,8 @@
       "label": "Lokaler Modellzugang",
       "type": "secret",
       "required": false,
-      "description": "Optional: echter Zugangsschlüssel des Modellservers. Bei lokalem Ollama ohne Auth leer lassen; Hermes unterstützt diesen Fall nativ."
+      "description": "Optional: echter Zugangsschlüssel des Modellservers. Bei lokalem Ollama ohne Auth leer lassen; Hermes unterstützt diesen Fall nativ.",
+      "advanced": true
     },
     {
       "key": "CRAWL4AI_MCP_URL",
@@ -170,7 +172,7 @@
   ],
   "env_vars": {
     "fixed": {
-      "HERMES_DASHBOARD_BASIC_AUTH_USERNAME": "operator",
+      "HERMES_DASHBOARD_BASIC_AUTH_USERNAME": "admin",
       "HERMES_TRUSTED_PROXIES": "",
       "CRAWL4AI_MCP_URL": "",
       "CRAWL4AI_API_TOKEN": "",

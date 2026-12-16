@@ -119,7 +119,8 @@
       "label": "Name des Lernportals",
       "type": "string",
       "required": false,
-      "default": "KI Unit Akademie"
+      "default": "KI Unit Akademie",
+      "advanced": true
     }
   ],
   "tags": [

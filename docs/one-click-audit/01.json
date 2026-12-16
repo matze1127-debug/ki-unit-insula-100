@@ -1,0 +1,247 @@
+[
+  {
+    "code": "kiunit-hermes",
+    "changes": [
+      "HERMES_DASHBOARD_BASIC_AUTH_USERNAME: admin",
+      "HERMES_DASHBOARD_BASIC_AUTH_USERNAME: advanced",
+      "HERMES_MODEL_API_KEY: advanced"
+    ],
+    "required": [
+      "HERMES_WEBAPP_PUBLIC_URL",
+      "HERMES_MODEL_BASE_URL",
+      "HERMES_MODEL"
+    ],
+    "generated": [
+      "HERMES_DASHBOARD_BASIC_AUTH_PASSWORD",
+      "HERMES_DASHBOARD_BASIC_AUTH_SECRET"
+    ],
+    "login_defaults": [
+      [
+        "HERMES_DASHBOARD_BASIC_AUTH_USERNAME",
+        "admin"
+      ]
+    ],
+    "status": "STATIC_ONLY"
+  },
+  {
+    "code": "kiunit-open-webui",
+    "changes": [
+      "WEBUI_ADMIN_NAME: advanced"
+    ],
+    "required": [
+      "WEBUI_URL",
+      "WEBUI_ADMIN_EMAIL",
+      "OLLAMA_BASE_URL"
+    ],
+    "generated": [
+      "WEBUI_SECRET_KEY",
+      "WEBUI_ADMIN_PASSWORD"
+    ],
+    "login_defaults": [],
+    "status": "STATIC_ONLY"
+  },
+  {
+    "code": "kiunit-langflow",
+    "changes": [
+      "LANGFLOW_SUPERUSER: admin",
+      "LANGFLOW_SUPERUSER: advanced"
+    ],
+    "required": [],
+    "generated": [
+      "POSTGRES_PASSWORD",
+      "LANGFLOW_SUPERUSER_PASSWORD",
+      "LANGFLOW_SECRET_KEY"
+    ],
+    "login_defaults": [
+      [
+        "LANGFLOW_SUPERUSER",
+        "admin"
+      ]
+    ],
+    "status": "STATIC_ONLY"
+  },
+  {
+    "code": "kiunit-anythingllm",
+    "changes": [],
+    "required": [
+      "OLLAMA_BASE_PATH",
+      "OLLAMA_MODEL_PREF"
+    ],
+    "generated": [
+      "AUTH_TOKEN",
+      "JWT_SECRET",
+      "SIG_KEY",
+      "SIG_SALT"
+    ],
+    "login_defaults": [],
+    "status": "STATIC_ONLY"
+  },
+  {
+    "code": "kiunit-autogen-studio",
+    "changes": [
+      "KIUNIT_WEB_USER: admin",
+      "KIUNIT_WEB_USER: advanced"
+    ],
+    "required": [],
+    "generated": [
+      "KIUNIT_WEB_PASSWORD"
+    ],
+    "login_defaults": [
+      [
+        "KIUNIT_WEB_USER",
+        "admin"
+      ]
+    ],
+    "status": "STATIC_ONLY"
+  },
+  {
+    "code": "kiunit-agent-zero",
+    "changes": [
+      "KIUNIT_WEB_USER: admin",
+      "KIUNIT_WEB_USER: advanced"
+    ],
+    "required": [],
+    "generated": [
+      "KIUNIT_WEB_PASSWORD"
+    ],
+    "login_defaults": [
+      [
+        "KIUNIT_WEB_USER",
+        "admin"
+      ]
+    ],
+    "status": "STATIC_ONLY"
+  },
+  {
+    "code": "kiunit-perplexica",
+    "changes": [
+      "KIUNIT_WEB_USER: admin",
+      "KIUNIT_WEB_USER: advanced"
+    ],
+    "required": [],
+    "generated": [
+      "KIUNIT_WEB_PASSWORD"
+    ],
+    "login_defaults": [
+      [
+        "KIUNIT_WEB_USER",
+        "admin"
+      ]
+    ],
+    "status": "STATIC_ONLY"
+  },
+  {
+    "code": "kiunit-paperless-ai",
+    "changes": [
+      "KIUNIT_WEB_USER: admin",
+      "KIUNIT_WEB_USER: advanced"
+    ],
+    "required": [
+      "PAPERLESS_API_URL",
+      "PAPERLESS_API_TOKEN",
+      "OLLAMA_API_URL",
+      "OLLAMA_MODEL"
+    ],
+    "generated": [
+      "KIUNIT_WEB_PASSWORD"
+    ],
+    "login_defaults": [
+      [
+        "KIUNIT_WEB_USER",
+        "admin"
+      ]
+    ],
+    "status": "STATIC_ONLY"
+  },
+  {
+    "code": "kiunit-code-server",
+    "changes": [],
+    "required": [],
+    "generated": [
+      "PASSWORD"
+    ],
+    "login_defaults": [],
+    "status": "STATIC_ONLY"
+  },
+  {
+    "code": "kiunit-contextforge",
+    "changes": [],
+    "required": [
+      "PLATFORM_ADMIN_EMAIL",
+      "APP_DOMAIN"
+    ],
+    "generated": [
+      "JWT_SECRET_KEY",
+      "AUTH_ENCRYPTION_SECRET",
+      "PLATFORM_ADMIN_PASSWORD",
+      "DEFAULT_USER_PASSWORD",
+      "CSRF_SECRET_KEY"
+    ],
+    "login_defaults": [],
+    "status": "STATIC_ONLY"
+  },
+  {
+    "code": "kiunit-filesystem-mcp",
+    "changes": [],
+    "required": [],
+    "generated": [
+      "MCP_ACCESS_TOKEN"
+    ],
+    "login_defaults": [],
+    "status": "STATIC_ONLY"
+  },
+  {
+    "code": "kiunit-git-mcp",
+    "changes": [],
+    "required": [],
+    "generated": [
+      "MCP_ACCESS_TOKEN"
+    ],
+    "login_defaults": [],
+    "status": "STATIC_ONLY"
+  },
+  {
+    "code": "kiunit-gitea-mcp",
+    "changes": [],
+    "required": [
+      "GITEA_HOST",
+      "GITEA_ACCESS_TOKEN"
+    ],
+    "generated": [
+      "MCP_ACCESS_TOKEN"
+    ],
+    "login_defaults": [],
+    "status": "STATIC_ONLY"
+  },
+  {
+    "code": "kiunit-grafana-mcp",
+    "changes": [],
+    "required": [
+      "GRAFANA_URL",
+      "GRAFANA_SERVICE_ACCOUNT_TOKEN"
+    ],
+    "generated": [
+      "MCP_GRAFANA_SERVER_TOKEN"
+    ],
+    "login_defaults": [],
+    "status": "STATIC_ONLY"
+  },
+  {
+    "code": "kiunit-openapi-mcp",
+    "changes": [
+      "API_TOKEN: advanced",
+      "API_AUTH_HEADER: advanced",
+      "API_AUTH_PREFIX: advanced"
+    ],
+    "required": [
+      "API_BASE_URL",
+      "OPENAPI_URL",
+      "MCP_OPERATION_IDS"
+    ],
+    "generated": [
+      "MCP_TOKEN"
+    ],
+    "login_defaults": [],
+    "status": "STATIC_ONLY"
+  }
+]

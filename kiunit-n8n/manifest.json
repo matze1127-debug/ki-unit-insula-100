@@ -81,7 +81,8 @@
       "label": "Zeitzone",
       "type": "string",
       "required": false,
-      "default": "Europe/Berlin"
+      "default": "Europe/Berlin",
+      "advanced": true
     }
   ],
   "tags": [

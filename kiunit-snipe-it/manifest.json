@@ -126,7 +126,8 @@
       "type": "string",
       "required": false,
       "description": "",
-      "default": "System"
+      "default": "System",
+      "advanced": true
     },
     {
       "key": "KIUNIT_ADMIN_LAST_NAME",
@@ -134,7 +135,8 @@
       "type": "string",
       "required": false,
       "description": "",
-      "default": "Administrator"
+      "default": "Administrator",
+      "advanced": true
     },
     {
       "key": "KIUNIT_SITE_NAME",
@@ -142,7 +144,8 @@
       "type": "string",
       "required": false,
       "description": "",
-      "default": "Firmeninventar"
+      "default": "Firmeninventar",
+      "advanced": true
     },
     {
       "key": "APP_TIMEZONE",
@@ -150,7 +153,8 @@
       "type": "string",
       "required": false,
       "description": "",
-      "default": "Europe/Berlin"
+      "default": "Europe/Berlin",
+      "advanced": true
     },
     {
       "key": "APP_LOCALE",
@@ -158,7 +162,8 @@
       "type": "string",
       "required": false,
       "description": "",
-      "default": "de-DE"
+      "default": "de-DE",
+      "advanced": true
     }
   ],
   "tags": [

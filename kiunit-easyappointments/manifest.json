@@ -118,7 +118,8 @@
       "type": "string",
       "required": false,
       "description": "",
-      "default": "admin"
+      "default": "admin",
+      "advanced": true
     },
     {
       "key": "KIUNIT_ADMIN_FIRST_NAME",
@@ -126,7 +127,8 @@
       "type": "string",
       "required": false,
       "description": "",
-      "default": "System"
+      "default": "System",
+      "advanced": true
     },
     {
       "key": "KIUNIT_ADMIN_LAST_NAME",
@@ -134,7 +136,8 @@
       "type": "string",
       "required": false,
       "description": "",
-      "default": "Administrator"
+      "default": "Administrator",
+      "advanced": true
     },
     {
       "key": "KIUNIT_COMPANY_NAME",
@@ -142,7 +145,8 @@
       "type": "string",
       "required": false,
       "description": "",
-      "default": "Meine Firma"
+      "default": "Meine Firma",
+      "advanced": true
     },
     {
       "key": "LANGUAGE",
@@ -150,7 +154,8 @@
       "type": "string",
       "required": false,
       "description": "",
-      "default": "german"
+      "default": "german",
+      "advanced": true
     },
     {
       "key": "TZ",
@@ -158,7 +163,8 @@
       "type": "string",
       "required": false,
       "description": "",
-      "default": "Europe/Berlin"
+      "default": "Europe/Berlin",
+      "advanced": true
     },
     {
       "key": "MAIL_SMTP_HOST",

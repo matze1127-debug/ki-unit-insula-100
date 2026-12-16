@@ -91,21 +91,24 @@
       "key": "API_TOKEN",
       "label": "Token des eingeschraenkten App-Servicekontos",
       "type": "secret",
-      "required": false
+      "required": false,
+      "advanced": true
     },
     {
       "key": "API_AUTH_HEADER",
       "label": "HTTP-Header fuer den App-Token",
       "type": "string",
       "required": false,
-      "default": "Authorization"
+      "default": "Authorization",
+      "advanced": true
     },
     {
       "key": "API_AUTH_PREFIX",
       "label": "Praefix vor dem Token, einschliesslich Leerraum",
       "type": "string",
       "required": false,
-      "default": "Bearer "
+      "default": "Bearer ",
+      "advanced": true
     }
   ],
   "tags": [

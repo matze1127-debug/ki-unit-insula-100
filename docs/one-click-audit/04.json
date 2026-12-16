@@ -1,0 +1,225 @@
+[
+  {
+    "code": "kiunit-matomo",
+    "changes": [],
+    "required": [],
+    "generated": [
+      "KIUNIT_MATOMO_DATABASE_PASSWORD",
+      "KIUNIT_MYSQL_ROOT_PASSWORD"
+    ],
+    "login_defaults": [],
+    "status": "STATIC_ONLY"
+  },
+  {
+    "code": "kiunit-libreoffice",
+    "changes": [
+      "CUSTOM_USER: admin",
+      "TZ: advanced",
+      "LC_ALL: advanced"
+    ],
+    "required": [],
+    "generated": [
+      "PASSWORD"
+    ],
+    "login_defaults": [
+      [
+        "CUSTOM_USER",
+        "admin"
+      ]
+    ],
+    "status": "STATIC_ONLY"
+  },
+  {
+    "code": "kiunit-nextcloud",
+    "changes": [
+      "NEXTCLOUD_ADMIN_USER: advanced"
+    ],
+    "required": [
+      "NEXTCLOUD_TRUSTED_DOMAINS"
+    ],
+    "generated": [
+      "POSTGRES_PASSWORD",
+      "NEXTCLOUD_ADMIN_PASSWORD"
+    ],
+    "login_defaults": [
+      [
+        "NEXTCLOUD_ADMIN_USER",
+        "admin"
+      ]
+    ],
+    "status": "STATIC_ONLY"
+  },
+  {
+    "code": "kiunit-paperless",
+    "changes": [
+      "PAPERLESS_ADMIN_USER: advanced"
+    ],
+    "required": [
+      "PAPERLESS_URL"
+    ],
+    "generated": [
+      "POSTGRES_PASSWORD",
+      "PAPERLESS_SECRET_KEY",
+      "PAPERLESS_ADMIN_PASSWORD"
+    ],
+    "login_defaults": [
+      [
+        "PAPERLESS_ADMIN_USER",
+        "admin"
+      ]
+    ],
+    "status": "STATIC_ONLY"
+  },
+  {
+    "code": "kiunit-bookstack",
+    "changes": [],
+    "required": [
+      "APP_URL"
+    ],
+    "generated": [
+      "MARIADB_PASSWORD",
+      "MARIADB_ROOT_PASSWORD",
+      "APP_KEY"
+    ],
+    "login_defaults": [],
+    "status": "STATIC_ONLY"
+  },
+  {
+    "code": "kiunit-bentopdf",
+    "changes": [],
+    "required": [],
+    "generated": [],
+    "login_defaults": [],
+    "status": "STATIC_ONLY"
+  },
+  {
+    "code": "kiunit-docuseal",
+    "changes": [],
+    "required": [],
+    "generated": [
+      "SECRET_KEY_BASE"
+    ],
+    "login_defaults": [],
+    "status": "STATIC_ONLY"
+  },
+  {
+    "code": "kiunit-hedgedoc",
+    "changes": [],
+    "required": [
+      "CMD_DOMAIN",
+      "KIUNIT_OWNER_EMAIL"
+    ],
+    "generated": [
+      "POSTGRES_PASSWORD",
+      "CMD_SESSION_SECRET",
+      "KIUNIT_OWNER_PASSWORD"
+    ],
+    "login_defaults": [],
+    "status": "STATIC_ONLY"
+  },
+  {
+    "code": "kiunit-drawio",
+    "changes": [],
+    "required": [],
+    "generated": [],
+    "login_defaults": [],
+    "status": "STATIC_ONLY"
+  },
+  {
+    "code": "kiunit-gotenberg",
+    "changes": [
+      "GOTENBERG_API_BASIC_AUTH_USERNAME: admin",
+      "GOTENBERG_API_BASIC_AUTH_USERNAME: advanced"
+    ],
+    "required": [],
+    "generated": [
+      "GOTENBERG_API_BASIC_AUTH_PASSWORD"
+    ],
+    "login_defaults": [
+      [
+        "GOTENBERG_API_BASIC_AUTH_USERNAME",
+        "admin"
+      ]
+    ],
+    "status": "STATIC_ONLY"
+  },
+  {
+    "code": "kiunit-languagetool",
+    "changes": [],
+    "required": [],
+    "generated": [],
+    "login_defaults": [],
+    "status": "STATIC_ONLY"
+  },
+  {
+    "code": "kiunit-freecad",
+    "changes": [
+      "CUSTOM_USER: admin",
+      "TZ: advanced",
+      "LC_ALL: advanced"
+    ],
+    "required": [],
+    "generated": [
+      "PASSWORD"
+    ],
+    "login_defaults": [
+      [
+        "CUSTOM_USER",
+        "admin"
+      ]
+    ],
+    "status": "STATIC_ONLY"
+  },
+  {
+    "code": "kiunit-gimp",
+    "changes": [
+      "CUSTOM_USER: admin",
+      "TZ: advanced",
+      "LC_ALL: advanced"
+    ],
+    "required": [],
+    "generated": [
+      "PASSWORD"
+    ],
+    "login_defaults": [
+      [
+        "CUSTOM_USER",
+        "admin"
+      ]
+    ],
+    "status": "STATIC_ONLY"
+  },
+  {
+    "code": "kiunit-wordpress",
+    "changes": [],
+    "required": [],
+    "generated": [
+      "MARIADB_PASSWORD",
+      "MARIADB_ROOT_PASSWORD"
+    ],
+    "login_defaults": [],
+    "status": "STATIC_ONLY"
+  },
+  {
+    "code": "kiunit-mautic",
+    "changes": [
+      "MAUTIC_ADMIN_USERNAME: advanced"
+    ],
+    "required": [
+      "MAUTIC_SITE_URL",
+      "MAUTIC_ADMIN_EMAIL"
+    ],
+    "generated": [
+      "MYSQL_PASSWORD",
+      "MYSQL_ROOT_PASSWORD",
+      "MAUTIC_ADMIN_PASSWORD"
+    ],
+    "login_defaults": [
+      [
+        "MAUTIC_ADMIN_USERNAME",
+        "admin"
+      ]
+    ],
+    "status": "STATIC_ONLY"
+  }
+]

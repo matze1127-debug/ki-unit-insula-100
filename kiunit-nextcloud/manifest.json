@@ -146,7 +146,8 @@
       "label": "Administrator",
       "type": "string",
       "required": false,
-      "default": "admin"
+      "default": "admin",
+      "advanced": true
     }
   ],
   "tags": [

@@ -124,7 +124,8 @@
       "type": "string",
       "required": false,
       "description": "",
-      "default": "admin"
+      "default": "admin",
+      "advanced": true
     },
     {
       "key": "ADMIN_NAME",
@@ -132,7 +133,8 @@
       "type": "string",
       "required": false,
       "description": "",
-      "default": "Administrator"
+      "default": "Administrator",
+      "advanced": true
     }
   ],
   "tags": [

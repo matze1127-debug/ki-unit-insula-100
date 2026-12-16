@@ -125,7 +125,8 @@
       "label": "Zu den Collection-Vektoren passendes Embedding-Modell",
       "type": "string",
       "required": false,
-      "default": "sentence-transformers/all-MiniLM-L6-v2"
+      "default": "sentence-transformers/all-MiniLM-L6-v2",
+      "advanced": true
     }
   ],
   "tags": [

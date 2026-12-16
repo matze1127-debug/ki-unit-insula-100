@@ -83,7 +83,8 @@
       "label": "Name des ersten Administrators",
       "type": "string",
       "required": false,
-      "default": "KI-Unit Administrator"
+      "default": "KI-Unit Administrator",
+      "advanced": true
     },
     {
       "key": "OLLAMA_BASE_URL",

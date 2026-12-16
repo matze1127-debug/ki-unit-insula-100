@@ -31,3 +31,7 @@ Dieses GitHub-Repository ist derzeit ausdruecklich als **TEST** gekennzeichnet. 
 ## Startzugänge für alle 100 Anwendungen (TEST)
 
 [Startzugänge 100 Apps - Bestandsaufnahme](STARTZUGAENGE_100_TEST.md) dokumentiert pro Anwendung den aktuellen Administrator-/Login-Typ und ob ein Passwort automatisch erzeugt, erst bei der Einrichtung angelegt oder gar nicht benötigt wird. Es wurden **keine gemeinsamen `admin/admin`-Passwörter aktiviert**; die veröffentlichten Manifeste enthalten bewusst keine allgemein bekannten Zugangsdaten. Die Ersteinrichtung insbesondere von Hermes muss im Insula-Testcluster geprüft werden.
+
+## One-Click-Standardisierung (16.12.2026)
+
+[Installationsstandard und Tenant-Profil](docs/ONE_CLICK_STANDARD.md): 100/100 Vorlagen statisch abgeglichen, 37 Manifeste angepasst. Standard-Webbenutzer soweit unterstuetzt `admin`; Secret-Werte pro Deployment automatisch. 55 Vorlagen ohne nicht vorbelegte Pflichtfelder, 45 mit echten Pflichtangaben. Diese Zahlen sind keine Live-Testergebnisse. Historische SHA256SUMS und alte QA-Berichte gelten nur fuer das alte Release-Archiv. Alte Restore-Workflow-Ausfuehrung kann die neuen Manifeste ueberschreiben.

@@ -74,7 +74,8 @@
       "label": "Desktop-Anmeldename",
       "type": "string",
       "required": false,
-      "default": "operator"
+      "default": "admin",
+      "advanced": true
     }
   ],
   "tags": [
@@ -87,7 +88,7 @@
   ],
   "env_vars": {
     "fixed": {
-      "CUSTOM_USER": "operator",
+      "CUSTOM_USER": "admin",
       "TZ": "Europe/Berlin",
       "PUID": "1000",
       "PGID": "1000"

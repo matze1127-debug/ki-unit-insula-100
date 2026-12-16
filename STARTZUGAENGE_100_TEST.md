@@ -8,14 +8,14 @@
 
 | Nr. | Anwendung | Startbenutzer laut Vorlage | Passwort / erster Start |
 |---:|---|---|---|
-| 1 | Hermes Agent mit Webapp | operator | Passwort automatisch erzeugt |
+| 1 | Hermes Agent mit Webapp | admin | Passwort automatisch erzeugt |
 | 2 | Open WebUI | Admin-E-Mail | Passwort automatisch erzeugt |
-| 3 | Langflow | operator | Passwort automatisch erzeugt |
+| 3 | Langflow | admin | Passwort automatisch erzeugt |
 | 4 | AnythingLLM | Ersteinrichtung | App-Anmeldung pruefen; interne Tokens erzeugt |
-| 5 | AutoGen Studio | operator | Passwort automatisch erzeugt |
-| 6 | Agent Zero | operator | Passwort automatisch erzeugt |
-| 7 | Vane (Perplexica) | operator | Passwort automatisch erzeugt |
-| 8 | Paperless-AI | operator | Passwort automatisch erzeugt |
+| 5 | AutoGen Studio | admin | Passwort automatisch erzeugt |
+| 6 | Agent Zero | admin | Passwort automatisch erzeugt |
+| 7 | Vane (Perplexica) | admin | Passwort automatisch erzeugt |
+| 8 | Paperless-AI | admin | Passwort automatisch erzeugt |
 | 9 | code-server | kein Benutzername | Editor-Passwort automatisch erzeugt |
 | 10 | IBM ContextForge | Admin-E-Mail | Admin-Passwort automatisch erzeugt |
 | 11 | Filesystem MCP | kein Web-Login | MCP-Token automatisch erzeugt |
@@ -29,16 +29,16 @@
 | 19 | MarkItDown MCP | kein Web-Login | MCP-Token automatisch erzeugt |
 | 20 | Knowledge Graph Memory MCP | kein Web-Login | MCP-Token automatisch erzeugt |
 | 21 | Kiwix Offline-Bibliothek | kein Login | Kein Startpasswort im Manifest |
-| 22 | ArchiveBox Webarchiv | operator | Admin-Passwort automatisch erzeugt |
+| 22 | ArchiveBox Webarchiv | admin | Admin-Passwort automatisch erzeugt |
 | 23 | Docling Serve | kein Web-Login | API-Schluessel automatisch erzeugt |
 | 24 | Apache Tika | kein Web-Login | API-Zugriffstoken automatisch erzeugt |
-| 25 | SearXNG | operator | Passwort automatisch erzeugt |
+| 25 | SearXNG | admin | Passwort automatisch erzeugt |
 | 26 | Change Detection | Ersteinrichtung | App-Anmeldung im Test pruefen |
 | 27 | Linkwarden | Ersteinrichtung | Erster Benutzer wird in App eingerichtet |
-| 28 | Readeck | operator | Passwort automatisch erzeugt |
+| 28 | Readeck | admin | Passwort automatisch erzeugt |
 | 29 | BookLore | Ersteinrichtung | App-Anmeldung im Test pruefen |
 | 30 | Calibre-Web | App-Login ungeprueft | Web-Passwort automatisch erzeugt |
-| 31 | Node-RED Automatisierung | operator | Admin-Passwort automatisch erzeugt |
+| 31 | Node-RED Automatisierung | admin | Admin-Passwort automatisch erzeugt |
 | 32 | Kestra Open Source | App-Login ungeprueft | Web-Passwort automatisch erzeugt |
 | 33 | Olivetin | kein Benutzer im Manifest | Anmeldung je installierter Konfiguration |
 | 34 | Dagu | admin | Passwort automatisch erzeugt |
@@ -54,7 +54,7 @@
 | 44 | Metabase Open Source | Ersteinrichtung | App-Erstregistrierung |
 | 45 | LimeSurvey Umfragen | admin | Passwort automatisch erzeugt |
 | 46 | Matomo | Ersteinrichtung | App-Login im Test pruefen |
-| 47 | LibreOffice im Browser | operator | Passwort automatisch erzeugt |
+| 47 | LibreOffice im Browser | admin | Passwort automatisch erzeugt |
 | 48 | Nextcloud | admin | Passwort automatisch erzeugt |
 | 49 | Paperless-ngx | admin | Passwort automatisch erzeugt |
 | 50 | BookStack | Ersteinrichtung | App-Login im Test pruefen |
@@ -62,10 +62,10 @@
 | 52 | DocuSeal Community | Ersteinrichtung | App-Login im Test pruefen |
 | 53 | HedgeDoc Team-Notizen | E-Mail des Besitzers | Passwort automatisch erzeugt |
 | 54 | draw.io / diagrams.net | kein Login | Kein Startpasswort im Manifest |
-| 55 | Gotenberg PDF-API | operator | API-Basic-Auth-Passwort automatisch erzeugt |
+| 55 | Gotenberg PDF-API | admin | API-Basic-Auth-Passwort automatisch erzeugt |
 | 56 | LanguageTool | kein Login | Kein Startpasswort im Manifest |
-| 57 | FreeCAD im Browser | operator | Passwort automatisch erzeugt |
-| 58 | GIMP im Browser | operator | Passwort automatisch erzeugt |
+| 57 | FreeCAD im Browser | admin | Passwort automatisch erzeugt |
+| 58 | GIMP im Browser | admin | Passwort automatisch erzeugt |
 | 59 | WordPress | Ersteinrichtung | WordPress-Admin in App anlegen |
 | 60 | Mautic | admin | Passwort automatisch erzeugt |
 | 61 | Etherpad | Ersteinrichtung | Admin-/Nutzerpasswort automatisch erzeugt |
@@ -82,7 +82,7 @@
 | 72 | Syncthing | App-Login ungeprueft | Web-Passwort automatisch erzeugt |
 | 73 | JupyterLab | kein Benutzername | Jupyter-Token automatisch erzeugt |
 | 74 | Apprise API | App-Login ungeprueft | Web-Passwort automatisch erzeugt |
-| 75 | Khoj | operator | Web-Passwort plus App-Admin-Passwort erzeugt |
+| 75 | Khoj | admin | Web-Passwort plus App-Admin-Passwort erzeugt |
 | 76 | Unstructured | kein Login | Kein Startpasswort im Manifest |
 | 77 | Label Studio | Ersteinrichtung | Ersten Benutzer in App anlegen |
 | 78 | Kokoro Web | kein Web-Login | API-Schluessel automatisch erzeugt |
@@ -91,13 +91,13 @@
 | 81 | CyberChef | kein Login | Kein Startpasswort im Manifest |
 | 82 | PrivateBin | App-Login ungeprueft | Web-Passwort automatisch erzeugt |
 | 83 | Ntfy | App-Login je Konfiguration | Login / erster Benutzer ggf. anlegen |
-| 84 | Zotero im Browser | operator | Passwort automatisch erzeugt |
+| 84 | Zotero im Browser | admin | Passwort automatisch erzeugt |
 | 85 | Memos | Ersteinrichtung | Ersten Benutzer in App anlegen |
 | 86 | Openobserve | Admin-E-Mail | Root-Passwort automatisch erzeugt |
 | 87 | PairDrop | kein Login | Kein Startpasswort im Manifest |
 | 88 | File Browser | Ersteinrichtung | App-Login im Test pruefen |
-| 89 | FileZilla im Browser | operator | Passwort automatisch erzeugt |
-| 90 | Bonsai BIM (Blender-IFC) | operator | Passwort automatisch erzeugt |
+| 89 | FileZilla im Browser | admin | Passwort automatisch erzeugt |
+| 90 | Bonsai BIM (Blender-IFC) | admin | Passwort automatisch erzeugt |
 | 91 | OpenECraft Elektroplanung | admin | Admin-Passwort automatisch erzeugt |
 | 92 | OpenEMS Energiemanagement | kein Standardlogin | OpenEMS-Authentifizierung versionsabhaengig |
 | 93 | OpenHeatLoss Heizlast | Ersteinrichtung | App-Login im Test pruefen |
@@ -111,7 +111,7 @@
 
 ## Hinweis zu Hermes
 
-Die Hermes-Vorlage verwendet den Startbenutzer `operator` und das automatisch erzeugte Secret `HERMES_DASHBOARD_BASIC_AUTH_PASSWORD`. Beim Start muss dieses Passwort aus dem geschuetzten Secret-Speicher der Installation angezeigt/ausgelesen werden. `admin/admin` ist derzeit NICHT eingerichtet.
+Bei einer Neuinstallation verwendet die Hermes-Vorlage standardmaessig den Startbenutzer `admin` und das automatisch erzeugte Secret `HERMES_DASHBOARD_BASIC_AUTH_PASSWORD`. Beim Start muss dieses Passwort aus dem geschuetzten Secret-Speicher der Installation angezeigt/ausgelesen werden. `admin/admin` ist derzeit NICHT eingerichtet.
 
 ## Weiterer Implementierungsbedarf
 
@@ -119,3 +119,5 @@ Die Hermes-Vorlage verwendet den Startbenutzer `operator` und das automatisch er
 2. Passwortwerte nicht in GitHub speichern, sondern je Instanz geheim konfigurieren.
 3. Nach der Installation Login, Passwortwechsel und Wiederanlauf pruefen.
 4. Sieben Custom-Images und unvollstaendige One-Click-Bereitstellungen separat beheben.
+
+Stand 16.12.2026: Die 18 bisherigen operator-Vorgaben wurden in den Manifesten fuer Neuinstallationen auf admin umgestellt. Die individuelle Passwortgenerierung bleibt aktiv. Siehe [One-Click-Standard](docs/ONE_CLICK_STANDARD.md).

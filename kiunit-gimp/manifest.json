@@ -81,7 +81,7 @@
       "type": "string",
       "required": true,
       "description": "",
-      "default": "operator"
+      "default": "admin"
     },
     {
       "key": "TZ",
@@ -89,7 +89,8 @@
       "type": "string",
       "required": false,
       "description": "",
-      "default": "Europe/Berlin"
+      "default": "Europe/Berlin",
+      "advanced": true
     },
     {
       "key": "LC_ALL",
@@ -97,7 +98,8 @@
       "type": "string",
       "required": false,
       "description": "",
-      "default": "de_DE.UTF-8"
+      "default": "de_DE.UTF-8",
+      "advanced": true
     },
     {
       "key": "PUID",
@@ -127,7 +129,7 @@
   ],
   "env_vars": {
     "fixed": {
-      "CUSTOM_USER": "operator",
+      "CUSTOM_USER": "admin",
       "PUID": "1000",
       "PGID": "1000",
       "TZ": "Europe/Berlin",

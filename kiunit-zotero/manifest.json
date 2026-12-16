@@ -69,21 +69,24 @@
       "label": "Desktop-Benutzer",
       "type": "string",
       "required": false,
-      "default": "operator"
+      "default": "admin",
+      "advanced": true
     },
     {
       "key": "TZ",
       "label": "Zeitzone",
       "type": "string",
       "required": false,
-      "default": "Europe/Berlin"
+      "default": "Europe/Berlin",
+      "advanced": true
     },
     {
       "key": "LC_ALL",
       "label": "Sprache",
       "type": "string",
       "required": false,
-      "default": "de_DE.UTF-8"
+      "default": "de_DE.UTF-8",
+      "advanced": true
     }
   ],
   "tags": [
@@ -96,7 +99,7 @@
       "PUID": "1000",
       "PGID": "1000",
       "TZ": "Europe/Berlin",
-      "CUSTOM_USER": "operator",
+      "CUSTOM_USER": "admin",
       "LC_ALL": "de_DE.UTF-8",
       "START_DOCKER": "false"
     },

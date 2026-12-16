@@ -197,7 +197,8 @@
       "type": "string",
       "required": false,
       "description": "",
-      "default": "admin"
+      "default": "admin",
+      "advanced": true
     },
     {
       "key": "MAUTIC_ADMIN_EMAIL",

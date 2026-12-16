@@ -1,0 +1,144 @@
+{
+  "schema_version": 1,
+  "status": "TEST; external helper, not native Insula manifest extensions",
+  "mapping": {
+    "kiunit-hermes": {
+      "HERMES_WEBAPP_PUBLIC_URL": "selected_https_url",
+      "HERMES_MODEL_BASE_URL": "openai_compatible_url",
+      "HERMES_MODEL": "model_id"
+    },
+    "kiunit-open-webui": {
+      "WEBUI_URL": "selected_https_url",
+      "WEBUI_ADMIN_EMAIL": "tenant_email",
+      "OLLAMA_BASE_URL": "ollama_url"
+    },
+    "kiunit-anythingllm": {
+      "OLLAMA_BASE_PATH": "ollama_url",
+      "OLLAMA_MODEL_PREF": "model_id"
+    },
+    "kiunit-paperless-ai": {
+      "OLLAMA_API_URL": "ollama_url",
+      "OLLAMA_MODEL": "model_id"
+    },
+    "kiunit-contextforge": {
+      "PLATFORM_ADMIN_EMAIL": "tenant_email",
+      "APP_DOMAIN": "selected_https_url"
+    },
+    "kiunit-archivebox": {
+      "BASE_URL": "selected_https_url"
+    },
+    "kiunit-searxng": {
+      "SEARXNG_BASE_URL": "selected_https_url"
+    },
+    "kiunit-linkwarden": {
+      "NEXTAUTH_URL": "selected_https_url"
+    },
+    "kiunit-kestra": {
+      "KI_PUBLIC_URL": "selected_https_url"
+    },
+    "kiunit-erpnext": {
+      "FRAPPE_SITE_NAME": "selected_hostname"
+    },
+    "kiunit-havewa": {
+      "APP_URL": "selected_https_url",
+      "ADMIN_EMAIL": "tenant_email"
+    },
+    "kiunit-espocrm": {
+      "ESPOCRM_SITE_URL": "selected_https_url"
+    },
+    "kiunit-openproject": {
+      "OPENPROJECT_HOST__NAME": "selected_hostname",
+      "OPENPROJECT_SEED__ADMIN__USER__MAIL": "tenant_email"
+    },
+    "kiunit-kimai": {
+      "ADMINMAIL": "tenant_email"
+    },
+    "kiunit-zammad": {
+      "ZAMMAD_FQDN": "selected_hostname"
+    },
+    "kiunit-snipe-it": {
+      "APP_URL": "selected_https_url",
+      "KIUNIT_ADMIN_EMAIL": "tenant_email"
+    },
+    "kiunit-easyappointments": {
+      "BASE_URL": "selected_https_url",
+      "KIUNIT_ADMIN_EMAIL": "tenant_email"
+    },
+    "kiunit-limesurvey": {
+      "PUBLIC_URL": "selected_https_url",
+      "ADMIN_EMAIL": "tenant_email"
+    },
+    "kiunit-nextcloud": {
+      "NEXTCLOUD_TRUSTED_DOMAINS": "selected_hostname"
+    },
+    "kiunit-paperless": {
+      "PAPERLESS_URL": "selected_https_url"
+    },
+    "kiunit-bookstack": {
+      "APP_URL": "selected_https_url"
+    },
+    "kiunit-hedgedoc": {
+      "CMD_DOMAIN": "selected_hostname",
+      "KIUNIT_OWNER_EMAIL": "tenant_email"
+    },
+    "kiunit-mautic": {
+      "MAUTIC_SITE_URL": "selected_https_url",
+      "MAUTIC_ADMIN_EMAIL": "tenant_email"
+    },
+    "kiunit-freescout": {
+      "APP_URL": "selected_https_url",
+      "ADMIN_EMAIL": "tenant_email"
+    },
+    "kiunit-pretix": {
+      "PRETIX_URL": "selected_https_url",
+      "PRETIX_ADMIN_EMAIL": "tenant_email"
+    },
+    "kiunit-calnode": {
+      "KIUNIT_PUBLIC_HOSTNAME": "selected_hostname"
+    },
+    "kiunit-gitea": {
+      "GITEA__server__ROOT_URL": "selected_https_url"
+    },
+    "kiunit-vaultwarden": {
+      "DOMAIN": "selected_https_url"
+    },
+    "kiunit-keycloak": {
+      "KC_HOSTNAME": "selected_https_url"
+    },
+    "kiunit-healthchecks": {
+      "SITE_ROOT": "selected_https_url",
+      "SUPERUSER_EMAIL": "tenant_email"
+    },
+    "kiunit-grafana": {
+      "GF_SERVER_ROOT_URL": "selected_https_url"
+    },
+    "kiunit-khoj": {
+      "KHOJ_ADMIN_EMAIL": "tenant_email",
+      "KHOJ_DOMAIN": "selected_hostname",
+      "OPENAI_BASE_URL": "openai_compatible_url",
+      "KHOJ_DEFAULT_CHAT_MODEL": "model_id"
+    },
+    "kiunit-labelstudio": {
+      "KIUNIT_PUBLIC_HOSTNAME": "selected_hostname"
+    },
+    "kiunit-n8n": {
+      "N8N_PUBLIC_DOMAIN": "selected_hostname"
+    },
+    "kiunit-ntfy": {
+      "KIUNIT_PUBLIC_HOSTNAME": "selected_hostname"
+    },
+    "kiunit-openobserve": {
+      "KIUNIT_ADMIN_EMAIL": "tenant_email"
+    },
+    "kiunit-openecraft": {
+      "OPENECRAFT_PUBLIC_DOMAIN": "selected_hostname"
+    },
+    "kiunit-jitsi-meet": {
+      "JITSI_DOMAIN": "selected_hostname"
+    },
+    "kiunit-moodle": {
+      "MOODLE_DOMAIN": "selected_hostname",
+      "MOODLE_ADMIN_EMAIL": "tenant_email"
+    }
+  }
+}

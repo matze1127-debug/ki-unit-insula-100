@@ -107,7 +107,8 @@
       "label": "Zugang am geschützten Webportal",
       "type": "string",
       "required": false,
-      "default": "operator"
+      "default": "admin",
+      "advanced": true
     },
     {
       "key": "SEARXNG_BASE_URL",
@@ -125,7 +126,7 @@
   "env_vars": {
     "fixed": {
       "KIUNIT_UPSTREAM": "http://{{SERVICE:backend}}:8080",
-      "KIUNIT_WEB_USER": "operator",
+      "KIUNIT_WEB_USER": "admin",
       "SEARXNG_SETTINGS_PATH": "/etc/searxng/settings.yml"
     },
     "generated": [

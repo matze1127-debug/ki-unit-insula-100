@@ -1,0 +1,190 @@
+[
+  {
+    "code": "kiunit-playwright-mcp",
+    "changes": [],
+    "required": [],
+    "generated": [
+      "MCP_ACCESS_TOKEN"
+    ],
+    "login_defaults": [],
+    "status": "STATIC_ONLY"
+  },
+  {
+    "code": "kiunit-searxng-mcp",
+    "changes": [],
+    "required": [
+      "SEARXNG_URL"
+    ],
+    "generated": [
+      "MCP_ACCESS_TOKEN"
+    ],
+    "login_defaults": [],
+    "status": "STATIC_ONLY"
+  },
+  {
+    "code": "kiunit-qdrant-mcp",
+    "changes": [
+      "EMBEDDING_MODEL: advanced"
+    ],
+    "required": [
+      "QDRANT_URL",
+      "QDRANT_API_KEY",
+      "COLLECTION_NAME"
+    ],
+    "generated": [
+      "MCP_ACCESS_TOKEN"
+    ],
+    "login_defaults": [],
+    "status": "STATIC_ONLY"
+  },
+  {
+    "code": "kiunit-markitdown-mcp",
+    "changes": [],
+    "required": [],
+    "generated": [
+      "MCP_ACCESS_TOKEN"
+    ],
+    "login_defaults": [],
+    "status": "STATIC_ONLY"
+  },
+  {
+    "code": "kiunit-memory-mcp",
+    "changes": [],
+    "required": [],
+    "generated": [
+      "MCP_ACCESS_TOKEN"
+    ],
+    "login_defaults": [],
+    "status": "STATIC_ONLY"
+  },
+  {
+    "code": "kiunit-kiwix",
+    "changes": [],
+    "required": [],
+    "generated": [],
+    "login_defaults": [],
+    "status": "STATIC_ONLY"
+  },
+  {
+    "code": "kiunit-archivebox",
+    "changes": [
+      "ADMIN_USERNAME: admin",
+      "ADMIN_USERNAME: advanced"
+    ],
+    "required": [
+      "BASE_URL"
+    ],
+    "generated": [
+      "ADMIN_PASSWORD",
+      "SECRET_KEY"
+    ],
+    "login_defaults": [
+      [
+        "ADMIN_USERNAME",
+        "admin"
+      ]
+    ],
+    "status": "STATIC_ONLY"
+  },
+  {
+    "code": "kiunit-docling-serve",
+    "changes": [],
+    "required": [],
+    "generated": [
+      "DOCLING_SERVE_API_KEY"
+    ],
+    "login_defaults": [],
+    "status": "STATIC_ONLY"
+  },
+  {
+    "code": "kiunit-tika",
+    "changes": [],
+    "required": [],
+    "generated": [
+      "MCP_ACCESS_TOKEN"
+    ],
+    "login_defaults": [],
+    "status": "STATIC_ONLY"
+  },
+  {
+    "code": "kiunit-searxng",
+    "changes": [
+      "KIUNIT_WEB_USER: admin",
+      "KIUNIT_WEB_USER: advanced"
+    ],
+    "required": [
+      "SEARXNG_BASE_URL"
+    ],
+    "generated": [
+      "KIUNIT_WEB_PASSWORD",
+      "SEARXNG_SECRET"
+    ],
+    "login_defaults": [
+      [
+        "KIUNIT_WEB_USER",
+        "admin"
+      ]
+    ],
+    "status": "STATIC_ONLY"
+  },
+  {
+    "code": "kiunit-changedetection",
+    "changes": [],
+    "required": [],
+    "generated": [],
+    "login_defaults": [],
+    "status": "STATIC_ONLY"
+  },
+  {
+    "code": "kiunit-linkwarden",
+    "changes": [],
+    "required": [
+      "NEXTAUTH_URL"
+    ],
+    "generated": [
+      "POSTGRES_PASSWORD",
+      "NEXTAUTH_SECRET"
+    ],
+    "login_defaults": [],
+    "status": "STATIC_ONLY"
+  },
+  {
+    "code": "kiunit-readeck",
+    "changes": [
+      "KIUNIT_WEB_USER: admin",
+      "KIUNIT_WEB_USER: advanced"
+    ],
+    "required": [],
+    "generated": [
+      "KIUNIT_WEB_PASSWORD"
+    ],
+    "login_defaults": [
+      [
+        "KIUNIT_WEB_USER",
+        "admin"
+      ]
+    ],
+    "status": "STATIC_ONLY"
+  },
+  {
+    "code": "kiunit-booklore",
+    "changes": [],
+    "required": [],
+    "generated": [
+      "MYSQL_PASSWORD",
+      "MYSQL_ROOT_PASSWORD"
+    ],
+    "login_defaults": [],
+    "status": "STATIC_ONLY"
+  },
+  {
+    "code": "kiunit-calibre-web",
+    "changes": [],
+    "required": [],
+    "generated": [
+      "KI_WEB_PASSWORD"
+    ],
+    "login_defaults": [],
+    "status": "STATIC_ONLY"
+  }
+]

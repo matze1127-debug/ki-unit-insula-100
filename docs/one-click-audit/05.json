@@ -1,0 +1,211 @@
+[
+  {
+    "code": "kiunit-etherpad",
+    "changes": [],
+    "required": [],
+    "generated": [
+      "POSTGRES_PASSWORD",
+      "ADMIN_PASSWORD",
+      "USER_PASSWORD"
+    ],
+    "login_defaults": [],
+    "status": "STATIC_ONLY"
+  },
+  {
+    "code": "kiunit-freescout",
+    "changes": [],
+    "required": [
+      "APP_URL",
+      "ADMIN_EMAIL"
+    ],
+    "generated": [
+      "MYSQL_PASSWORD",
+      "MYSQL_ROOT_PASSWORD",
+      "ADMIN_PASS"
+    ],
+    "login_defaults": [],
+    "status": "STATIC_ONLY"
+  },
+  {
+    "code": "kiunit-pretix",
+    "changes": [
+      "PRETIX_INSTANCE_NAME: advanced"
+    ],
+    "required": [
+      "PRETIX_URL",
+      "PRETIX_ADMIN_EMAIL"
+    ],
+    "generated": [
+      "POSTGRES_PASSWORD",
+      "PRETIX_ADMIN_PASSWORD"
+    ],
+    "login_defaults": [],
+    "status": "STATIC_ONLY"
+  },
+  {
+    "code": "kiunit-calnode",
+    "changes": [],
+    "required": [
+      "KIUNIT_PUBLIC_HOSTNAME",
+      "KIUNIT_CALNODE_ENCRYPTION_KEY"
+    ],
+    "generated": [],
+    "login_defaults": [],
+    "status": "STATIC_ONLY"
+  },
+  {
+    "code": "kiunit-gotify",
+    "changes": [
+      "GOTIFY_DEFAULTUSER_NAME: advanced"
+    ],
+    "required": [],
+    "generated": [
+      "GOTIFY_DEFAULTUSER_PASS"
+    ],
+    "login_defaults": [],
+    "status": "STATIC_ONLY"
+  },
+  {
+    "code": "kiunit-gitea",
+    "changes": [],
+    "required": [
+      "GITEA__server__ROOT_URL"
+    ],
+    "generated": [],
+    "login_defaults": [],
+    "status": "STATIC_ONLY"
+  },
+  {
+    "code": "kiunit-vaultwarden",
+    "changes": [],
+    "required": [
+      "DOMAIN"
+    ],
+    "generated": [
+      "ADMIN_TOKEN"
+    ],
+    "login_defaults": [],
+    "status": "STATIC_ONLY"
+  },
+  {
+    "code": "kiunit-uptime-kuma",
+    "changes": [],
+    "required": [],
+    "generated": [],
+    "login_defaults": [],
+    "status": "STATIC_ONLY"
+  },
+  {
+    "code": "kiunit-keycloak",
+    "changes": [
+      "KC_BOOTSTRAP_ADMIN_USERNAME: advanced"
+    ],
+    "required": [
+      "KC_HOSTNAME"
+    ],
+    "generated": [
+      "POSTGRES_PASSWORD",
+      "KC_BOOTSTRAP_ADMIN_PASSWORD"
+    ],
+    "login_defaults": [
+      [
+        "KC_BOOTSTRAP_ADMIN_USERNAME",
+        "admin"
+      ]
+    ],
+    "status": "STATIC_ONLY"
+  },
+  {
+    "code": "kiunit-healthchecks",
+    "changes": [
+      "SITE_NAME: advanced"
+    ],
+    "required": [
+      "SITE_ROOT",
+      "SUPERUSER_EMAIL"
+    ],
+    "generated": [
+      "SECRET_KEY",
+      "SUPERUSER_PASSWORD"
+    ],
+    "login_defaults": [],
+    "status": "STATIC_ONLY"
+  },
+  {
+    "code": "kiunit-grafana",
+    "changes": [
+      "GF_SECURITY_ADMIN_USER: advanced"
+    ],
+    "required": [
+      "GF_SERVER_ROOT_URL"
+    ],
+    "generated": [
+      "GF_SECURITY_ADMIN_PASSWORD"
+    ],
+    "login_defaults": [
+      [
+        "GF_SECURITY_ADMIN_USER",
+        "admin"
+      ]
+    ],
+    "status": "STATIC_ONLY"
+  },
+  {
+    "code": "kiunit-syncthing",
+    "changes": [],
+    "required": [],
+    "generated": [
+      "KI_WEB_PASSWORD"
+    ],
+    "login_defaults": [],
+    "status": "STATIC_ONLY"
+  },
+  {
+    "code": "kiunit-jupyterlab",
+    "changes": [],
+    "required": [],
+    "generated": [
+      "JUPYTER_TOKEN"
+    ],
+    "login_defaults": [],
+    "status": "STATIC_ONLY"
+  },
+  {
+    "code": "kiunit-apprise-api",
+    "changes": [],
+    "required": [],
+    "generated": [
+      "KI_WEB_PASSWORD"
+    ],
+    "login_defaults": [],
+    "status": "STATIC_ONLY"
+  },
+  {
+    "code": "kiunit-khoj",
+    "changes": [
+      "KIUNIT_WEB_USER: admin",
+      "KIUNIT_WEB_USER: advanced",
+      "OPENAI_API_KEY: advanced"
+    ],
+    "required": [
+      "KHOJ_ADMIN_EMAIL",
+      "KHOJ_DOMAIN",
+      "OPENAI_BASE_URL",
+      "KHOJ_DEFAULT_CHAT_MODEL"
+    ],
+    "generated": [
+      "KIUNIT_WEB_PASSWORD",
+      "POSTGRES_PASSWORD",
+      "KHOJ_ADMIN_PASSWORD",
+      "KHOJ_DJANGO_SECRET_KEY",
+      "SEARXNG_SECRET"
+    ],
+    "login_defaults": [
+      [
+        "KIUNIT_WEB_USER",
+        "admin"
+      ]
+    ],
+    "status": "STATIC_ONLY"
+  }
+]
