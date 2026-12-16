@@ -4,7 +4,7 @@
   "type": "application",
   "version": "2026.12.4",
   "versionLockMode": "strict",
-  "description": "Persönlicher KI-Wissensassistent mit lokaler Dokumentenbasis, eigener Suche und isoliertem Python-Sandboxdienst.",
+  "description": "Persönlicher KI-Wissensassistent mit lokaler Dokumentenbasis, eigener Suche und isoliertem Python-Sandboxdienst. Modellserver, API-Zugang und Chatmodell werden nach dem Start im Khoj-Adminbereich eingerichtet. Kein voreingestellter Cloud-Anbieter.",
   "url": "https://github.com/khoj-ai/khoj",
   "documentation": "https://github.com/khoj-ai/khoj",
   "category": "documentation",
@@ -206,26 +206,6 @@
       "label": "Öffentlicher Hostname ohne https://",
       "type": "string",
       "required": true
-    },
-    {
-      "key": "OPENAI_BASE_URL",
-      "label": "Lokaler OpenAI-kompatibler Endpunkt inklusive /v1",
-      "type": "string",
-      "required": true
-    },
-    {
-      "key": "KHOJ_DEFAULT_CHAT_MODEL",
-      "label": "Installierte Modell-ID",
-      "type": "string",
-      "required": true
-    },
-    {
-      "key": "OPENAI_API_KEY",
-      "label": "Modellserver-Schlüssel; local-no-auth ist nur der von Ollama ignorierte Platzhalter",
-      "type": "secret",
-      "required": false,
-      "default": "local-no-auth",
-      "advanced": true
     }
   ],
   "tags": [
@@ -249,8 +229,7 @@
       "KHOJ_SEARXNG_URL": "http://{{SERVICE:search}}:8080",
       "KHOJ_OPERATOR_ENABLED": "False",
       "KHOJ_TELEMETRY_DISABLE": "True",
-      "SEARXNG_SETTINGS_PATH": "/etc/searxng/settings.yml",
-      "OPENAI_API_KEY": "local-no-auth"
+      "SEARXNG_SETTINGS_PATH": "/etc/searxng/settings.yml"
     },
     "generated": [
       "KIUNIT_WEB_PASSWORD",
@@ -262,10 +241,7 @@
     "configurable": [
       "KIUNIT_WEB_USER",
       "KHOJ_ADMIN_EMAIL",
-      "KHOJ_DOMAIN",
-      "OPENAI_BASE_URL",
-      "KHOJ_DEFAULT_CHAT_MODEL",
-      "OPENAI_API_KEY"
+      "KHOJ_DOMAIN"
     ]
   }
 }
