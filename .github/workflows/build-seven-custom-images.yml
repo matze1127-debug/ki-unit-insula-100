@@ -4,6 +4,8 @@ on:
     branches: [main]
     paths:
       - ".github/workflows/build-seven-custom-images.yml"
+      - "image-builds/build-spec.json"
+      - "scripts/build_one_custom_image.py"
   workflow_dispatch:
 permissions:
   contents: read
