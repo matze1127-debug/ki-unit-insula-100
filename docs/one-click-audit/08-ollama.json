@@ -100,21 +100,25 @@
   },
   {
     "code": "kiunit-agent-zero",
-    "changes": [],
-    "required": [
-      "Select Ollama/custom provider and model in Agent Zero settings"
+    "changes": [
+      "A0_SET_chat_model_provider=ollama",
+      "A0_SET_chat_model_name=qwen3:4b",
+      "A0_SET_chat_model_api_base=http://ai-hxclg2-ollama.default.svc.cluster.local:11434"
     ],
+    "required": [],
     "generated": [
       "KIUNIT_WEB_PASSWORD"
     ],
     "login_defaults": [],
-    "status": "UI_SETUP_REQUIRED"
+    "status": "STATIC_CONFIGURED_CHAT_MODEL"
   },
   {
     "code": "kiunit-langflow",
-    "changes": [],
+    "changes": [
+      "OLLAMA_BASE_URL=http://ai-hxclg2-ollama.default.svc.cluster.local:11434 (Langflow Assistant)"
+    ],
     "required": [
-      "Create a flow and add/configure Ollama model component using internal service URL"
+      "Ollama-Komponente in jedem Flow hinzufügen und mit Modell qwen3:4b verbinden"
     ],
     "generated": [
       "POSTGRES_PASSWORD",
@@ -122,7 +126,7 @@
       "LANGFLOW_SECRET_KEY"
     ],
     "login_defaults": [],
-    "status": "FLOW_CONFIGURATION_REQUIRED"
+    "status": "STATIC_CONFIGURED_ASSISTANT_FLOW_SETUP_REQUIRED"
   },
   {
     "code": "kiunit-autogen-studio",
@@ -138,9 +142,11 @@
   },
   {
     "code": "kiunit-khoj",
-    "changes": [],
+    "changes": [
+      "OPENAI_BASE_URL=http://ai-hxclg2-ollama.default.svc.cluster.local:11434/v1/"
+    ],
     "required": [
-      "Configure supported model provider/endpoint and model in Khoj admin after deployment"
+      "Nach Erststart im Khoj-Admin die Ollama-API und das Chatmodell qwen3:4b prüfen/auswählen; Auto-Discovery hängt von Khoj-Version und Erstinitialisierung ab"
     ],
     "generated": [
       "KIUNIT_WEB_PASSWORD",
@@ -150,7 +156,7 @@
       "SEARXNG_SECRET"
     ],
     "login_defaults": [],
-    "status": "ADMIN_SETUP_REQUIRED"
+    "status": "STATIC_CONFIGURED_REQUIRES_ADMIN_MODEL_SELECTION"
   },
   {
     "code": "kiunit-n8n",
