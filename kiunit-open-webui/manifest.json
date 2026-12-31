@@ -4,7 +4,7 @@
   "type": "application",
   "version": "0.13.5",
   "versionLockMode": "advisory",
-  "description": "Mehrbenutzer-Webchat, beim One-Click-Start automatisch mit dem CasOS-internen Ollama verbunden. Lokale Chatmodelle und Dokumentenwissen; Ollama-Modelle erscheinen über die interne Verbindung.",
+  "description": "Open WebUI mit dem CasOS-Standardmodell Mistral 5 Nano Q4_K_M und internem Ollama-Endpunkt.",
   "url": "https://openwebui.com",
   "documentation": "https://docs.openwebui.com",
   "category": "productivity",
@@ -114,7 +114,8 @@
       "DO_NOT_TRACK": "true",
       "SCARF_NO_ANALYTICS": "true",
       "ANONYMIZED_TELEMETRY": "false",
-      "OLLAMA_BASE_URL": "http://ai-hxclg2-ollama.default.svc.cluster.local:11434"
+      "OLLAMA_BASE_URL": "http://ai-hxclg2-ollama.default.svc.cluster.local:11434",
+      "DEFAULT_MODELS": "mistral-5-nano:95b-a7b-q4_K_M"
     },
     "generated": [
       "WEBUI_SECRET_KEY",
@@ -124,7 +125,8 @@
       "WEBUI_URL",
       "WEBUI_ADMIN_EMAIL",
       "WEBUI_ADMIN_NAME",
-      "OFFLINE_MODE"
+      "OFFLINE_MODE",
+      "DEFAULT_MODELS"
     ]
   }
 }
