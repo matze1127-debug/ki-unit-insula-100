@@ -1,0 +1,103 @@
+{
+  "name": "LxCars – Werkstatt & Autohaus",
+  "code": "kiunit-lxcars",
+  "type": "application",
+  "version": "community",
+  "description": "OpensourceERP mit aktiviertem LxCars-Werkstattmodul. PHP-Backend, Vue-Frontend und PostgreSQL. Für CasOS muss ein reproduzierbares OCI-Image und ein Kubernetes-tauglicher Start-/Setup-Ablauf erstellt werden.",
+  "url": "https://lxcars.de/",
+  "documentation": "https://lxcars.de/technik/installation/",
+  "category": "productivity",
+  "tenancy": [
+    "single-tenant"
+  ],
+  "components": [
+    {
+      "name": "app",
+      "type": "deployment",
+      "image": "ghcr.io/matze1127-debug/kiunit-lxcars:BUILD_REQUIRED",
+      "ports": [
+        {
+          "port": 8080,
+          "protocol": "TCP",
+          "ingress": true
+        }
+      ],
+      "volumes": [
+        "appdata"
+      ],
+      "resourceShare": {
+        "minCpu": "500m",
+        "minMemory": "1Gi"
+      }
+    },
+    {
+      "name": "database",
+      "type": "statefulset",
+      "image": "postgres:BUILD_REQUIRED",
+      "ports": [
+        {
+          "port": 5432,
+          "protocol": "TCP"
+        }
+      ],
+      "volumes": [
+        "database"
+      ],
+      "resourceShare": {
+        "minCpu": "250m",
+        "minMemory": "512Mi"
+      }
+    }
+  ],
+  "volumes": [
+    {
+      "local_path": "appdata",
+      "container_path": "/var/lib/opensourceerp",
+      "size": "5Gi"
+    },
+    {
+      "local_path": "database",
+      "container_path": "/var/lib/postgresql/data",
+      "size": "10Gi"
+    }
+  ],
+  "resources": {
+    "minimum": {
+      "cpu": "1",
+      "memory": "2Gi",
+      "storage": "15Gi"
+    },
+    "recommended": {
+      "cpu": "4",
+      "memory": "8Gi",
+      "storage": "50Gi"
+    }
+  },
+  "parameters": [
+    {
+      "key": "POSTGRES_PASSWORD",
+      "label": "Datenbankpasswort",
+      "type": "secret",
+      "required": true
+    }
+  ],
+  "env_vars": {
+    "fixed": {
+      "TZ": "Europe/Berlin"
+    },
+    "generated": [
+      "POSTGRES_PASSWORD"
+    ],
+    "configurable": [
+      "POSTGRES_PASSWORD"
+    ]
+  },
+  "tags": [
+    "ki-unit",
+    "open-source",
+    "kfz",
+    "werkstatt",
+    "autohaus",
+    "lxcars"
+  ]
+}
