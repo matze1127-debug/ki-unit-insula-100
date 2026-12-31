@@ -4,7 +4,7 @@
   "type": "application",
   "version": "2026.12.4",
   "versionLockMode": "strict",
-  "description": "Dokumentenarchiv mit OCR, Volltextsuche, Tags, Korrespondenten und automatischem Posteingang.",
+  "description": "Dokumentenarchiv mit OCR, Volltextsuche, Tags und automatischem Posteingang. Die optionale integrierte KI-Funktion ist beim One-Click-Start mit CasOS-Ollama (qwen3:4b) verbunden.",
   "url": "https://github.com/paperless-ngx/paperless-ngx",
   "documentation": "https://docs.paperless-ngx.com/configuration/",
   "category": "productivity",
@@ -168,7 +168,11 @@
       "PAPERLESS_OCR_LANGUAGES": "deu",
       "PAPERLESS_TIME_ZONE": "Europe/Berlin",
       "PAPERLESS_CONSUMER_POLLING": "30",
-      "PAPERLESS_ADMIN_USER": "admin"
+      "PAPERLESS_ADMIN_USER": "admin",
+      "PAPERLESS_AI_ENABLED": "true",
+      "PAPERLESS_AI_LLM_BACKEND": "ollama",
+      "PAPERLESS_AI_LLM_MODEL": "qwen3:4b",
+      "PAPERLESS_AI_LLM_ENDPOINT": "http://ai-hxclg2-ollama.default.svc.cluster.local:11434"
     },
     "generated": [
       "POSTGRES_PASSWORD",
@@ -177,7 +181,11 @@
     ],
     "configurable": [
       "PAPERLESS_URL",
-      "PAPERLESS_ADMIN_USER"
+      "PAPERLESS_ADMIN_USER",
+      "PAPERLESS_AI_ENABLED",
+      "PAPERLESS_AI_LLM_BACKEND",
+      "PAPERLESS_AI_LLM_MODEL",
+      "PAPERLESS_AI_LLM_ENDPOINT"
     ]
   }
 }
