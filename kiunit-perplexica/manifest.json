@@ -4,7 +4,7 @@
   "type": "application",
   "version": "2026.12.4",
   "versionLockMode": "strict",
-  "description": "KI-gestützte Recherche mit integrierter SearXNG-Suche und lokal konfigurierbaren Modellen.",
+  "description": "KI-gestützte Recherche mit integrierter Suche; Vane erhält beim One-Click-Start die CasOS-Ollama-API-Adresse. Chat- und Embedding-Modell werden im Vane-Setup ausgewählt.",
   "url": "https://github.com/ItzCrazyKns/Vane",
   "documentation": "https://github.com/ItzCrazyKns/Vane",
   "category": "productivity",
@@ -110,13 +110,15 @@
   "env_vars": {
     "fixed": {
       "KIUNIT_UPSTREAM": "http://{{SERVICE:backend}}:3000",
-      "KIUNIT_WEB_USER": "admin"
+      "KIUNIT_WEB_USER": "admin",
+      "OLLAMA_API_URL": "http://ai-hxclg2-ollama.default.svc.cluster.local:11434"
     },
     "generated": [
       "KIUNIT_WEB_PASSWORD"
     ],
     "configurable": [
-      "KIUNIT_WEB_USER"
+      "KIUNIT_WEB_USER",
+      "OLLAMA_API_URL"
     ]
   }
 }
