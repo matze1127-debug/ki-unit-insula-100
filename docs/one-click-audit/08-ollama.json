@@ -88,15 +88,17 @@
   },
   {
     "code": "kiunit-perplexica",
-    "changes": [],
+    "changes": [
+      "OLLAMA_API_URL=http://ai-hxclg2-ollama.default.svc.cluster.local:11434"
+    ],
     "required": [
-      "Add Ollama provider in Vane setup/settings; Ollama URL and model must be selected"
+      "Chatmodell und Embedding-Modell im Vane-Setup auswählen; Modellliste wird vom internen Ollama-Endpunkt geladen"
     ],
     "generated": [
       "KIUNIT_WEB_PASSWORD"
     ],
     "login_defaults": [],
-    "status": "UI_SETUP_REQUIRED"
+    "status": "STATIC_CONFIGURED_ENDPOINT_REQUIRES_MODEL_SELECTION"
   },
   {
     "code": "kiunit-agent-zero",
