@@ -1,7 +1,7 @@
 {
   "name": "Akkudoktor EOS",
   "license": "Apache-2.0",
-  "status": "draft-runtime-validation-required",
+  "status": "catalog-ready-runtime-validation-pending",
   "source": "https://github.com/Akkudoktor-EOS/EOS",
   "upstreamImage": "akkudoktor/eos:0.4.2",
   "notes": [
@@ -13,6 +13,8 @@
     "Persistent /data volume stores configuration and operational data; configured at 20Gi.",
     "The upstream Docker ulimit settings cannot be represented in the current Insula-to-CasOS manifest converter and need runtime verification.",
     "Home Assistant and Node-RED connect to the internal EOS service on port 8503. EOS plans energy usage but does not actuate devices.",
-    "Runtime deployment, EOSdash login/redirect, data persistence, API integration and resource behavior remain to be tested before production promotion."
+    "Runtime deployment, EOSdash login/redirect, data persistence, API integration and resource behavior remain to be tested before production promotion.",
+    "Pod termination grace period is 60 seconds to allow graceful EOS shutdown and persistence.",
+    "One-click CasOS deployment publishes EOSdash on 8504 and keeps the REST API on internal ClusterIP port 8503."
   ]
 }
