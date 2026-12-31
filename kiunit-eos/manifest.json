@@ -2,11 +2,11 @@
   "name": "Akkudoktor EOS – Energy Optimization System",
   "code": "kiunit-eos",
   "type": "application",
-  "version": "latest",
+  "version": "0.4.2",
   "versionLockMode": "advisory",
   "description": "Open-Source-Energieoptimierung für PV, Batteriespeicher, Wärmepumpen, E-Autos und Haushaltsverbrauch. EOS berechnet optimierte Fahr- und Ladepläne; die tatsächliche Gerätesteuerung übernimmt z. B. Home Assistant oder Node-RED.",
   "url": "https://github.com/Akkudoktor-EOS/EOS",
-  "documentation": "https://akkudoktor-eos.readthedocs.io/en/latest/",
+  "documentation": "https://akkudoktor-eos.readthedocs.io/en/stable/develop/install.html",
   "category": "energy",
   "tenancy": [
     "single-tenant"
@@ -15,7 +15,7 @@
     {
       "name": "eos",
       "type": "deployment",
-      "image": "akkudoktor/eos:latest",
+      "image": "akkudoktor/eos:0.4.2",
       "ports": [
         {
           "port": 8503,
@@ -35,6 +35,11 @@
         "weight": 2,
         "minCpu": "500m",
         "minMemory": "1Gi"
+      },
+      "podSecurityContext": {
+        "seccompProfile": {
+          "type": "Unconfined"
+        }
       }
     }
   ],
@@ -48,13 +53,14 @@
     ],
     "host_ports": [],
     "websocket": false,
-    "notes": "EOSdash wird über den externen TLS-Ingress auf Container-Port 8504 bereitgestellt. EOS-REST-API auf Port 8503 bleibt intern und soll für Home Assistant/Node-RED über das Cluster-Netz erreichbar sein. Keine direkte Steuerung von Geräten durch EOS."
+    "notes": "EOSdash wird über den CasOS-TLS-Ingress auf Container-Port 8504 bereitgestellt. EOS-REST-API auf Port 8503 bleibt als ClusterIP-Service intern erreichbar. Die EOSdash Public URL wird auf die automatisch erzeugte CasOS-Domain gesetzt. Kein mDNS/Host-Networking; Integrationen verwenden den internen Kubernetes-Service."
   },
   "volumes": [
     {
       "local_path": "eos_data",
       "container_path": "/data",
-      "description": "Persistente EOS-Konfiguration, Messwerte, Prognose- und Optimierungsdaten gemäß Upstream-Docker-Compose."
+      "size": "20Gi",
+      "description": "Persistente EOS-Konfiguration, Messwerte, Prognose-, Cache- und Optimierungsdaten."
     }
   ],
   "resources": {
@@ -76,12 +82,6 @@
   },
   "parameters": [
     {
-      "key": "EOSDASH_SESSION_KEY",
-      "label": "EOSdash-Sitzungsschlüssel",
-      "type": "secret",
-      "required": true
-    },
-    {
       "key": "TZ",
       "label": "Zeitzone",
       "type": "string",
@@ -99,7 +99,7 @@
     "heat-pump",
     "home-assistant",
     "node-red",
-    "draft",
+    "single-tenant",
     "runtime-validation-required"
   ],
   "env_vars": {
@@ -108,15 +108,16 @@
       "EOS_SERVER__PORT": "8503",
       "EOS_SERVER__EOSDASH_HOST": "0.0.0.0",
       "EOS_SERVER__EOSDASH_PORT": "8504",
-      "EOS_SERVER__EOSDASH_SESSKEY": "{{ENV:EOSDASH_SESSION_KEY}}",
+      "EOS_SERVER__EOSDASH_PUBLIC_URL": "https://${{ defaults.app_host }}.${{ SEALOS_CLOUD_DOMAIN }}",
       "OPENBLAS_NUM_THREADS": "1",
       "OMP_NUM_THREADS": "1",
       "MKL_NUM_THREADS": "1",
-      "TZ": "Europe/Berlin"
+      "TZ": "{{ENV:TZ}}"
     },
-    "generated": [],
+    "generated": [
+      "EOS_SERVER__EOSDASH_SESSKEY"
+    ],
     "configurable": [
-      "EOSDASH_SESSION_KEY",
       "TZ"
     ]
   }
