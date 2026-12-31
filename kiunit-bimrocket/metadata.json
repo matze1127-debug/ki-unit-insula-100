@@ -1,0 +1,17 @@
+{
+  "license": "EUPL-1.1",
+  "sourceUrls": [
+    "https://github.com/bimrocket/bimrocket",
+    "https://github.com/bimrocket/bimrocket/wiki"
+  ],
+  "notes": [
+    "Projektstruktur und Backend-/Datenbankarchitektur müssen vor dem Image-Build anhand der offiziellen Quarkus-/Maven-Konfiguration konkretisiert werden.",
+    "Kein verifiziertes fertiges OCI-Image für diesen CasOS-Eintrag; Draft bis Build, Lizenzprüfung und Laufzeittest abgeschlossen sind."
+  ],
+  "setupSteps": [
+    "Offiziellen Quellcode und Quarkus-Profil prüfen.",
+    "Server- und Datenbank-Images reproduzierbar bauen und in GHCR veröffentlichen.",
+    "Persistenz, Authentifizierung, IFC-Import/-Export und BCF-Funktionen testen."
+  ],
+  "entryKind": "multi-service-application"
+}
