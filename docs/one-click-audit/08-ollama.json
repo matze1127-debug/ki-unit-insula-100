@@ -132,15 +132,18 @@
   },
   {
     "code": "kiunit-autogen-studio",
-    "changes": [],
+    "changes": [
+      "OPENAI_BASE_URL=http://ai-hxclg2-ollama.default.svc.cluster.local:11434/v1",
+      "OPENAI_API_KEY=ollama (lokaler Platzhalter)"
+    ],
     "required": [
-      "Create an OpenAI-compatible model client in AutoGen Studio using the internal Ollama endpoint and model id"
+      "Im Agenten-/Team-Modellclient Modell-ID qwen3:4b auswählen; bei explizit gesetzter base_url im UI den Standard überschreiben"
     ],
     "generated": [
       "KIUNIT_WEB_PASSWORD"
     ],
     "login_defaults": [],
-    "status": "UI_SETUP_REQUIRED"
+    "status": "STATIC_CONFIGURED_OPENAI_COMPATIBLE_DEFAULT_REQUIRES_MODEL_SELECTION"
   },
   {
     "code": "kiunit-khoj",
@@ -174,16 +177,18 @@
   },
   {
     "code": "kiunit-node-red",
-    "changes": [],
+    "changes": [
+      "OLLAMA_BASE_URL=http://ai-hxclg2-ollama.default.svc.cluster.local:11434"
+    ],
     "required": [
-      "Use HTTP Request node against Ollama /api/chat or /v1/chat/completions, or add a vetted Ollama node; flow must be configured"
+      "HTTP-Request-/Ollama-Node im Flow hinzufügen und qwen3:4b als Modell verwenden"
     ],
     "generated": [
       "NODE_RED_ADMIN_PASSWORD",
       "NODE_RED_CREDENTIAL_SECRET"
     ],
     "login_defaults": [],
-    "status": "FLOW_CONFIGURATION_REQUIRED"
+    "status": "STATIC_CONFIGURED_ENDPOINT_REQUIRES_FLOW"
   },
   {
     "code": "kiunit-qdrant-mcp",
