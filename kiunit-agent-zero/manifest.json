@@ -4,7 +4,7 @@
   "type": "application",
   "version": "2026.12.4",
   "versionLockMode": "strict",
-  "description": "Agenten-Arbeitsplatz mit Browseroberfläche und persistenten eigenen Dateien innerhalb des App-Containers.",
+  "description": "Agenten-Arbeitsplatz mit Browseroberfläche und persistenten eigenen Dateien; Chatmodell beim One-Click-Start auf CasOS-Ollama (qwen3:4b) vorbelegt.",
   "url": "https://github.com/agent0ai/agent-zero",
   "documentation": "https://github.com/agent0ai/agent-zero",
   "category": "productivity",
@@ -110,13 +110,19 @@
   "env_vars": {
     "fixed": {
       "KIUNIT_UPSTREAM": "http://{{SERVICE:backend}}:80",
-      "KIUNIT_WEB_USER": "admin"
+      "KIUNIT_WEB_USER": "admin",
+      "A0_SET_chat_model_provider": "ollama",
+      "A0_SET_chat_model_name": "qwen3:4b",
+      "A0_SET_chat_model_api_base": "http://ai-hxclg2-ollama.default.svc.cluster.local:11434"
     },
     "generated": [
       "KIUNIT_WEB_PASSWORD"
     ],
     "configurable": [
-      "KIUNIT_WEB_USER"
+      "KIUNIT_WEB_USER",
+      "A0_SET_chat_model_provider",
+      "A0_SET_chat_model_name",
+      "A0_SET_chat_model_api_base"
     ]
   }
 }
