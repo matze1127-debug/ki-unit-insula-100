@@ -4,7 +4,7 @@
   "type": "application",
   "version": "5.0.10",
   "versionLockMode": "advisory",
-  "description": "Open-Source-Workfloweditor für HTTP, MQTT, Geräte- und Unternehmensschnittstellen mit abgesichertem Editor und HTTP-Endpunkten.",
+  "description": "Open-Source-Workfloweditor; Ollama-API-Adresse wird beim One-Click-Start als Umgebungsvariable bereitgestellt. HTTP-Request-/Ollama-Nodes müssen im Flow eingerichtet werden.",
   "url": "https://nodered.org",
   "documentation": "https://nodered.org/docs/",
   "category": "automation",
@@ -102,7 +102,8 @@
   "env_vars": {
     "fixed": {
       "NODE_RED_ADMIN_USER": "admin",
-      "TZ": "Europe/Berlin"
+      "TZ": "Europe/Berlin",
+      "OLLAMA_BASE_URL": "http://ai-hxclg2-ollama.default.svc.cluster.local:11434"
     },
     "generated": [
       "NODE_RED_ADMIN_PASSWORD",
@@ -110,7 +111,8 @@
     ],
     "configurable": [
       "NODE_RED_ADMIN_USER",
-      "TZ"
+      "TZ",
+      "OLLAMA_BASE_URL"
     ]
   }
 }
