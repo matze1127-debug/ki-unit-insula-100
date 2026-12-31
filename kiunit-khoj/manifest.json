@@ -4,7 +4,7 @@
   "type": "application",
   "version": "2026.12.4",
   "versionLockMode": "strict",
-  "description": "Persönlicher KI-Wissensassistent mit lokaler Dokumentenbasis, eigener Suche und isoliertem Python-Sandboxdienst. Modellserver, API-Zugang und Chatmodell werden nach dem Start im Khoj-Adminbereich eingerichtet. Kein voreingestellter Cloud-Anbieter.",
+  "description": "Persönlicher KI-Wissensassistent mit lokaler Dokumentenbasis; OpenAI-kompatible Modell-API wird beim One-Click-Start auf CasOS-Ollama vorbelegt. Modellzuordnung im Khoj-Admin abschließen.",
   "url": "https://github.com/khoj-ai/khoj",
   "documentation": "https://github.com/khoj-ai/khoj",
   "category": "documentation",
@@ -229,7 +229,8 @@
       "KHOJ_SEARXNG_URL": "http://{{SERVICE:search}}:8080",
       "KHOJ_OPERATOR_ENABLED": "False",
       "KHOJ_TELEMETRY_DISABLE": "True",
-      "SEARXNG_SETTINGS_PATH": "/etc/searxng/settings.yml"
+      "SEARXNG_SETTINGS_PATH": "/etc/searxng/settings.yml",
+      "OPENAI_BASE_URL": "http://ai-hxclg2-ollama.default.svc.cluster.local:11434/v1/"
     },
     "generated": [
       "KIUNIT_WEB_PASSWORD",
@@ -241,7 +242,8 @@
     "configurable": [
       "KIUNIT_WEB_USER",
       "KHOJ_ADMIN_EMAIL",
-      "KHOJ_DOMAIN"
+      "KHOJ_DOMAIN",
+      "OPENAI_BASE_URL"
     ]
   }
 }
