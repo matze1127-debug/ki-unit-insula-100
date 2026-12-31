@@ -4,7 +4,7 @@
   "type": "application",
   "version": "2026.12.4",
   "versionLockMode": "strict",
-  "description": "Visuelle Erstellung und Erprobung von Agententeams mit lokaler SQLite-Speicherung.",
+  "description": "Visuelle Erstellung von Agententeams; der OpenAI-kompatible Modellclient erhält beim One-Click-Start die CasOS-Ollama-API als Standard. Modell qwen3:4b im Agentenmodell auswählen.",
   "url": "https://github.com/microsoft/autogen/tree/main/python/packages/autogen-studio",
   "documentation": "https://github.com/microsoft/autogen/tree/main/python/packages/autogen-studio",
   "category": "productivity",
@@ -120,13 +120,17 @@
   "env_vars": {
     "fixed": {
       "KIUNIT_UPSTREAM": "http://{{SERVICE:backend}}:8081",
-      "KIUNIT_WEB_USER": "admin"
+      "KIUNIT_WEB_USER": "admin",
+      "OPENAI_BASE_URL": "http://ai-hxclg2-ollama.default.svc.cluster.local:11434/v1",
+      "OPENAI_API_KEY": "ollama"
     },
     "generated": [
       "KIUNIT_WEB_PASSWORD"
     ],
     "configurable": [
-      "KIUNIT_WEB_USER"
+      "KIUNIT_WEB_USER",
+      "OPENAI_BASE_URL",
+      "OPENAI_API_KEY"
     ]
   }
 }
