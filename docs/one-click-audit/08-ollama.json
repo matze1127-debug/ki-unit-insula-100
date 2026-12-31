@@ -1,0 +1,212 @@
+[
+  {
+    "code": "kiunit-open-webui",
+    "changes": [
+      "OLLAMA_BASE_URL=http://ai-hxclg2-ollama.default.svc.cluster.local:11434",
+      "ENABLE_OLLAMA_API=true"
+    ],
+    "required": [
+      "WEBUI_URL",
+      "WEBUI_ADMIN_EMAIL"
+    ],
+    "generated": [
+      "WEBUI_SECRET_KEY",
+      "WEBUI_ADMIN_PASSWORD"
+    ],
+    "login_defaults": [],
+    "status": "STATIC_CONFIGURED"
+  },
+  {
+    "code": "kiunit-anythingllm",
+    "changes": [
+      "LLM_PROVIDER=ollama",
+      "OLLAMA_BASE_PATH=CasOS-internal Ollama service",
+      "OLLAMA_MODEL_PREF=qwen3:4b",
+      "EMBEDDING_ENGINE=ollama",
+      "EMBEDDING_MODEL_PREF=nomic-embed-text:latest"
+    ],
+    "required": [],
+    "generated": [
+      "AUTH_TOKEN",
+      "JWT_SECRET",
+      "SIG_KEY",
+      "SIG_SALT"
+    ],
+    "login_defaults": [],
+    "status": "STATIC_CONFIGURED"
+  },
+  {
+    "code": "kiunit-paperless-ai",
+    "changes": [
+      "AI_PROVIDER=ollama",
+      "OLLAMA_API_URL=CasOS-internal Ollama service",
+      "OLLAMA_MODEL=qwen3:4b",
+      "RAG_EMBEDDING_PROVIDER=ollama",
+      "RAG_EMBEDDING_MODEL=nomic-embed-text:latest"
+    ],
+    "required": [
+      "PAPERLESS_API_URL",
+      "PAPERLESS_API_TOKEN"
+    ],
+    "generated": [
+      "KIUNIT_WEB_PASSWORD"
+    ],
+    "login_defaults": [],
+    "status": "STATIC_CONFIGURED_REQUIRES_PAPERLESS_LINK"
+  },
+  {
+    "code": "kiunit-paperless",
+    "changes": [
+      "PAPERLESS_AI_ENABLED=true",
+      "PAPERLESS_AI_LLM_BACKEND=ollama",
+      "PAPERLESS_AI_LLM_MODEL=qwen3:4b",
+      "PAPERLESS_AI_LLM_ENDPOINT=CasOS-internal Ollama service"
+    ],
+    "required": [
+      "PAPERLESS_URL"
+    ],
+    "generated": [
+      "POSTGRES_PASSWORD",
+      "PAPERLESS_SECRET_KEY",
+      "PAPERLESS_ADMIN_PASSWORD"
+    ],
+    "login_defaults": [],
+    "status": "STATIC_CONFIGURED"
+  },
+  {
+    "code": "kiunit-hermes",
+    "changes": [],
+    "required": [
+      "Model/provider setup through native Hermes model wizard or config.yaml"
+    ],
+    "generated": [
+      "HERMES_DASHBOARD_BASIC_AUTH_PASSWORD",
+      "HERMES_DASHBOARD_BASIC_AUTH_SECRET"
+    ],
+    "login_defaults": [],
+    "status": "MANUAL_PROVIDER_SETUP_CONTEXT_GATE"
+  },
+  {
+    "code": "kiunit-perplexica",
+    "changes": [],
+    "required": [
+      "Add Ollama provider in Vane setup/settings; Ollama URL and model must be selected"
+    ],
+    "generated": [
+      "KIUNIT_WEB_PASSWORD"
+    ],
+    "login_defaults": [],
+    "status": "UI_SETUP_REQUIRED"
+  },
+  {
+    "code": "kiunit-agent-zero",
+    "changes": [],
+    "required": [
+      "Select Ollama/custom provider and model in Agent Zero settings"
+    ],
+    "generated": [
+      "KIUNIT_WEB_PASSWORD"
+    ],
+    "login_defaults": [],
+    "status": "UI_SETUP_REQUIRED"
+  },
+  {
+    "code": "kiunit-langflow",
+    "changes": [],
+    "required": [
+      "Create a flow and add/configure Ollama model component using internal service URL"
+    ],
+    "generated": [
+      "POSTGRES_PASSWORD",
+      "LANGFLOW_SUPERUSER_PASSWORD",
+      "LANGFLOW_SECRET_KEY"
+    ],
+    "login_defaults": [],
+    "status": "FLOW_CONFIGURATION_REQUIRED"
+  },
+  {
+    "code": "kiunit-autogen-studio",
+    "changes": [],
+    "required": [
+      "Create an OpenAI-compatible model client in AutoGen Studio using the internal Ollama endpoint and model id"
+    ],
+    "generated": [
+      "KIUNIT_WEB_PASSWORD"
+    ],
+    "login_defaults": [],
+    "status": "UI_SETUP_REQUIRED"
+  },
+  {
+    "code": "kiunit-khoj",
+    "changes": [],
+    "required": [
+      "Configure supported model provider/endpoint and model in Khoj admin after deployment"
+    ],
+    "generated": [
+      "KIUNIT_WEB_PASSWORD",
+      "POSTGRES_PASSWORD",
+      "KHOJ_ADMIN_PASSWORD",
+      "KHOJ_DJANGO_SECRET_KEY",
+      "SEARXNG_SECRET"
+    ],
+    "login_defaults": [],
+    "status": "ADMIN_SETUP_REQUIRED"
+  },
+  {
+    "code": "kiunit-n8n",
+    "changes": [],
+    "required": [
+      "Create Ollama credential in n8n and use Ollama Chat Model node; credentials are per n8n instance"
+    ],
+    "generated": [
+      "N8N_ENCRYPTION_KEY"
+    ],
+    "login_defaults": [],
+    "status": "WORKFLOW_CREDENTIAL_REQUIRED"
+  },
+  {
+    "code": "kiunit-node-red",
+    "changes": [],
+    "required": [
+      "Use HTTP Request node against Ollama /api/chat or /v1/chat/completions, or add a vetted Ollama node; flow must be configured"
+    ],
+    "generated": [
+      "NODE_RED_ADMIN_PASSWORD",
+      "NODE_RED_CREDENTIAL_SECRET"
+    ],
+    "login_defaults": [],
+    "status": "FLOW_CONFIGURATION_REQUIRED"
+  },
+  {
+    "code": "kiunit-qdrant-mcp",
+    "changes": [],
+    "required": [
+      "Current template uses FastEmbed sentence-transformers; not configured for Ollama embeddings"
+    ],
+    "generated": [
+      "MCP_ACCESS_TOKEN"
+    ],
+    "login_defaults": [],
+    "status": "NOT_OLLAMA_COMPATIBLE_CURRENT_TEMPLATE"
+  },
+  {
+    "code": "kiunit-kokoro-web",
+    "changes": [],
+    "required": [],
+    "generated": [
+      "KIUNIT_API_KEY"
+    ],
+    "login_defaults": [],
+    "status": "NOT_APPLICABLE_TTS"
+  },
+  {
+    "code": "kiunit-eos",
+    "changes": [],
+    "required": [],
+    "generated": [
+      "EOS_SERVER__EOSDASH_SESSKEY"
+    ],
+    "login_defaults": [],
+    "status": "NOT_APPLICABLE_ENERGY_OPTIMIZER"
+  }
+]
