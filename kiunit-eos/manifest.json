@@ -40,7 +40,8 @@
         "seccompProfile": {
           "type": "Unconfined"
         }
-      }
+      },
+      "terminationGracePeriodSeconds": 60
     }
   ],
   "networking": {
