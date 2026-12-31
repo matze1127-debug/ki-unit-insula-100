@@ -1,0 +1,102 @@
+{
+  "name": "OpenXE ERP",
+  "code": "kiunit-openxe",
+  "type": "application",
+  "version": "community",
+  "description": "Webbasiertes ERP auf Basis von Xentral/Wawision mit Faktura, Auftragsabwicklung, Einkauf, Lager, Kundenkommunikation und Zeitabrechnung. Docker-Build und Datenbank-Setup vor Freigabe prüfen.",
+  "url": "https://github.com/OpenXE-org/OpenXE",
+  "documentation": "https://openxe.org/",
+  "category": "productivity",
+  "tenancy": [
+    "single-tenant"
+  ],
+  "components": [
+    {
+      "name": "app",
+      "type": "deployment",
+      "image": "ghcr.io/matze1127-debug/kiunit-openxe:BUILD_REQUIRED",
+      "ports": [
+        {
+          "port": 80,
+          "protocol": "TCP",
+          "ingress": true
+        }
+      ],
+      "volumes": [
+        "userdata"
+      ],
+      "resourceShare": {
+        "minCpu": "500m",
+        "minMemory": "1Gi"
+      }
+    },
+    {
+      "name": "database",
+      "type": "statefulset",
+      "image": "mariadb:BUILD_REQUIRED",
+      "ports": [
+        {
+          "port": 3306,
+          "protocol": "TCP"
+        }
+      ],
+      "volumes": [
+        "database"
+      ],
+      "resourceShare": {
+        "minCpu": "250m",
+        "minMemory": "512Mi"
+      }
+    }
+  ],
+  "volumes": [
+    {
+      "local_path": "userdata",
+      "container_path": "/var/www/html/userdata",
+      "size": "5Gi"
+    },
+    {
+      "local_path": "database",
+      "container_path": "/var/lib/mysql",
+      "size": "10Gi"
+    }
+  ],
+  "resources": {
+    "minimum": {
+      "cpu": "1",
+      "memory": "2Gi",
+      "storage": "15Gi"
+    },
+    "recommended": {
+      "cpu": "4",
+      "memory": "8Gi",
+      "storage": "50Gi"
+    }
+  },
+  "parameters": [
+    {
+      "key": "MYSQL_ROOT_PASSWORD",
+      "label": "Datenbankpasswort",
+      "type": "secret",
+      "required": true
+    }
+  ],
+  "env_vars": {
+    "fixed": {
+      "TZ": "Europe/Berlin"
+    },
+    "generated": [
+      "MYSQL_ROOT_PASSWORD"
+    ],
+    "configurable": [
+      "MYSQL_ROOT_PASSWORD"
+    ]
+  },
+  "tags": [
+    "ki-unit",
+    "open-source",
+    "erp",
+    "crm",
+    "openxe"
+  ]
+}
