@@ -1,0 +1,102 @@
+{
+  "name": "BIMROCKET – Open-BIM-Plattform",
+  "code": "kiunit-bimrocket",
+  "type": "application",
+  "version": "1.0-alpha-14",
+  "description": "Open-BIM-Projektverwaltung mit IFC-Viewer und Modellbearbeitung, BCF- und bSDD-Services. Datenbank- und Backend-Image-Builds müssen vor Deployment erstellt und geprüft werden.",
+  "url": "https://github.com/bimrocket/bimrocket",
+  "documentation": "https://github.com/bimrocket/bimrocket/wiki",
+  "category": "productivity",
+  "tenancy": [
+    "single-tenant"
+  ],
+  "components": [
+    {
+      "name": "server",
+      "type": "deployment",
+      "image": "ghcr.io/matze1127-debug/kiunit-bimrocket-server:BUILD_REQUIRED",
+      "ports": [
+        {
+          "port": 8080,
+          "protocol": "TCP",
+          "ingress": true
+        }
+      ],
+      "volumes": [
+        "data"
+      ],
+      "resourceShare": {
+        "minCpu": "500m",
+        "minMemory": "1Gi"
+      }
+    },
+    {
+      "name": "database",
+      "type": "statefulset",
+      "image": "mongo:BUILD_REQUIRED",
+      "ports": [
+        {
+          "port": 27017,
+          "protocol": "TCP"
+        }
+      ],
+      "volumes": [
+        "database"
+      ],
+      "resourceShare": {
+        "minCpu": "250m",
+        "minMemory": "512Mi"
+      }
+    }
+  ],
+  "volumes": [
+    {
+      "local_path": "data",
+      "container_path": "/data",
+      "size": "5Gi"
+    },
+    {
+      "local_path": "database",
+      "container_path": "/data/db",
+      "size": "10Gi"
+    }
+  ],
+  "resources": {
+    "minimum": {
+      "cpu": "1",
+      "memory": "2Gi",
+      "storage": "15Gi"
+    },
+    "recommended": {
+      "cpu": "4",
+      "memory": "8Gi",
+      "storage": "50Gi"
+    }
+  },
+  "parameters": [
+    {
+      "key": "MONGO_INITDB_ROOT_PASSWORD",
+      "label": "Datenbankpasswort",
+      "type": "secret",
+      "required": true
+    }
+  ],
+  "env_vars": {
+    "fixed": {
+      "TZ": "Europe/Berlin"
+    },
+    "generated": [
+      "MONGO_INITDB_ROOT_PASSWORD"
+    ],
+    "configurable": [
+      "MONGO_INITDB_ROOT_PASSWORD"
+    ]
+  },
+  "tags": [
+    "ki-unit",
+    "open-source",
+    "bim",
+    "ifc",
+    "bimrocket"
+  ]
+}
