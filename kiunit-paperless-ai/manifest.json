@@ -4,7 +4,7 @@
   "type": "application",
   "version": "2026.12.4",
   "versionLockMode": "strict",
-  "description": "Lokale KI-Ergänzung für Paperless-ngx: Dokumentenanalyse, Klassifikation und Suche mit einem eigenen Modellserver. Paperless-Verbindung, API-Token und KI-Anbieter werden ausschließlich im geschützten nativen Setup bzw. in den App-Einstellungen eingerichtet.",
+  "description": "Lokale KI-Ergänzung für Paperless-ngx, beim One-Click-Start mit CasOS-Ollama verbunden (qwen3:4b; Embeddings nomic-embed-text:latest). Paperless-URL und API-Token werden nach dem Start eingetragen.",
   "url": "https://github.com/clusterzx/paperless-ai",
   "documentation": "https://github.com/clusterzx/paperless-ai",
   "category": "productivity",
@@ -110,13 +110,30 @@
   "env_vars": {
     "fixed": {
       "KIUNIT_UPSTREAM": "http://{{SERVICE:backend}}:3000",
-      "KIUNIT_WEB_USER": "admin"
+      "KIUNIT_WEB_USER": "admin",
+      "AI_PROVIDER": "ollama",
+      "OLLAMA_API_URL": "http://ai-hxclg2-ollama.default.svc.cluster.local:11434",
+      "OLLAMA_MODEL": "qwen3:4b",
+      "OLLAMA_NUM_CTX": "16384",
+      "OLLAMA_THINK": "off",
+      "RAG_ENABLED": "yes",
+      "RAG_EMBEDDING_PROVIDER": "ollama",
+      "RAG_EMBEDDING_MODEL": "nomic-embed-text:latest"
     },
     "generated": [
       "KIUNIT_WEB_PASSWORD"
     ],
     "configurable": [
-      "KIUNIT_WEB_USER"
+      "AI_PROVIDER",
+      "OLLAMA_API_URL",
+      "OLLAMA_MODEL",
+      "OLLAMA_NUM_CTX",
+      "OLLAMA_THINK",
+      "RAG_ENABLED",
+      "RAG_EMBEDDING_PROVIDER",
+      "RAG_EMBEDDING_MODEL",
+      "PAPERLESS_API_URL",
+      "PAPERLESS_API_TOKEN"
     ]
   }
 }
