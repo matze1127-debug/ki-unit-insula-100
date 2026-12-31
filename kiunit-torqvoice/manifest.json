@@ -1,0 +1,102 @@
+{
+  "name": "Torqvoice Werkstattverwaltung",
+  "code": "kiunit-torqvoice",
+  "type": "application",
+  "version": "main",
+  "description": "Moderne Werkstattverwaltung mit Next.js, TypeScript, PostgreSQL und Prisma. Offizielles Docker-Compose ist vorhanden; CasOS-Deployment und Datenbank-/Migrationsablauf müssen angepasst und geprüft werden.",
+  "url": "https://torqvoice.com/",
+  "documentation": "https://torqvoice.com/de/docs",
+  "category": "productivity",
+  "tenancy": [
+    "single-tenant"
+  ],
+  "components": [
+    {
+      "name": "app",
+      "type": "deployment",
+      "image": "ghcr.io/matze1127-debug/kiunit-torqvoice:BUILD_REQUIRED",
+      "ports": [
+        {
+          "port": 3000,
+          "protocol": "TCP",
+          "ingress": true
+        }
+      ],
+      "resourceShare": {
+        "minCpu": "500m",
+        "minMemory": "512Mi"
+      }
+    },
+    {
+      "name": "database",
+      "type": "statefulset",
+      "image": "postgres:BUILD_REQUIRED",
+      "ports": [
+        {
+          "port": 5432,
+          "protocol": "TCP"
+        }
+      ],
+      "volumes": [
+        "database"
+      ],
+      "resourceShare": {
+        "minCpu": "250m",
+        "minMemory": "512Mi"
+      }
+    }
+  ],
+  "volumes": [
+    {
+      "local_path": "database",
+      "container_path": "/var/lib/postgresql/data",
+      "size": "10Gi"
+    }
+  ],
+  "resources": {
+    "minimum": {
+      "cpu": "1",
+      "memory": "2Gi",
+      "storage": "10Gi"
+    },
+    "recommended": {
+      "cpu": "4",
+      "memory": "8Gi",
+      "storage": "30Gi"
+    }
+  },
+  "parameters": [
+    {
+      "key": "BETTER_AUTH_SECRET",
+      "label": "Authentifizierungsgeheimnis",
+      "type": "secret",
+      "required": true
+    },
+    {
+      "key": "POSTGRES_PASSWORD",
+      "label": "Datenbankpasswort",
+      "type": "secret",
+      "required": true
+    }
+  ],
+  "env_vars": {
+    "fixed": {
+      "TZ": "Europe/Berlin"
+    },
+    "generated": [
+      "BETTER_AUTH_SECRET",
+      "POSTGRES_PASSWORD"
+    ],
+    "configurable": [
+      "BETTER_AUTH_SECRET",
+      "POSTGRES_PASSWORD"
+    ]
+  },
+  "tags": [
+    "ki-unit",
+    "workshop",
+    "kfz",
+    "self-hosted",
+    "torqvoice"
+  ]
+}
