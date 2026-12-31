@@ -4,7 +4,7 @@
   "type": "application",
   "version": "0.13.5",
   "versionLockMode": "advisory",
-  "description": "Mehrbenutzer-Webchat für lokale Ollama-Modelle mit Dokumentenwissen, Werkzeuganschlüssen und administrativer Benutzerverwaltung. Ollama und andere Modellverbindungen werden nach dem Start in Einstellungen > Verbindungen konfiguriert.",
+  "description": "Mehrbenutzer-Webchat, beim One-Click-Start automatisch mit dem CasOS-internen Ollama verbunden. Lokale Chatmodelle und Dokumentenwissen; Ollama-Modelle erscheinen über die interne Verbindung.",
   "url": "https://openwebui.com",
   "documentation": "https://docs.openwebui.com",
   "category": "productivity",
@@ -113,7 +113,8 @@
       "ENABLE_OLLAMA_API": "true",
       "DO_NOT_TRACK": "true",
       "SCARF_NO_ANALYTICS": "true",
-      "ANONYMIZED_TELEMETRY": "false"
+      "ANONYMIZED_TELEMETRY": "false",
+      "OLLAMA_BASE_URL": "http://ai-hxclg2-ollama.default.svc.cluster.local:11434"
     },
     "generated": [
       "WEBUI_SECRET_KEY",
