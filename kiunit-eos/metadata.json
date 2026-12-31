@@ -1,0 +1,13 @@
+{
+  "name": "Akkudoktor EOS",
+  "license": "Apache-2.0",
+  "status": "draft-runtime-validation-required",
+  "source": "https://github.com/Akkudoktor-EOS/EOS",
+  "upstreamImage": "akkudoktor/eos",
+  "notes": [
+    "Upstream docker-compose exposes EOS API on 8503 and EOSdash on 8504 and persists /data.",
+    "CasOS manifest exposes only EOSdash via ingress; API remains internal for integrations.",
+    "Validate image tag availability, Insula port routing, persistent storage, session secret, and Home Assistant/Node-RED integration before promotion.",
+    "EOS generates plans; it does not actuate devices itself."
+  ]
+}
