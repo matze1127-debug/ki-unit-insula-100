@@ -1,0 +1,17 @@
+{
+  "license": "Elastic License 2.0 (ELv2)",
+  "sourceUrls": [
+    "https://github.com/Torqvoice/torqvoice",
+    "https://torqvoice.com/de/docs"
+  ],
+  "notes": [
+    "ELv2 ist keine OSI-anerkannte Open-Source-Lizenz. Vor öffentlicher Weitergabe oder kommerziellem Plattformbetrieb die Nutzungsbedingungen rechtlich prüfen.",
+    "Offizielles Docker-Compose vorhanden; Compose-Setup, Healthchecks, DB-Migrationen, Persistenz und Secret-Handling müssen für CasOS portiert werden."
+  ],
+  "setupSteps": [
+    "ELv2-Nutzungsbedingungen und Lizenzhinweise prüfen.",
+    "Offizielles Compose-Setup in CasOS-Ressourcen übersetzen und OCI-Image pinnen.",
+    "Registrierung, Migrationen, Mailversand, Rechnungen, Datenpersistenz und Backup/Restore testen."
+  ],
+  "entryKind": "multi-service-application"
+}
