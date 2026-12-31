@@ -1,0 +1,18 @@
+{
+  "license": "MIT (Community-Version; Lizenzdateien im konkreten Git-Stand verifizieren)",
+  "sourceUrls": [
+    "https://github.com/Ciatronical/opensource-erp",
+    "https://lxcars.de/",
+    "https://lxcars.de/technik/installation/"
+  ],
+  "notes": [
+    "Die offizielle Installationsdokumentation beschreibt die native Installation; Docker wird für Test/Demo erwähnt. Ein produktionsreifes offizielles OCI-Image ist nicht bestätigt.",
+    "PostgreSQL, Webserver/PHP, Frontend-Build und LxCars-Feature-Aktivierung müssen im Image- und Startprozess korrekt abgebildet werden."
+  ],
+  "setupSteps": [
+    "Quellcode und Community-Lizenzdateien prüfen.",
+    "Reproduzierbares App-Image bauen; PostgreSQL-Konfiguration und Setup-Assistenten integrieren.",
+    "Werkstattmodul aktivieren und Fahrzeug-, Auftrag-, Faktura- und Backup-Flows testen."
+  ],
+  "entryKind": "multi-service-application"
+}
