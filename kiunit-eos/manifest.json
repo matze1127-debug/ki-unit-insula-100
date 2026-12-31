@@ -1,0 +1,123 @@
+{
+  "name": "Akkudoktor EOS – Energy Optimization System",
+  "code": "kiunit-eos",
+  "type": "application",
+  "version": "latest",
+  "versionLockMode": "advisory",
+  "description": "Open-Source-Energieoptimierung für PV, Batteriespeicher, Wärmepumpen, E-Autos und Haushaltsverbrauch. EOS berechnet optimierte Fahr- und Ladepläne; die tatsächliche Gerätesteuerung übernimmt z. B. Home Assistant oder Node-RED.",
+  "url": "https://github.com/Akkudoktor-EOS/EOS",
+  "documentation": "https://akkudoktor-eos.readthedocs.io/en/latest/",
+  "category": "energy",
+  "tenancy": [
+    "single-tenant"
+  ],
+  "components": [
+    {
+      "name": "eos",
+      "type": "deployment",
+      "image": "akkudoktor/eos:latest",
+      "ports": [
+        {
+          "port": 8503,
+          "protocol": "TCP",
+          "ingress": false
+        },
+        {
+          "port": 8504,
+          "protocol": "TCP",
+          "ingress": true
+        }
+      ],
+      "volumes": [
+        "eos_data"
+      ],
+      "resourceShare": {
+        "weight": 2,
+        "minCpu": "500m",
+        "minMemory": "1Gi"
+      }
+    }
+  ],
+  "networking": {
+    "ingress_ports": [
+      {
+        "port": 443,
+        "protocol": "TCP",
+        "tls": true
+      }
+    ],
+    "host_ports": [],
+    "websocket": false,
+    "notes": "EOSdash wird über den externen TLS-Ingress auf Container-Port 8504 bereitgestellt. EOS-REST-API auf Port 8503 bleibt intern und soll für Home Assistant/Node-RED über das Cluster-Netz erreichbar sein. Keine direkte Steuerung von Geräten durch EOS."
+  },
+  "volumes": [
+    {
+      "local_path": "eos_data",
+      "container_path": "/data",
+      "description": "Persistente EOS-Konfiguration, Messwerte, Prognose- und Optimierungsdaten gemäß Upstream-Docker-Compose."
+    }
+  ],
+  "resources": {
+    "minimum": {
+      "cpu": "0.5",
+      "memory": "1Gi",
+      "storage": "5Gi"
+    },
+    "recommended": {
+      "cpu": "2",
+      "memory": "4Gi",
+      "storage": "20Gi"
+    }
+  },
+  "health_check": {
+    "initial_delay_seconds": 90,
+    "period_seconds": 30,
+    "port": 8503
+  },
+  "parameters": [
+    {
+      "key": "EOSDASH_SESSION_KEY",
+      "label": "EOSdash-Sitzungsschlüssel",
+      "type": "secret",
+      "required": true
+    },
+    {
+      "key": "TZ",
+      "label": "Zeitzone",
+      "type": "string",
+      "required": false,
+      "default": "Europe/Berlin",
+      "advanced": true
+    }
+  ],
+  "tags": [
+    "kiunit",
+    "energy",
+    "energy-management",
+    "photovoltaics",
+    "battery-optimization",
+    "heat-pump",
+    "home-assistant",
+    "node-red",
+    "draft",
+    "runtime-validation-required"
+  ],
+  "env_vars": {
+    "fixed": {
+      "EOS_SERVER__HOST": "0.0.0.0",
+      "EOS_SERVER__PORT": "8503",
+      "EOS_SERVER__EOSDASH_HOST": "0.0.0.0",
+      "EOS_SERVER__EOSDASH_PORT": "8504",
+      "EOS_SERVER__EOSDASH_SESSKEY": "{{ENV:EOSDASH_SESSION_KEY}}",
+      "OPENBLAS_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "TZ": "Europe/Berlin"
+    },
+    "generated": [],
+    "configurable": [
+      "EOSDASH_SESSION_KEY",
+      "TZ"
+    ]
+  }
+}
