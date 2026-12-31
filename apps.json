@@ -1,5 +1,5 @@
 {
-  "total": 104,
+  "total": 105,
   "liveOneClickTests": 0,
   "unbuiltImages": 11,
   "apps": [
@@ -1354,6 +1354,19 @@
       "status": "draft-image-build-required",
       "licenseAttention": true,
       "source": "https://github.com/Torqvoice/torqvoice"
+    },
+    {
+      "number": 105,
+      "id": "kiunit-eos",
+      "name": "Akkudoktor EOS Energiemanagement",
+      "description": "Open-Source-Energieoptimierung für PV, Batteriespeicher, Wärmepumpen, E-Autos und Haushaltsverbrauch. Plant optimale Energieflüsse; die Gerätesteuerung übernimmt Home Assistant oder Node-RED.",
+      "category": "TGA & Energie",
+      "manifest": "kiunit-eos/manifest.json",
+      "readme": "kiunit-eos/README.md",
+      "icon": "kiunit-eos/icon.png",
+      "status": "template-untested",
+      "licenseAttention": false,
+      "source": "https://github.com/Akkudoktor-EOS/EOS"
     }
   ]
 }
