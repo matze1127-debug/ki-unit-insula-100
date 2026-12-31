@@ -29,7 +29,7 @@ Release-Candidate-Archiv SHA-256:
 
 Die ausgewählten KI-Anwendungen erhalten beim One-Click-Start den internen CasOS-Ollama-Endpunkt `http://ai-hxclg2-ollama.default.svc.cluster.local:11434`. Chatmodell: `qwen3:4b`; Embedding-Modell, wo passend: `nomic-embed-text:latest`.
 
-- Automatisch vorbelegt: Open WebUI, AnythingLLM (Chat + Embeddings), Paperless-AI (Chat + RAG-Embeddings), Paperless-ngx AI, Agent Zero (Chatmodell), Vane (Ollama-API-Adresse), Khoj (OpenAI-kompatible API-Adresse), Langflow Assistant (Ollama-Basisadresse).
+- Automatisch vorbelegt: Open WebUI, AnythingLLM (Chat + Embeddings), Paperless-AI (Chat + RAG-Embeddings), Paperless-ngx AI, Agent Zero (Chatmodell), Vane (Ollama-API-Adresse), Khoj (OpenAI-kompatible API-Adresse), Langflow Assistant (Ollama-Basisadresse), AutoGen Studio (OpenAI-kompatible Standard-API) und Node-RED (OLLAMA_BASE_URL für Flows).
 - App-interne Einrichtung bleibt erforderlich: Vane-Modellwahl, Khoj-Modellzuordnung, Langflow-Komponenten je Flow, n8n-Credentials/Nodes, Node-RED-Flows, AutoGen-Studio-Model-Client.
 - Hermes bleibt bewusst ohne automatische Modellkonfiguration, bis der Ollama-Server nachweislich mindestens 64k Kontext bereitstellt. Ein Context-Pin in Hermes allein vergrößert den Ollama-Kontext nicht.
 - Der Ollama-Dienst wird nicht öffentlich exponiert.
