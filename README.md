@@ -24,6 +24,17 @@ Erst nach erfolgreicher Pruefung von 100/100 Manifesten und 0 offenen Platzhalte
 Release-Candidate-Archiv SHA-256:
 `941639438fb1e1f1f7b338e3c6f32338dd96da3671f53ad2c84e056425112a6f`
 
+
+## CasOS-Ollama-Integration (31.12.2026)
+
+Die ausgewählten KI-Anwendungen erhalten beim One-Click-Start den internen CasOS-Ollama-Endpunkt `http://ai-hxclg2-ollama.default.svc.cluster.local:11434`. Chatmodell: `qwen3:4b`; Embedding-Modell, wo passend: `nomic-embed-text:latest`.
+
+- Automatisch vorbelegt: Open WebUI, AnythingLLM (Chat + Embeddings), Paperless-AI (Chat + RAG-Embeddings), Paperless-ngx AI, Agent Zero (Chatmodell), Vane (Ollama-API-Adresse), Khoj (OpenAI-kompatible API-Adresse), Langflow Assistant (Ollama-Basisadresse).
+- App-interne Einrichtung bleibt erforderlich: Vane-Modellwahl, Khoj-Modellzuordnung, Langflow-Komponenten je Flow, n8n-Credentials/Nodes, Node-RED-Flows, AutoGen-Studio-Model-Client.
+- Hermes bleibt bewusst ohne automatische Modellkonfiguration, bis der Ollama-Server nachweislich mindestens 64k Kontext bereitstellt. Ein Context-Pin in Hermes allein vergrößert den Ollama-Kontext nicht.
+- Der Ollama-Dienst wird nicht öffentlich exponiert.
+
+Diese Einträge sind statische One-Click-Konfigurationen. Die tatsächliche Erreichbarkeit, Modellverfügbarkeit und Laufzeitfunktion müssen im CasOS-Cluster separat getestet werden.
 ## Hinweis
 
 Dieses GitHub-Repository ist derzeit ausdruecklich als **TEST** gekennzeichnet. Ein vorhandener GitHub-Link oder ein spaeterer GitHub-Pages-Link ist kein Nachweis fuer eine erfolgreich getestete Insula-Installation.
