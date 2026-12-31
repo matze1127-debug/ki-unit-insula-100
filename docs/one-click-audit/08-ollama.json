@@ -14,7 +14,10 @@
       "WEBUI_ADMIN_PASSWORD"
     ],
     "login_defaults": [],
-    "status": "STATIC_CONFIGURED"
+    "status": "STATIC_CONFIGURED",
+    "model": "mistral-5-nano:95b-a7b-q4_K_M",
+    "chat_model": "mistral-5-nano:95b-a7b-q4_K_M",
+    "context_tokens": 65536
   },
   {
     "code": "kiunit-anythingllm",
@@ -33,7 +36,10 @@
       "SIG_SALT"
     ],
     "login_defaults": [],
-    "status": "STATIC_CONFIGURED"
+    "status": "STATIC_CONFIGURED",
+    "model": "mistral-5-nano:95b-a7b-q4_K_M",
+    "chat_model": "mistral-5-nano:95b-a7b-q4_K_M",
+    "context_tokens": 65536
   },
   {
     "code": "kiunit-paperless-ai",
@@ -52,7 +58,10 @@
       "KIUNIT_WEB_PASSWORD"
     ],
     "login_defaults": [],
-    "status": "STATIC_CONFIGURED_REQUIRES_PAPERLESS_LINK"
+    "status": "STATIC_CONFIGURED_REQUIRES_PAPERLESS_LINK",
+    "model": "mistral-5-nano:95b-a7b-q4_K_M",
+    "chat_model": "mistral-5-nano:95b-a7b-q4_K_M",
+    "context_tokens": 65536
   },
   {
     "code": "kiunit-paperless",
@@ -71,20 +80,23 @@
       "PAPERLESS_ADMIN_PASSWORD"
     ],
     "login_defaults": [],
-    "status": "STATIC_CONFIGURED"
+    "status": "STATIC_CONFIGURED",
+    "model": "mistral-5-nano:95b-a7b-q4_K_M",
+    "chat_model": "mistral-5-nano:95b-a7b-q4_K_M",
+    "context_tokens": 65536
   },
   {
     "code": "kiunit-hermes",
     "changes": [],
     "required": [
-      "Model/provider setup through native Hermes model wizard or config.yaml"
+      "CasOS-Standardmodell ist mistral-5-nano:95b-a7b-q4_K_M; Ollama-Kontext muss mit 65.536 Tokens serverseitig verfügbar sein. Vor Freigabe Live-Abfrage von /api/show und /api/ps durchführen."
     ],
     "generated": [
       "HERMES_DASHBOARD_BASIC_AUTH_PASSWORD",
       "HERMES_DASHBOARD_BASIC_AUTH_SECRET"
     ],
     "login_defaults": [],
-    "status": "MANUAL_PROVIDER_SETUP_CONTEXT_GATE"
+    "status": "MODEL_AND_CONTEXT_RUNTIME_VERIFICATION_REQUIRED"
   },
   {
     "code": "kiunit-perplexica",
@@ -112,7 +124,10 @@
       "KIUNIT_WEB_PASSWORD"
     ],
     "login_defaults": [],
-    "status": "STATIC_CONFIGURED_CHAT_MODEL"
+    "status": "STATIC_CONFIGURED_CHAT_MODEL",
+    "model": "mistral-5-nano:95b-a7b-q4_K_M",
+    "chat_model": "mistral-5-nano:95b-a7b-q4_K_M",
+    "context_tokens": 65536
   },
   {
     "code": "kiunit-langflow",
