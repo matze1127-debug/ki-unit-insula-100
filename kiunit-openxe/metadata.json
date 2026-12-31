@@ -1,0 +1,17 @@
+{
+  "license": "EGPL-3.1",
+  "sourceUrls": [
+    "https://github.com/OpenXE-org/OpenXE",
+    "https://openxe.org/"
+  ],
+  "notes": [
+    "Upstream enthält Docker-bezogene Dateien; deren aktueller Zustand und die gemeldeten Build-Probleme müssen vor der Containerisierung geprüft werden.",
+    "Die tatsächlichen Containerpfade und Datenbankinitialisierung sind anhand des aktuellen offiziellen Docker-Setups zu verifizieren. Draft bis erfolgreichem Image-Build und Test."
+  ],
+  "setupSteps": [
+    "Offizielles Docker-Setup und aktuellen PR-/Branch-Status prüfen.",
+    "App- und Datenbank-Images bauen und in GHCR veröffentlichen.",
+    "Erstinstallation, Updates, Backup/Restore und Faktura testen."
+  ],
+  "entryKind": "multi-service-application"
+}
