@@ -3,11 +3,16 @@
   "license": "Apache-2.0",
   "status": "draft-runtime-validation-required",
   "source": "https://github.com/Akkudoktor-EOS/EOS",
-  "upstreamImage": "akkudoktor/eos",
+  "upstreamImage": "akkudoktor/eos:0.4.2",
   "notes": [
-    "Upstream docker-compose exposes EOS API on 8503 and EOSdash on 8504 and persists /data.",
-    "CasOS manifest exposes only EOSdash via ingress; API remains internal for integrations.",
-    "Validate image tag availability, Insula port routing, persistent storage, session secret, and Home Assistant/Node-RED integration before promotion.",
-    "EOS generates plans; it does not actuate devices itself."
+    "Pinned to the official 0.4.2 Docker release recommended by the upstream installation guide.",
+    "EOS API port 8503 is exposed only as an internal ClusterIP service; EOSdash port 8504 is exposed through CasOS TLS ingress.",
+    "EOS_SERVER__EOSDASH_PUBLIC_URL is set to the generated CasOS hostname to support reverse-proxy redirects.",
+    "EOS_SERVER__EOSDASH_SESSKEY is generated as a per-installation Kubernetes Secret.",
+    "The upstream Docker guide recommends seccomp=unconfined; the CasOS pod security context mirrors this setting.",
+    "Persistent /data volume stores configuration and operational data; configured at 20Gi.",
+    "The upstream Docker ulimit settings cannot be represented in the current Insula-to-CasOS manifest converter and need runtime verification.",
+    "Home Assistant and Node-RED connect to the internal EOS service on port 8503. EOS plans energy usage but does not actuate devices.",
+    "Runtime deployment, EOSdash login/redirect, data persistence, API integration and resource behavior remain to be tested before production promotion."
   ]
 }
