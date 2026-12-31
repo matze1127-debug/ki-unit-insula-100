@@ -1,7 +1,7 @@
 {
-  "total": 100,
+  "total": 104,
   "liveOneClickTests": 0,
-  "unbuiltImages": 7,
+  "unbuiltImages": 11,
   "apps": [
     {
       "number": 1,
@@ -1302,6 +1302,58 @@
       "status": "template-untested",
       "licenseAttention": false,
       "source": "https://moodle.org/"
+    },
+    {
+      "number": 101,
+      "id": "kiunit-bimrocket",
+      "name": "BIMROCKET",
+      "description": "Browserbasierte Open-BIM-Plattform für IFC-Modelle, BCF-Kollaboration, Modellprüfung und BIM-Projektverwaltung.",
+      "category": "BIM & CAD",
+      "manifest": "kiunit-bimrocket/manifest.json",
+      "readme": "kiunit-bimrocket/README.md",
+      "icon": "kiunit-bimrocket/icon.png",
+      "status": "draft-image-build-required",
+      "licenseAttention": false,
+      "source": "https://github.com/bimrocket/bimrocket"
+    },
+    {
+      "number": 102,
+      "id": "kiunit-openxe",
+      "name": "OpenXE ERP",
+      "description": "Open-Source-ERP für Angebote, Aufträge, Rechnungen, Lager, Einkauf, CRM und Zeitabrechnung.",
+      "category": "ERP & Verwaltung",
+      "manifest": "kiunit-openxe/manifest.json",
+      "readme": "kiunit-openxe/README.md",
+      "icon": "kiunit-openxe/icon.png",
+      "status": "draft-image-build-required",
+      "licenseAttention": false,
+      "source": "https://github.com/OpenXE-org/OpenXE"
+    },
+    {
+      "number": 103,
+      "id": "kiunit-lxcars",
+      "name": "LxCars – Werkstatt & Autohaus",
+      "description": "Open-Source-ERP mit Kfz-Werkstattmodul, Fahrzeugverwaltung, Faktura, CRM, Mechaniker-Zeiterfassung und Werkstattplanung.",
+      "category": "KFZ & Autohaus",
+      "manifest": "kiunit-lxcars/manifest.json",
+      "readme": "kiunit-lxcars/README.md",
+      "icon": "kiunit-lxcars/icon.png",
+      "status": "draft-image-build-required",
+      "licenseAttention": false,
+      "source": "https://github.com/Ciatronical/opensource-erp"
+    },
+    {
+      "number": 104,
+      "id": "kiunit-torqvoice",
+      "name": "Torqvoice Werkstattverwaltung",
+      "description": "Self-hostbare Werkstattplattform für Kunden, Fahrzeuge, Aufträge, Angebote, Rechnungen und Lager.",
+      "category": "KFZ & Autohaus",
+      "manifest": "kiunit-torqvoice/manifest.json",
+      "readme": "kiunit-torqvoice/README.md",
+      "icon": "kiunit-torqvoice/icon.png",
+      "status": "draft-image-build-required",
+      "licenseAttention": true,
+      "source": "https://github.com/Torqvoice/torqvoice"
     }
   ]
 }
