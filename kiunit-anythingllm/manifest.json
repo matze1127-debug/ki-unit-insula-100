@@ -4,7 +4,7 @@
   "type": "application",
   "version": "2026.12.4",
   "versionLockMode": "strict",
-  "description": "Lokaler Dokumentenchat mit Arbeitsbereichen, integrierter SQLite-/LanceDB-Speicherung und MCP-Client. Modellanbieter und Modell werden im nativen Ersteinrichtungsassistenten oder in den App-Einstellungen ausgewählt.",
+  "description": "Lokaler Dokumentenchat, beim One-Click-Start automatisch mit CasOS-Ollama für Chat und Embeddings verbunden (qwen3:4b und nomic-embed-text:latest).",
   "url": "https://github.com/mintplex-labs/anything-llm",
   "documentation": "https://github.com/mintplex-labs/anything-llm",
   "category": "productivity",
@@ -85,8 +85,15 @@
       "SERVER_PORT": "3001",
       "STORAGE_DIR": "/app/server/storage",
       "DISABLE_TELEMETRY": "true",
-      "EMBEDDING_ENGINE": "native",
-      "VECTOR_DB": "lancedb"
+      "EMBEDDING_ENGINE": "ollama",
+      "VECTOR_DB": "lancedb",
+      "LLM_PROVIDER": "ollama",
+      "OLLAMA_BASE_PATH": "http://ai-hxclg2-ollama.default.svc.cluster.local:11434",
+      "OLLAMA_MODEL_PREF": "qwen3:4b",
+      "OLLAMA_MODEL_TOKEN_LIMIT": "16384",
+      "EMBEDDING_BASE_PATH": "http://ai-hxclg2-ollama.default.svc.cluster.local:11434",
+      "EMBEDDING_MODEL_PREF": "nomic-embed-text:latest",
+      "EMBEDDING_MODEL_MAX_CHUNK_LENGTH": "8192"
     },
     "generated": [
       "AUTH_TOKEN",
@@ -94,6 +101,15 @@
       "SIG_KEY",
       "SIG_SALT"
     ],
-    "configurable": []
+    "configurable": [
+      "LLM_PROVIDER",
+      "OLLAMA_BASE_PATH",
+      "OLLAMA_MODEL_PREF",
+      "OLLAMA_MODEL_TOKEN_LIMIT",
+      "EMBEDDING_ENGINE",
+      "EMBEDDING_BASE_PATH",
+      "EMBEDDING_MODEL_PREF",
+      "EMBEDDING_MODEL_MAX_CHUNK_LENGTH"
+    ]
   }
 }
